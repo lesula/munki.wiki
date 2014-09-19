@@ -24,7 +24,7 @@
 - [[Conditional Items]]
 
 ### Catalogs
-- [[Munki Catalog Documentation|Using Munki Catalogs]]
+- [[Using Munki Catalogs]]
 
 ### Pkginfo
 - [[Pkginfo Files|Pkginfo Files]]
