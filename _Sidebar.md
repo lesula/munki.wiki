@@ -15,7 +15,7 @@
 
 ### Munki configuration
 - [[Preferences]]
-- [MCX]]
+- [[MCX Support In Munki]]
 - [[Apple Software Updates With Munki]]
 
 ### Manifests
