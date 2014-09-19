@@ -83,14 +83,14 @@
 - [OS X Setup](MunkiWebAdminOSXSetup)
 - [[Munki Web Admin Linux Setup|CentOS & RHEL 6 Setup]]
 - [[Munki Web Admin Ubuntu Setup|Ubuntu Setup]]
-- [[Troubleshooting]]
 
+- [[Troubleshooting]]
 - [[Building Munki|Building Munki]]
 - [[Removing Munki|Removing Munki]]
 - [[More Links And Tools|More Links and Tools]]
 
 ### Munki 2
-- [[Munki2Introduction]]
+- [[Munki2 Introduction]]
 - [[Munki Links|Munki Protocol Links]]
 - [[Product Icons|Product icons]]
 - [[Screenshots In Product Descriptions|Screenshots in Product Descriptions]]
