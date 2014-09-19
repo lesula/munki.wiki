@@ -1,5 +1,3 @@
-# How to encapsulate bundle-style packages in a disk image.
-
 # Introduction
 
 munki requires all bundle-style packages to be encapsulated in a disk image. This has the effect of converting a bundle-style package, which is actually a special type of folder containing additional folders and files, into a single compressed file. This makes uploading and downloading such a package from a web server much more convenient and compatible with a wider range of web servers. This document explains how to "wrap" a bundle-style package into a disk image.
