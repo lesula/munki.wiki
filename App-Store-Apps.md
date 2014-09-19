@@ -1,5 +1,3 @@
-# Deploying App Store apps with Munki
-
 # Introduction
 
 An overview of deploying Mac App Store applications using Munki.
