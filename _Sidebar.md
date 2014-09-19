@@ -91,7 +91,7 @@
   - [Office 2011 updates](Munki And Office 2011 Updates)
 - [[Xcode]]
 - [[Installing OS X with Munki]]
-- [[UpdatingMunkiTools]]
+- [[Updating Munki Tools]]
 
 ### MunkiWebAdmin
 - [Introduction](MunkiWebAdmin)
