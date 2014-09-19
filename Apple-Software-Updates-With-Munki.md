@@ -5,13 +5,13 @@ Munki can be configured to managed Apple Software Updates instead of the regular
 
 # Details
 
-To manage Apple Software Updates with Munki, set !InstallAppleSoftwareUpdates to True in [/Library/Preferences/ManagedInstalls.plist](configuration):
+To manage Apple Software Updates with Munki, set InstallAppleSoftwareUpdates to True in [/Library/Preferences/ManagedInstalls.plist](configuration):
         <key>InstallAppleSoftwareUpdates</key>
         <true/>
 Or using `defaults`:
     defaults write /Library/Preferences/ManagedInstalls InstallAppleSoftwareUpdates -bool True
 
-You may also direct Munki to use a different Apple Software Update server (for example, one you host internally) by settings the XXX key in /Library/Preferences/!ManagedInstalls.plist to the appropriate CatalogURL:
+You may also direct Munki to use a different Apple Software Update server (for example, one you host internally) by settings the XXX key in /Library/Preferences/ManagedInstalls.plist to the appropriate CatalogURL:
 
         <key>SoftwareUpdateServerURL</key>
         <string>http://applesus.myorg.org:8088/index-leopard-snowleopard.merged-1.sucatalog</string>
@@ -35,7 +35,7 @@ More info on Apple Update Metadata is [[Pkginfo For Apple Software Updates|here]
 
 ### Using the Munki tools only to install Apple Software Updates
 
-With the 0.7.0 release (or later) of the Munki tools, you can use the Munki tools without any Munki repository to install Apple updates. In /Library/Preferences/!ManagedPreferences.plist, set `AppleSoftwareUpdatesOnly` to True. 
+With the 0.7.0 release (or later) of the Munki tools, you can use the Munki tools without any Munki repository to install Apple updates. In /Library/Preferences/ManagedPreferences.plist, set `AppleSoftwareUpdatesOnly` to True. 
 
     defaults write /Library/Preferences/ManagedInstalls AppleSoftwareUpdatesOnly -bool True
 
