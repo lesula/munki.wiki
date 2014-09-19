@@ -1,15 +1,18 @@
-- [[Introduction]]
+### Introduction
 - [[Discussion Group]]
 - [[Getting Started With Munki]]
 - [[Demonstration Setup|Demonstration Setup]]
 - [[Glossary]]
 - [Frequently Asked Questions](FAQ)
 - [[Current Release Notes|Current Release Notes]]
-- Tools
-- [- [makepkginfo](munkiimport])
-- [- [managedsoftwareupdate](makecatalogs])
-- [- Munki configuration
-- [configuration Preferences](manifestutil])
+### Tools
+- [[makepkginfo]]
+- [[munkiimport]]
+- [[managedsoftwareupdate]]
+- [[makecatalogs]]
+- [[manifestutil]]
+### Munki configuration
+- [[configuration Preferences]]
 - [MCX](MCXSupportInMunki)
 - [[Apple Software Updates With Munki|Apple Software Updates]]
 - Manifests
