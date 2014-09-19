@@ -1,16 +1,16 @@
-# Using pre and postinstall_scripts to avoid repackaging
+### Using pre and postinstall_scripts to avoid repackaging
 
-# Introduction
+## Introduction
 
 A common reason to repackage software is to perform additional configuration tasks or install additional items. You can often avoid repackaging by creating a separate package with your changes or additions and marking that package as an update_for the original package.
 
 Another technique to avoid repackaging is to add a preinstall_script and/or a postinstall_script to the pkginfo for an item. These scripts can take care of some of the tasks you may have previously needed to resort to repackaging to implement.
 
-# Details
+## Details
 
-!TextWrangler, a popular text editor, is distributed as a "drag-n-drop" disk image containing the !TextWrangler application. But on first launch of the !TextWrangler application, the user is prompted for admin credentials so some command-line tools can be installed. One approach to avoid this prompt is to repackage !TextWrangler so that the applications and command-line tools are installed up front. But this can quickly become tedious as newer versions of !TextWrangler are released.
+TextWrangler, a popular text editor, is distributed as a "drag-n-drop" disk image containing the TextWrangler application. But on first launch of the TextWrangler application, the user is prompted for admin credentials so some command-line tools can be installed. One approach to avoid this prompt is to repackage TextWrangler so that the applications and command-line tools are installed up front. But this can quickly become tedious as newer versions of TextWrangler are released.
 
-An alternative is to implement a postinstall_script that copies the command-line tools from the !TextWrangler bundle to their intended locations.  Here's an example of such a postinstall_script embedded into the pkginfo for !TextWrangler 3.5.3:
+An alternative is to implement a postinstall_script that copies the command-line tools from the TextWrangler bundle to their intended locations.  Here's an example of such a postinstall_script embedded into the pkginfo for TextWrangler 3.5.3:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
