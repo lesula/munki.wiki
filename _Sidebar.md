@@ -93,9 +93,3 @@
 - [[Xcode]]
 - [Installing OS X with Munki](Installing OS X)
 - [[Updating Munki Tools]]
-
-### MunkiWebAdmin
-- [Introduction](MunkiWebAdmin)
-- [OS X Setup](MunkiWebAdmin OSX Setup)
-- [RHEL/CentOS Setup](MunkiWebAdmin Linux Setup)
-- [Ubuntu Setup](MunkiWebAdmin Ubuntu Setup)
