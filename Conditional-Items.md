@@ -39,22 +39,22 @@ conditional_items contains an array of dictionaries. Each dictionary contains a 
 
 Currently available built-in attributes for conditional comparison:
 
-<table>
-  <tr><td>**Attribute**</td><td>**Type**</td><td>**Description**</td><td>**Example Comparison**</td></tr>
-  <tr><td>hostname</td><td>string</td><td>Hostname</td><td>hostname == "!LobbyiMac"</td></tr>
-  <tr><td>arch</td><td>string</td><td>Processor architecture. e.g. 'powerpc',  'i386',  'x86_64'.</td><td>arch == "x86_64"</td></tr>
-  <tr><td>os_vers</td><td>string</td><td>Full OS Version e.g. "10.7.2"</td><td>os_vers BEGINSWITH "10.7"</td></tr>
-  <tr><td>os_vers_major</td><td>integer</td><td>Major OS Version e.g. '10'</td><td>os_vers_major == 10</td></tr>
-  <tr><td>os_vers_minor</td><td>integer</td><td>Minor OS Version e.g. '7'</td><td>os_vers_minor == 7</td></tr>
-  <tr><td>os_vers_patch</td><td>integer</td><td>Point release version e.g. '2'</td><td>os_vers_patch >= 2</td></tr>
-  <tr><td>machine_model</td><td>string</td><td>'Macmini1,1', 'iMac4,1', '!MacBookPro8,2'</td><td>machine_model == "iMac4,1"</td></tr>
-  <tr><td>machine_type</td><td>string</td><td>'laptop' or 'desktop'</td><td>machine_type == "laptop"</td></tr>
-  <tr><td>catalogs</td><td>array of strings</td><td>This contains the current catalog list for the manifest being processed.</td><td>catalogs CONTAINS "testing"</td></tr>
-  <tr><td>ipv4_address</td><td>array of strings</td><td>This contains current IPv4 addresses for all interfaces.</td><td>ANY ipv4_address CONTAINS '192.168.161.'</td></tr>
-  <tr><td>munki_version</td><td>string</td><td>Full version of the installed munkitools</td><td>munki_version LIKE '`**`0.8.3`**`'</td></tr>
-  <tr><td>serial_number</td><td>string</td><td>Machine serial number</td><td>serial_number == "W9999999U2P"</td></tr>
-  <tr><td>date</td><td>UTC date string</td><td>Date and time. Note the special syntax required to cast a string into an NSDate object.</td><td>date > CAST("2013-01-02T00:00:00Z", "NSDate")</td></tr>
-</table>
+
+| *Attribute* | *Type* | *Description* | *Example Comparison* |
+| ----------- | ------ | ------------- | -------------------- |
+| hostname | string | Hostname | hostname == "!LobbyiMac" |
+| arch | string | Processor architecture. e.g. 'powerpc',  'i386',  'x86_64'. | arch == "x86_64" |
+| os_vers | string | Full OS Version e.g. "10.7.2" | os_vers BEGINSWITH "10.7" |
+| os_vers_major | integer | Major OS Version e.g. '10' | os_vers_major == 10 |
+| os_vers_minor | integer | Minor OS Version e.g. '7' | os_vers_minor == 7 |
+| os_vers_patch | integer | Point release version e.g. '2' | os_vers_patch >= 2 |
+| machine_model | string | 'Macmini1,1', 'iMac4,1', '!MacBookPro8,2' | machine_model == "iMac4,1" |
+| machine_type | string | 'laptop' or 'desktop' | machine_type == "laptop" |
+| catalogs | array of strings |  This contains the current catalog list for the manifest being processed. | catalogs CONTAINS "testing" |
+| ipv4_address | array of strings | This contains current IPv4 addresses for all interfaces. | ANY ipv4_address CONTAINS '192.168.161.' |
+| munki_version | string | Full version of the installed munkitools | munki_version LIKE '`*`0.8.3`*`' |
+| serial_number | string | Machine serial number | serial_number == "W9999999U2P" |
+| date | UTC date string | Date and time. Note the special syntax required to cast a string into an NSDate object. | date > CAST("2013-01-02T00:00:00Z", "NSDate") |
 
 **Notes**
 
@@ -89,7 +89,7 @@ Authoring condition scripts is a great way to extend your munki administrative c
 - Build in an "exit strategy" so that your condition script doesn't hang indefinitely or stall for a lengthy period of time.  Since scripts are executed on each `managedsoftwareupdate` run, the potential exists to bog down overall execution.  Those familiar with preflight/postflight script usage should understand this.
 - If you're troubleshooting and looking for `ConditionalItems.plist` after a `managedsoftwareupdate` run, you won't find it.  Look for the '!ConditionalItems' dictionary ('Conditions' as of 0.8.3 Build 1355) in `/Library/Managed Installs/ManagedInstallReport.plist` for a full list of any conditions your scripts generated.
 
-** Examples** (condition scripts)
+### Examples (condition scripts)
 
 This first example (albeit not terribly useful), creates a key/value pair of active hardware ports.  Note that outputted key "hardware_ports" contains an array of values.  Also note that since we're using the `defaults` command, we must ensure that the `ConditionalItems.plist` is converted to xml and does NOT remain in binary format.
 
