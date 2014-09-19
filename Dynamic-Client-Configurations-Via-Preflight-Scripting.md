@@ -1,4 +1,4 @@
-# How to future-proof your Munki configurations by using a preflight script to download the newest configuration information from your repository.
+_How to future-proof your Munki configurations by using a preflight script to download the newest configuration information from your repository._
 
 **NOTE:** This is a user-contributed solution and is not directly part of Munki. It may not work in your environment, or with future OS releases or future releases of Munki.
 
