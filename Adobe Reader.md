@@ -1,6 +1,6 @@
 # Introduction
 
-Due to an issue with the Adobe Reader X installer packages, installation will fail at the loginwindow. Here's how to fix it without repackaging.
+Due to an issue with the Adobe Reader X/XI installer packages, installation will fail at the loginwindow. Here's how to fix it without repackaging.
 
 # Details
 
