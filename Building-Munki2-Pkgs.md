@@ -1,5 +1,3 @@
-# How to build an Installer pkg for Munki 2
-
 # Introduction
 
 Building a Munki 2 Installer Package
