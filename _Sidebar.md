@@ -52,7 +52,7 @@
 
 ### Munki 2
 - [[Munki2 Introduction]]
-- [[Munki Links|Munki Protocol Links]]
+- [[Munki Links]]
 - [[Product Icons|Product icons]]
 - [[Screenshots In Product Descriptions|Screenshots in Product Descriptions]]
 - [[Client Customization|Client customization]]
