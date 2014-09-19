@@ -1,4 +1,4 @@
-# Information on optional installs support in munki.
+_Information on optional installs support in munki._
 
 # Introduction
 
