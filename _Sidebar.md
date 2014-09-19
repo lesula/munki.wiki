@@ -39,9 +39,10 @@
 
 ### Advanced configuration
 - Securing the Munki repo
-  - [Using SSL client certificates](UsingMunkiWithSSLClientCertificates)
+  - [Using SSL client certificates](Using Munki With SSL Client Certificates)
   - [[Using Basic Authentication]]
-- [[Preflight And Postflight Scripts]]
+- Preflight And Postflight Scripts
+  - [Introduction](Preflight And Postflight Scripts)
   - [[Dynamic Client Configurations Via Preflight Scripting]]
   - [[Report Broken Client]]
   - [[WPKG like Dynamic Manifests Without CGI]]
