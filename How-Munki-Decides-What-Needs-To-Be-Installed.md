@@ -1,4 +1,4 @@
-# Overview of the check phase and the use of receipts/installs
+_Overview of the check phase and the use of receipts/installs_
 
 # Introduction
 
@@ -24,6 +24,7 @@ An "installcheck_script" should be crafted such that an exit code of 0 indicates
 
 Here's an example "installcheck_script" illustrating a check to determine if the current version of the `argparse` Python module is installed:
 
+```sh
     #!/bin/sh
     
     # Grab current version of installed python module
@@ -35,9 +36,11 @@ Here's an example "installcheck_script" illustrating a check to determine if the
     else
     	exit 1
     fi
+```
 
 *Same script, embedded in a pkginfo file...*
 
+```xml
     <key>installcheck_script</key>
     	<string>#!/bin/sh
     
@@ -51,10 +54,11 @@ Here's an example "installcheck_script" illustrating a check to determine if the
     	exit 1
     fi
     </string>
+```
 
 Inversely, if an item that included an "installcheck_script" were to be a "managed_uninstall", this same script would be used to determine if the item is installed so that a removal can be processed.  This is similar to how removals are processed, based on "installs" items.
 
-### =Uninstall Check Script=
+#### Uninstall Check Script
 
 Optionally, an explicit "uninstallcheck_script" can be provided to determine whether or not an item should be removed.  In this case, the script would provide an exit code of 0 to indicate that the item is currently installed and that removal should occur.  All non-zero exit codes indicate that the item in question is **not** installed.
 
@@ -66,6 +70,7 @@ This is the most flexible mechanism for determining installation status. The "in
 
 Here's an auto-generated "installs" list for Firefox 6.0:
 
+```xml
     	<key>installs</key>
     	<array>
     		<dict>
@@ -83,6 +88,7 @@ Here's an auto-generated "installs" list for Firefox 6.0:
     			<string>application</string>
     		</dict>
     	</array>
+```
 
 To determine if Firefox 6 is installed, Munki looks for an application with a CFBundleIdentifier of "org.mozilla.firefox" and if found, verifies that its version ("CFBundleShortVersionString") is at least 6.0.
 
@@ -92,7 +98,10 @@ Installs lists can contain multiple items. If any item is missing or has an olde
 
 You can manually generate items to add to an "installs" list using `makepkginfo`:
 
+```sh
     /usr/local/munki/makepkginfo -f /Library/Internet\ Plug-Ins/Flash\ Player.plugin
+```
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -110,6 +119,7 @@ You can manually generate items to add to an "installs" list using `makepkginfo`
     	</array>
     </dict>
     </plist>
+```
 
 You could then copy and paste the entire "installs" key and value, or copy just the dict value and add it to and existing installs list.
 
@@ -117,6 +127,7 @@ In this example, Munki would check for the existence of "/Library/Internet Plug-
 
 You can generate "installs" items for any filesystem item, but Munki only knows how to determine versions for bundle-style items that contain an Info.plist or version.plist with version information. For other filesystem items, Munki can only determine existence (in the case of a non-bundle directory), or can calculate a checksum (for files). For files with checksums, the test will fail (and therefore the item will be considered not installed) if the checksum for the file on disk does not match the checksum in the pkginfo.
 
+```xml
     	<key>installs</key>
     	<array>
     		<dict>
@@ -128,9 +139,11 @@ You can generate "installs" items for any filesystem item, but Munki only knows 
     			<string>file</string>
     		</dict>
     	</array>
+```
 
 If you'd like Munki to only check for the existence of a file and do not care about its contents, remove the generated md5checksum information in the installs item info. Be sure to leave the path intact!
 
+```xml
     	<key>installs</key>
     	<array>
     		<dict>
@@ -140,13 +153,15 @@ If you'd like Munki to only check for the existence of a file and do not care ab
     			<string>file</string>
     		</dict>
     	</array>
-
+```
 
 ### Receipts
 
 When an Apple-style package is installed, it leaves a receipt on the machine. Metapackages leave multiple receipts. `makepkginfo` and `munkiimport` add the names and versions of those receipts to a "receipts" array in the pkginfo for a package.
 
 Here's is a receipts array for the Avid LE !QuickTime codecs, version 2.3.4:
+
+```xml
     	<key>receipts</key>
     	<array>
     		<dict>
@@ -162,13 +177,16 @@ Here's is a receipts array for the Avid LE !QuickTime codecs, version 2.3.4:
     			<string>2.3.4</string>
     		</dict>
     	</array>
+```
 
 If Munki is using the "receipts" array to determine installation status, it checks for the existence and the version of each receipt in the array. If any receipt is missing or has a lower version number than the version specified for that receipt in the "receipts" array, the item is considered not installed. Only if every receipt is present and all versions are the same as the ones in the pkginfo (or higher) is the item considered installed.
 
 If you are troubleshooting, you can use the `pkgutil` tool on Snow Leopard and Lion to examine the installed receipts:
 
+```sh
     # pkgutil --pkg-info com.avid.avidcodecsle
     No receipt for 'com.avid.avidcodecsle' found at '/'.
+```
 
 In this case, the receipt for the Avid LE !QuickTime codecs was not found on this machine.
 
@@ -176,6 +194,7 @@ A common complication with receipts is this: with many metapackages, the install
 
 One solution for this issue is to add an "optional" key with the value of "true" to the receipts that are optionally installed. Munki will then not consider these receipts when determining installation status.
 
+```xml
     	<key>receipts</key>
     	<array>
     		<dict>
@@ -205,5 +224,6 @@ One solution for this issue is to add an "optional" key with the value of "true"
     			<string>1.0</string>
     		</dict>
     	</array>
+```
 
 Another solution for this situation is to provide an "installs" array that lists items that are installed by the package. Munki can use that information instead of the receipts to determine installation status.
