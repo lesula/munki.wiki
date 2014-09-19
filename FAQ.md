@@ -20,17 +20,19 @@
 - Many Adobe CS3/CS4/CS5/CS6 product updaters
 - Adobe Acrobat Pro 9.x updater disk images as [downloaded from Adobe](http://www.adobe.com/support/downloads/product.jsp?product=1&platform=Macintosh)
 
-`*` Must be wrapped in a disk image file (.dmg).
+`**` Must be wrapped in a disk image file (.dmg).
 
 ### Q: How does Munki determine if the correct version of an application is installed?
 
-**A**: If the path to the application appears in the "installs" array, Munki will first check that path.  If the application is found at the given path, its CFBundleShortVersionStrings string is checked.  If it matches what's listed in the the manifest, Munki knows the correct version is installed.  If the application isn't found at the given path, system_profiler is used to gather a list of all installed applications.  If the application is listed with the correct version number, Munki knows the correct version is installed.  If it's not listed, or it has an earlier version number, Munki knows the application must be installed.  To speed up searching for applications, Munki caches the list of applications returned by system_profiler.<br>
-If there is no "installs" list, Munki relies on package receipts listed in the "receipts" array to determine installation status.<br>
+**A**: If the path to the application appears in the "installs" array, Munki will first check that path.  If the application is found at the given path, its CFBundleShortVersionStrings string is checked.  If it matches what's listed in the the manifest, Munki knows the correct version is installed.  If the application isn't found at the given path, system_profiler is used to gather a list of all installed applications.  If the application is listed with the correct version number, Munki knows the correct version is installed.  If it's not listed, or it has an earlier version number, Munki knows the application must be installed.  To speed up searching for applications, Munki caches the list of applications returned by system_profiler.
+
+If there is no "installs" list, Munki relies on package receipts listed in the "receipts" array to determine installation status.
+
 See [How Munki Decides What Needs To Be Installed](https://github.com/munki/munki/wiki/How-Munki-Decides-What-Needs-To-Be-Installed) for even more information on this topic.
 
 ### Q: How often do Munki clients check for updates?
 
-**A**: On average, once an hour. The exact time between checks is randomized somewhat to prevent every client from hitting the Munki server all at once. A launchd job defined at /Library/!LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist runs once an hour. It, in turn, calls /usr/local/munki/updatecheckhelper, which sleeps a random time between 0 and 60 minutes before checking with the server. This means that the time between any two Munki runs can vary from a few minutes to almost two hours.
+**A**: On average, once an hour. The exact time between checks is randomized somewhat to prevent every client from hitting the Munki server all at once. A launchd job defined at /Library/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist runs once an hour. It, in turn, calls /usr/local/munki/updatecheckhelper, which sleeps a random time between 0 and 60 minutes before checking with the server. This means that the time between any two Munki runs can vary from a few minutes to almost two hours.
 
 ### Q:  How is a user notified of available updates?
 
