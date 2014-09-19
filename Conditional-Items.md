@@ -42,13 +42,13 @@ Currently available built-in attributes for conditional comparison:
 
 | *Attribute* | *Type* | *Description* | *Example Comparison* |
 | ----------- | ------ | ------------- | -------------------- |
-| hostname | string | Hostname | hostname == "!LobbyiMac" |
+| hostname | string | Hostname | hostname == "LobbyiMac" |
 | arch | string | Processor architecture. e.g. 'powerpc',  'i386',  'x86_64'. | arch == "x86_64" |
 | os_vers | string | Full OS Version e.g. "10.7.2" | os_vers BEGINSWITH "10.7" |
 | os_vers_major | integer | Major OS Version e.g. '10' | os_vers_major == 10 |
 | os_vers_minor | integer | Minor OS Version e.g. '7' | os_vers_minor == 7 |
 | os_vers_patch | integer | Point release version e.g. '2' | os_vers_patch >= 2 |
-| machine_model | string | 'Macmini1,1', 'iMac4,1', '!MacBookPro8,2' | machine_model == "iMac4,1" |
+| machine_model | string | 'Macmini1,1', 'iMac4,1', 'MacBookPro8,2' | machine_model == "iMac4,1" |
 | machine_type | string | 'laptop' or 'desktop' | machine_type == "laptop" |
 | catalogs | array of strings |  This contains the current catalog list for the manifest being processed. | catalogs CONTAINS "testing" |
 | ipv4_address | array of strings | This contains current IPv4 addresses for all interfaces. | ANY ipv4_address CONTAINS '192.168.161.' |
@@ -87,7 +87,7 @@ Authoring condition scripts is a great way to extend your munki administrative c
 - There's more than one way to write out to `ConditionalItems.plist`, please see the examples for a jumping-off point
 - A condition script may output more than one key/value pair.  Perhaps you'd like to collate all of your custom conditions into one script or keep each condition organized in its own separate script - the choice is yours.
 - Build in an "exit strategy" so that your condition script doesn't hang indefinitely or stall for a lengthy period of time.  Since scripts are executed on each `managedsoftwareupdate` run, the potential exists to bog down overall execution.  Those familiar with preflight/postflight script usage should understand this.
-- If you're troubleshooting and looking for `ConditionalItems.plist` after a `managedsoftwareupdate` run, you won't find it.  Look for the '!ConditionalItems' dictionary ('Conditions' as of 0.8.3 Build 1355) in `/Library/Managed Installs/ManagedInstallReport.plist` for a full list of any conditions your scripts generated.
+- If you're troubleshooting and looking for `ConditionalItems.plist` after a `managedsoftwareupdate` run, you won't find it.  Look for the 'ConditionalItems' dictionary ('Conditions' as of 0.8.3 Build 1355) in `/Library/Managed Installs/ManagedInstallReport.plist` for a full list of any conditions your scripts generated.
 
 ### Examples (condition scripts)
 
@@ -195,7 +195,7 @@ This second example, while similar to the built-in 'ipv4_address', generates two
     
     getNetworkInfo()
 
-This last example, shows a custom condition used as a "conditional_item" within a manifest.  It specifically demonstrates that if any of the active hardware ports contain the string "Wi-Fi", the 'managed_install' package, "!TestPackage", will be considered for deployment.
+This last example, shows a custom condition used as a "conditional_item" within a manifest.  It specifically demonstrates that if any of the active hardware ports contain the string "Wi-Fi", the 'managed_install' package, "TestPackage", will be considered for deployment.
     <key>conditional_items</key>
     <array>
         <dict>
