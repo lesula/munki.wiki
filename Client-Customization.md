@@ -6,7 +6,7 @@ Munki 2's new Managed Software Center can be (and probably should be!) customize
 
 # Details
 
-Most of what Managed Software Center displays is within a !WebKit !WebView. The views are generated dynamically, combining HTML templates with live data and static resources (images, CSS, !JavaScript).
+Most of what Managed Software Center displays is within a WebKit WebView. The views are generated dynamically, combining HTML templates with live data and static resources (images, CSS, !JavaScript).
 
 The default templates are in `Managed Software Center.app/Contents/Resources/templates/` and the static assets are in `Managed Software Center.app/Contents/Resources/WebResources/`
 
