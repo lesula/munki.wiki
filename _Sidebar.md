@@ -30,7 +30,7 @@
 - [[Pkginfo Files|Pkginfo Files]]
 - [[Supported Pkginfo Keys|Supported Pkginfo Keys]]
 - [[Pre And Postinstall Scripts|Pre and Postinstall Scripts]]
-- [[Munki And Auto Remove|AutoRemove]]
+- [[Munki And AutoRemove]]
 - [[Blocking Applications]]
 - [[ChoiceChangesXML]]
 - [[CopyFromDMG]]
