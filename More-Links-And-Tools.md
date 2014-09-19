@@ -1,4 +1,4 @@
-# Links and tools of interest to Munki admins
+_Links and tools of interest to Munki admins_
 
 ### Introduction
 
@@ -7,11 +7,11 @@ Here you'll find additional links and tools of interest to Munki admins.
 ### Related tools
 
 <table>
-  <tr><td>Munki Auto-builds</td><td>http://munkibuilds.org</td><td>Automatically-generated package builds of current Munki git repo</td></tr>
+  <tr><td>[Munki Auto-builds](http://munkibuilds.org)</td><td>Automatically-generated package builds of current Munki git repo</td></tr>
   <tr><td>!AutoPkg</td><td>http://autopkg.github.io/autopkg/</td><td>Recipes for downloading and preparing updates for your Munki repo</td></tr>
   <tr><td>Reposado</td><td>http://github.com/wdas/reposado</td><td>Replacement for Apple's Software Update service; runs on virtually any host OS or hardware</td></tr>
-  <tr><td>!MunkiAdmin</td><td>https://github.com/hjuutilainen/munkiadmin</td><td>Cocoa GUI app for managing a Munki repo</td></tr>
-  <tr><td>munki-on-box</td><td>https://github.com/tbridge/munki-in-a-box</td><td>Script to quickly setup a Munki server, complete with !AutoPkg and !MunkiAdmin on OS X Server</td></tr>
+  <tr><td>MunkiAdmin</td><td>https://github.com/hjuutilainen/munkiadmin</td><td>Cocoa GUI app for managing a Munki repo</td></tr>
+  <tr><td>munki-in-a-box</td><td>https://github.com/tbridge/munki-in-a-box</td><td>Script to quickly setup a Munki server, complete with !AutoPkg and !MunkiAdmin on OS X Server</td></tr>
 </table>
 
 ### Reporting/Web consoles
