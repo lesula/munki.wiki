@@ -62,9 +62,10 @@
 ### Product-specific notes
 - [[App Store Apps]]
 - Adobe Products
+  - [[Adobe Reader]]
   - [[Adobe Flash Player]]
   - [[Acrobat 9 Pro]]
-  - [[MunkiAndAdobeCS3]]
+  - [[Munki And Adobe CS3]]
   - [CS4](MunkiAndAdobeCS4)
   - [CS5](MunkiAndAdobeCS5)
   - [CS5 updates](MunkiAndAdobeCS5Updates)
