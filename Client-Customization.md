@@ -6,7 +6,7 @@ Munki 2's new Managed Software Center can be (and probably should be!) customize
 
 # Details
 
-Most of what Managed Software Center displays is within a WebKit WebView. The views are generated dynamically, combining HTML templates with live data and static resources (images, CSS, !JavaScript).
+Most of what Managed Software Center displays is within a WebKit WebView. The views are generated dynamically, combining HTML templates with live data and static resources (images, CSS, JavaScript).
 
 The default templates are in `Managed Software Center.app/Contents/Resources/templates/` and the static assets are in `Managed Software Center.app/Contents/Resources/WebResources/`
 
@@ -28,12 +28,12 @@ While it is possible to customize any of the other template files, it's possible
 
 When customizing the showcase_template.html, you will typically want to provide your own banner images.
 
-Banner images may be any format that !WebKit can display natively; png might be a good choice.
+Banner images may be any format that WebKit can display natively; png might be a good choice.
 Images should be 1158x200 (or at least look good when resized to that resolution). Since the main window can be resized, you should test the images to make sure they don't hide any important information when the window is sized smaller than 1158 pixels wide. (The window can be as small as 1000px wide, so the displayed part of the image will be even smaller than that: it's approximately 960px wide on Mavericks, but exact measurements might vary on different OS versions.)
 
 ### showcase_template.html example
 
-Here's an example of a customized showcase_template.html. Note that this is a copy of the file at `Managed Software Center.app/Contents/Resources/templates/showcase_template.html`. **The !JavaScript at the beginning of the file is left unchanged** (though you could change it if you wanted different behaviors).  In this example, we are only customizing the actual images shown and what they link to.
+Here's an example of a customized showcase_template.html. Note that this is a copy of the file at `Managed Software Center.app/Contents/Resources/templates/showcase_template.html`. **The JavaScript at the beginning of the file is left unchanged** (though you could change it if you wanted different behaviors).  In this example, we are only customizing the actual images shown and what they link to.
 
     <script type="text/javascript">
     var currentSlide = 0, playing = 1
@@ -87,7 +87,7 @@ We have three images, `"custom/resources/Apple.png"`, `"custom/resources/Chrome.
 
 There are two optional attributes that can be added to each `img` element: `target` and `href`. `href` is a link -- it can point to any full or relative URL. if `target="_blank"`, the URL will be forwarded to the user's default browser; otherwise Managed Software Center.app will attempt to display the contents of the URL.
 
-Notice the special links for the second and third images. These are URLs internal to Managed Software Center.app to cause it to display specific content. `"detail-GoogleChrome.html"` links to the detail view for !GoogleChrome; `"developer-Google.html"` shows all items whose developer is "Google". More documentation on these internal links will be available in the future.
+Notice the special links for the second and third images. These are URLs internal to Managed Software Center.app to cause it to display specific content. `"detail-GoogleChrome.html"` links to the detail view for GoogleChrome; `"developer-Google.html"` shows all items whose developer is "Google". More documentation on these internal links will be available in the future.
 
 ### sidebar_template.html example
 
@@ -144,7 +144,7 @@ Finally, an example of a customized footer_template.html:
 ## Creating the client customization archive
 
 The archive of client customization files has a specific format. 
-Create two directories: "templates" and "resources". Place all your customized template files in "templates"; custom images, css and !JavaScript (or anything else referred to in your customized templates) should go in "resources".
+Create two directories: "templates" and "resources". Place all your customized template files in "templates"; custom images, css and JavaScript (or anything else referred to in your customized templates) should go in "resources".
 
 I recommend that you use the command-line `zip` tool to create the actual archive. Using the Finder's "Compress foo" command will not create archives with the expected layout. Assuming you are in the directory containing your templates and resources directories:
 
@@ -162,7 +162,7 @@ A sample archive is here: http://downloads.munki.googlecode.com/git/site_default
 
 `managedsoftwareupdate` as part of its update check, attempts to download client customization resources. Typically, you can make these available from your Munki repo by creating a "client_resources" directory at the top level of the repo. If you want to make these available at a different URL, you can set Munki's **ClientResourceURL** to an alternate base URL. (This follows the pattern of ManifestURL, CatalogURL and PackageURL as alternate base URLs.)
 
-If Munki's **!ClientResourcesFilename** preference is defined, this filename will be used (appending ".zip") if needed; otherwise `managedsoftwareupdate` will request an archive with the same name as the primary manifest (plus ".zip"), falling back to "site_default.zip".
+If Munki's **ClientResourcesFilename** preference is defined, this filename will be used (appending ".zip") if needed; otherwise `managedsoftwareupdate` will request an archive with the same name as the primary manifest (plus ".zip"), falling back to "site_default.zip".
 
 Requests will be of the form "http://munki/repo/client_resources/site_default.zip". If no client customization resources are found, the default resources within Managed Software Update.app will be used.
 
@@ -170,6 +170,6 @@ Requests will be of the form "http://munki/repo/client_resources/site_default.zi
 
 Client customization resources are downloaded to Munki's data directory; typically `/Library/Managed Installs`, in a `client_resources` subdirectory, with the filename `custom.zip` -- no matter the name of the remote file at the URL.
 
-On launch, Managed Software Center.app checks for the existence of this file. If it exists, it's checked to see if it has the expected layout (top-level "resources" and "templates" directories), and if so, these directories are expanded into `~/Library/Caches/com.googlecode.munki.ManagedSoftwareCenter/html`, which is where Managed Software Center.app finds all of its HTML/CSS/!JavaScript, etc resources.
+On launch, Managed Software Center.app checks for the existence of this file. If it exists, it's checked to see if it has the expected layout (top-level "resources" and "templates" directories), and if so, these directories are expanded into `~/Library/Caches/com.googlecode.munki.ManagedSoftwareCenter/html`, which is where Managed Software Center.app finds all of its HTML/CSS/JavaScript, etc resources.
 
 You can open these same files (the ones in `~/Library/Caches/com.googlecode.munki.ManagedSoftwareCenter/html`) in Safari (and use Safari's web inspector, etc) to debug if things aren't behaving as you'd expect.
