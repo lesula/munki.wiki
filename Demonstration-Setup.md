@@ -1,4 +1,4 @@
-# Setting up a demonstration Munki Server
+_Setting up a demonstration Munki Server_
 
 # Introduction
 
