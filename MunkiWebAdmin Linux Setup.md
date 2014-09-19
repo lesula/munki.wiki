@@ -1,4 +1,4 @@
-# Basic setup info for MunkiWebAdmin on CentOS/RHEL 6
+_Basic setup info for MunkiWebAdmin on CentOS/RHEL 6_
 
 # Setting up MunkiWebAdmin on CentOS/RHEL 6
 
