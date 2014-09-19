@@ -1,5 +1,3 @@
-# Using Munki to configure a machine from scratch.
-
 # Introduction
 
 Many Mac administrators have adapted a modular approach to imaging using tools like InstaDMG or Apple's System Image Utility. The "modules" of the modular approach are Apple packages, and these tools build installation images using these packages.
