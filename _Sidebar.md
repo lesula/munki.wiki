@@ -90,7 +90,7 @@
   - [Office 2008](Munki And Office 2008)
   - [Office 2011 updates](Munki And Office 2011 Updates)
 - [[Xcode]]
-- [[Installing OS X with Munki]]
+- [Installing OS X with Munki](Installing OS X)
 - [[Updating Munki Tools]]
 
 ### MunkiWebAdmin
