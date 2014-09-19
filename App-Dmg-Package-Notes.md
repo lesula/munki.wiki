@@ -1,5 +1,3 @@
-# Notes on munki's support of disk images containing a single "drag-n-drop" application
-
 # Note
 
 **The appdmg install type is now deprecated**, having been superseded by [[copy_from_dmg|Copy-FromDMG]].
