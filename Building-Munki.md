@@ -1,5 +1,3 @@
-# Notes on building Munki from source
-
 # Introduction
 
 Munki releases are made available via Apple packages here:
