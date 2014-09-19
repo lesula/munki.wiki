@@ -159,7 +159,7 @@ If you'd like Munki to only check for the existence of a file and do not care ab
 
 When an Apple-style package is installed, it leaves a receipt on the machine. Metapackages leave multiple receipts. `makepkginfo` and `munkiimport` add the names and versions of those receipts to a "receipts" array in the pkginfo for a package.
 
-Here's is a receipts array for the Avid LE !QuickTime codecs, version 2.3.4:
+Here's is a receipts array for the Avid LE QuickTime codecs, version 2.3.4:
 
 ```xml
     	<key>receipts</key>
@@ -188,7 +188,7 @@ If you are troubleshooting, you can use the `pkgutil` tool on Snow Leopard and L
     No receipt for 'com.avid.avidcodecsle' found at '/'.
 ```
 
-In this case, the receipt for the Avid LE !QuickTime codecs was not found on this machine.
+In this case, the receipt for the Avid LE QuickTime codecs was not found on this machine.
 
 A common complication with receipts is this: with many metapackages, the installation logic results in only a subset of the subpackages being installed. Generally, the "receipts" list contains a receipt for every subpackage in a metapackage (and needs this info if Munki is asked to remove the software based on package receipts). But if it is normal and expected that not every subpackage will actually be installed, Munki will continually mark the item as not currently installed and offer to install it again and again.
 
