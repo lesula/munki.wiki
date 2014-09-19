@@ -1,5 +1,3 @@
-# Notes on the copy_from_dmg installer type
-
 # Introduction
 
 Starting with munki tools 0.6.0.633.0, munki supports a new "copy_from_dmg" installer type. This is a more generic mechanism for copying items from a disk image to the startup disk than the appdmg installer type.
@@ -74,7 +72,7 @@ The Google Earth disk image actually contains two items you might want to instal
 
 1. Create two separate pkginfo items, one for Google Earth.app and one for Google Earth Web Plug-in.plugin. You could then add an "update_for" key to the Google Earth Web Plug-in item, marking it as an update for Google Earth. When munki is instructed to install Google Earth, it will install the Google Earth Web Plug-in as well.<br><br>
 1. Combine the "installs" and "items_to_copy" sections from the two pkginfo items into a single pkginfo item.  makepkginfo currently only supports a single installation item when creating a copy_from_dmg pkginfo item, but the plist itself can support multiple items. Such a combined pkginfo item would look like this:
-
+```
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -147,3 +145,4 @@ The Google Earth disk image actually contains two items you might want to instal
     	<string>5.2.0.0.0</string>
     </dict>
     </plist>
+```
