@@ -12,11 +12,13 @@
 - [[managedsoftwareupdate]]
 - [[makecatalogs]]
 - [[manifestutil]]
+
 ### Munki configuration
 - [[configuration Preferences]]
 - [MCX](MCXSupportInMunki)
 - [[Apple Software Updates With Munki|Apple Software Updates]]
-- Manifests
+
+### Manifests
 - [[Manifests]]
 - [[Munki Optional Installs|Optional Installs]]
 - [[Conditional Items|Conditional items]]
