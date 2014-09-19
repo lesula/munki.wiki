@@ -1,12 +1,12 @@
 _Basic setup info for MunkiWebAdmin on OS X_
 
-# Setting up !MunkiWebAdmin on OS X
+# Setting up MunkiWebAdmin on OS X
 
-This is a guide walking you through a basic setup of !MunkiWebAdmin on an OS X machine.
+This is a guide walking you through a basic setup of MunkiWebAdmin on an OS X machine.
 
 This guide was most recently tested on 10 July 2013 on a Mac running OS X 10.8.4.
 
-Basic assumption: you host a munki repo on an OS X machine and want to add !MunkiWebAdmin to an existing setup.
+Basic assumption: you host a munki repo on an OS X machine and want to add MunkiWebAdmin to an existing setup.
 
 This setup demonstrates basic functionality only. It may not be optimal for your environment. See external documentation on implementing production Django applications for more information.
 
