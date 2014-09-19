@@ -1,5 +1,3 @@
-# One-sentence summary of this page.
-
 # Introduction
 
 There are many different ways that Munki can be used.  Let's outline a few of these setups.
