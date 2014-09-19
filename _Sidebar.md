@@ -93,8 +93,8 @@
 - [[Installing OS X with Munki]]
 - [[UpdatingMunkiTools]]
 
-### Munki Web Admin
-- [[Munki Web Admin|Introduction]]
+### MunkiWebAdmin
+- [Introduction](MunkiWebAdmin)
 - [OS X Setup](MunkiWebAdminOSXSetup)
-- [[Munki Web Admin Linux Setup|CentOS & RHEL 6 Setup]]
-- [[Munki Web Admin Ubuntu Setup|Ubuntu Setup]]
+- [RHEL Setup](MunkiWebAdmin Linux Setup)
+- [Ubuntu Setup](MunkiWebAdmin Ubuntu Setup)
