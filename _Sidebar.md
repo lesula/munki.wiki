@@ -44,20 +44,20 @@
 - [[Preflight And Postflight Scripts]]
   - [[Dynamic Client Configurations Via Preflight Scripting]]
   - [[Report Broken Client]]
-  - [[WPKG-like Dynamic Manifests Without CGI]]
-- [[MSULogging]]
-- [[MunkiWithGit]]
+  - [[WPKG like Dynamic Manifests Without CGI]]
+- [[MSU Logging]]
+- [[Munki With Git]]
 - [[Bootstrapping With Munki]]
 - [[License Seat Tracking]]
 
 ### Related tasks
 - [[Repackaging]]
-- [[CreatingDiskImages]]
+- [[Creating Disk Images]]
 - Stupid Munki Tricks
-  - [[WhatAreStupidMunkiTricks]]
-  - [[ManagingPrintersWithMunki]]
-  - [[ManagingAdminRightsWithMunki]]
-  - [[ExecuteMunkiWithLogoutHook]]
+  - [[What Are Stupid Munki Tricks]]
+  - [[Managing Printers With Munki]]
+  - [[Managing Admin Rights With Munki]]
+  - [[Execute Munki With LogoutHook]]
 
 ### Product-specific notes
 - [[App Store Apps]]
