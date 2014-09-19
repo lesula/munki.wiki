@@ -101,7 +101,7 @@ These items are checked against the available catalogs and added to a list of op
 
 managed_installs and managed_uninstalls have higher precedence than optional_installs, so if an item is in either a managed_installs or managed_uninstalls list, it will not be displayed in Managed Software Update.app as an available optional install.
 
-If a user chooses items to install or remove from the list of optional software, the choices are recorded in a locally-generated manifest: "/Library/Managed Installs/manifests/!SelfServeManifest". This manifest inherits its catalogs from the primary manifest (the one pointed to by the !ClientIdentifier) and is processed like any other manifest after all of the server-provided manifests have been processed.
+If a user chooses items to install or remove from the list of optional software, the choices are recorded in a locally-generated manifest: "/Library/Managed Installs/manifests/SelfServeManifest". This manifest inherits its catalogs from the primary manifest (the one pointed to by the ClientIdentifier) and is processed like any other manifest after all of the server-provided manifests have been processed.
 
 ### managed_updates
 
@@ -120,7 +120,7 @@ For managed_installs, managed_uninstalls and optional_installs, items are typica
     		<string>Firefox-3.0.9</string>
     		<string>Thunderbird</string>
 
-In the above example, the catalog(s) will be searched for the latest version of !MicrosoftOffice2008, version 3.0.9 of Firefox, and the latest version of Thunderbird. 
+In the above example, the catalog(s) will be searched for the latest version of MicrosoftOffice2008, version 3.0.9 of Firefox, and the latest version of Thunderbird. 
 
 Note that munki generally will not downgrade an existing install from a newer version to an older version, so specifying an older version in the managed_installs list will not downgrade existing installations.
 
