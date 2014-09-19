@@ -1,6 +1,5 @@
-- [[Table Of Contents|Table of Contents]]
-- Introduction
-- DiscussionGroup
+- [[Introduction]]
+- [[DiscussionGroup]]
 - [[Getting Started With Munki|Getting Started]]
 - [[Demonstration Setup|Demonstration Setup]]
 - [[Glossary]]
