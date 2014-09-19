@@ -70,6 +70,7 @@
   - [[Managing Admin Rights With Munki]]
   - [[Execute Munki With LogoutHook]]
 
+### More
 - [[Troubleshooting]]
 - [[Building Munki|Building Munki]]
 - [[Removing Munki|Removing Munki]]
