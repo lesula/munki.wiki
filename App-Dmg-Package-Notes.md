@@ -1,5 +1,3 @@
-# Note
-
 **The appdmg install type is now deprecated**, having been superseded by [[copy_from_dmg|Copy-FromDMG]].
 
 copy_from_dmg was released with the 0.6.2 munkitools, and can do everything appdmg can, plus more.  makepkginfo now creates pkginfo items with copy_from_dmg install methods instead of appdmg for "drag-and-drop" disk images. See http://code.google.com/p/munki/wiki/CopyFromDMG for more information.
