@@ -79,8 +79,8 @@
 - Adobe Products
   - [[Adobe Reader]]
   - [[Adobe Flash Player]]
-  - [[Acrobat 9 Pro]]
-  - [[Munki And Adobe CS3]]
+  - [Acrobat 9 Pro](Munki And Acrobat 9 Pro)
+  - [CS3](Munki And Adobe CS3)
   - [CS4](Munki And Adobe CS4)
   - [CS5](Munki And Adobe CS5)
   - [CS5 updates](Munki And Adobe CS5 Updates)
