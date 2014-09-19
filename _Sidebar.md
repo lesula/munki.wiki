@@ -1,10 +1,11 @@
 ### Introduction
-- [[Discussion Group]]
-- [[Getting Started With Munki]]
-- [[Demonstration Setup|Demonstration Setup]]
-- [[Glossary]]
-- [Frequently Asked Questions](FAQ)
-- [[Current Release Notes|Current Release Notes]]
+* [[Discussion Group]]
+* [[Getting Started With Munki]]
+* [[Demonstration Setup|Demonstration Setup]]
+* [[Glossary]]
+* [Frequently Asked Questions](FAQ)
+* [[Current Release Notes|Current Release Notes]]
+
 ### Tools
 - [[makepkginfo]]
 - [[munkiimport]]
