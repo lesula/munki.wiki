@@ -37,7 +37,7 @@ Now import a pkg, or disk image:
     Copying tl-3.1.1-client-osx.dmg to /Volumes/repo/pkgs/apps/tl-3.1.1-client-osx.dmg...
     Saving pkginfo to /Volumes/repo/pkgsinfo/apps/ThinLinc Client-3.1.1.0.0...
 
-...and then /Volumes/repo/pkgsinfo/apps/!ThinLinc Client-3.1.1.0.0 opens in !TextMate for additional editing. Once you're done with any editing, the command line shows:
+...and then /Volumes/repo/pkgsinfo/apps/ThinLinc Client-3.1.1.0.0 opens in TextMate for additional editing. Once you're done with any editing, the command line shows:
 
     Rebuild catalogs? [y/n] 
 
