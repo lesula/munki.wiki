@@ -1,5 +1,3 @@
-# Getting started with Munki
-
 # Introduction
 
 Simple getting started info.
@@ -67,4 +65,4 @@ See DemonstrationSetup for a walkthrough of setting up a demo Munki server and c
 
 ## Where to go for more info and help
 
-If, after working through the d619ad8f8c6c82f218fef31da4c9d9be, and reading the documentation here, and checking out the !MacTech "Introduction to Munki" articles ([http://www.mactech.com/articles/mactech/Vol.26/26.10/2610MacEnterprise-ManagingSoftwareInstallswithMunki/index.html Part 1](managedsoftwareupdate]) [Part 2](http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html) [Part 3](http://www.mactech.com/articles/mactech/Vol.26/26.12/2612MacEnterprise-ManagingSoftwareInstallswithMunki-Part3/index.html) [Part 4](http://www.mactech.com/articles/mactech/Vol.27/27.01/2701MacEnterprise-ManagingSoftwareInstallswithMunki-Part4/index.html)) you are still perplexed and need some help, post a a question on the [munki-dev Google Group](http://groups.google.com/group/munki-dev).
+If, after working through the [[demonstration setup|Demonstration-Setup]], and reading the documentation here, and checking out the MacTech "Introduction to Munki" articles ([Part 1](http://www.mactech.com/articles/mactech/Vol.26/26.10/2610MacEnterprise-ManagingSoftwareInstallswithMunki/index.html), [Part 2](http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html), [Part 3](http://www.mactech.com/articles/mactech/Vol.26/26.12/2612MacEnterprise-ManagingSoftwareInstallswithMunki-Part3/index.html), & [Part 4](http://www.mactech.com/articles/mactech/Vol.27/27.01/2701MacEnterprise-ManagingSoftwareInstallswithMunki-Part4/index.html)) you are still perplexed and need some help, post a a question on the [munki-dev Google Group](http://groups.google.com/group/munki-dev).
