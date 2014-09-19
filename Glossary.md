@@ -4,7 +4,7 @@
 
 A list of items available on the server, created by the makecatalogs tool.  There can be multiple catalogs.  Stored in the "catalogs" directory on the munki server.
 
-# Info File (or !PkgInfo File)
+# Info File (or PkgInfo File)
 
 A plist file that describes an installer item.  Stored in the "pkgsinfo" directory on the munki server.  Contains, among other things, a list of catalogs the installer item appears in.  All installer items are automatically included in the "all" catalog.
 
