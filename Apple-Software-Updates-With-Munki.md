@@ -1,5 +1,3 @@
-# Munki allows non-admin users to install Apple Software Updates
-
 # Introduction
 
 Munki can be configured to managed Apple Software Updates instead of the regular Software Update application, with the benefit that users don't need to be administrators to install updates.
