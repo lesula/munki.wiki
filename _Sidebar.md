@@ -65,7 +65,7 @@
 - [[Repackaging]]
 - [[Creating Disk Images]]
 - Stupid Munki Tricks
-  - [[What Are Stupid Munki Tricks]]
+  - [Introduction](What Are Stupid Munki Tricks)
   - [[Managing Printers With Munki]]
   - [[Managing Admin Rights With Munki]]
   - [[Execute Munki With LogoutHook]]
