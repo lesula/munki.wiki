@@ -5,15 +5,15 @@ _Details on Munki's preferences_
 munki stores its configuration info in the "ManagedInstalls" preferences domain. By default, this info is stored in /Library/Preferences/ManagedInstalls.plist, but you can also use MCX, configuration profiles, or /private/var/root/Library/Preferences/ManagedInstalls.plist, or a combination of these locations with the normal defaults precedence:
 
 - MCX/Configuration profiles
-- /private/var/root/Library/Preferences/|ManagedInstalls.plist
-- /Library/Preferences/|ManagedInstalls.plist
+- /private/var/root/Library/Preferences/ManagedInstalls.plist
+- /Library/Preferences/ManagedInstalls.plist
 
 # Details
 
 Here's a sample /Library/Preferences/ManagedInstalls.plist:
 
     <?xml version="1.0" encoding="UTF-8"?>
-    <|DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+    <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
     <dict>
       <key>ClientIdentifier</key>
@@ -68,7 +68,7 @@ Here's a sample /Library/Preferences/ManagedInstalls.plist:
 
 ## LogFile
 
-munki normally writes its logs to /Library/Managed Installs/Logs/, with the main log written to |ManagedSoftwareUpdate.log in that directory. Other logs are named "Install.log", "errors.log", and "warnings.log".  If you'd like the logs to be written somewhere else (for example /var/log or /Library/Logs), set |LogFile to the desired pathname of the main log:
+munki normally writes its logs to /Library/Managed Installs/Logs/, with the main log written to ManagedSoftwareUpdate.log in that directory. Other logs are named "Install.log", "errors.log", and "warnings.log".  If you'd like the logs to be written somewhere else (for example /var/log or /Library/Logs), set LogFile to the desired pathname of the main log:
 
 `sudo defaults write /Library/Preferences/ManagedInstalls LogFile "/var/log/munki/managedsoftwareupdate.log"`
 
@@ -88,7 +88,7 @@ This key (when present and value is set to True) causes munki to never notify us
 
 ## SuppressAutoInstall
 
-Normally, munki automatically installs and removes software if there are changes needed and that machine is at the loginwindow with no users logged in. If you have a need to do updates always and only with the consent of the user, setting |SuppressAutoInstall to True prevents munki from automatically installing updates (and processing removals).
+Normally, munki automatically installs and removes software if there are changes needed and that machine is at the loginwindow with no users logged in. If you have a need to do updates always and only with the consent of the user, setting SuppressAutoInstall to True prevents munki from automatically installing updates (and processing removals).
 
 ## SuppressLoginwindowInstall
 
@@ -96,11 +96,11 @@ Normally, munki automatically installs and removes software if there are changes
 
 ## ShowRemovalDetail
 
-By default, Managed Software Update.app suppresses detail on what will be removed, instead showing a simple "Software removals" entry in the list. If you'd like Managed Software Update.app to show specific detail about what will be removed, set |ShowRemovalDetail to True. This key has no effect on /usr/local/munki/managedsoftwareupdate, which always shows all detail.
+By default, Managed Software Update.app suppresses detail on what will be removed, instead showing a simple "Software removals" entry in the list. If you'd like Managed Software Update.app to show specific detail about what will be removed, set ShowRemovalDetail to True. This key has no effect on /usr/local/munki/managedsoftwareupdate, which always shows all detail.
 
 ## InstallRequiresLogout
 
-Managed Software Update.app enforces a logout before it installs or removes software only if one or more items to be installed/removed requires a logout or restart. You can force a logout for all updates by setting |InstallRequiresLogout to True. This key has no effect on running /usr/local/munki/managedsoftwareupdate from the command-line.
+Managed Software Update.app enforces a logout before it installs or removes software only if one or more items to be installed/removed requires a logout or restart. You can force a logout for all updates by setting InstallRequiresLogout to True. This key has no effect on running /usr/local/munki/managedsoftwareupdate from the command-line.
 
 ## AdditionalHttpHeaders
 
@@ -111,7 +111,7 @@ This key provides the ability to specify custom HTTP headers to be sent with all
                 <string>another-custom-header: bar value</string>
         </array>
 
-One could use this to obtain a cookie in a preflight script and update |ManagedInstalls.plist with the appropriate header.  However, it is recommended that you use Secure Config for sensitive data (i.e. cookie) since ManagedInstalls.plist is world-readable.
+One could use this to obtain a cookie in a preflight script and update ManagedInstalls.plist with the appropriate header.  However, it is recommended that you use Secure Config for sensitive data (i.e. cookie) since ManagedInstalls.plist is world-readable.
 
 # Secure Config
 
@@ -122,19 +122,19 @@ Munki will check for the existence of a configuration plist in the following sec
 
 This feature is necessary since `/Library/Preferences` is not meant for secure data, and `defaults write` sets plists to world-readable.  The secure config is protected by permissions of the `/private/var/root` directory, so file permissions are not a concern.
 
-**Note**: configs are loaded from the secure |ManagedInstalls.plist **after** the regular |ManagedInstalls.plist, so any configs set here will overwrite configs defined in |ManagedInstalls.plist|
+**Note**: configs are loaded from the secure ManagedInstalls.plist **after** the regular ManagedInstalls.plist, so any configs set here will overwrite configs defined in ManagedInstalls.plist!
 
 **Note**: the following configs are **required** in /Library/Preferences/ManagedInstalls.plist (or set via MCX), as the GUI portion of Munki runs as the logged in user, not root. **Do not** place them in the secure plist, or you may encounter unexpected behavior from Managed Software Update.app:
-- |ManagedInstallDir
-- |InstallAppleSoftwareUpdates
-- |AppleUpdatesOnly
-- |ShowRemovalDetail
-- |InstallRequiresLogout
+- ManagedInstallDir
+- InstallAppleSoftwareUpdates
+- AppleUpdatesOnly
+- ShowRemovalDetail
+- InstallRequiresLogout
 - HelpURL
 
 # Using the `defaults` command
 
-If you use the `/usr/bin/defaults` command to set values for keys in |ManagedInstalls.plist, remember that values default to the "string" type. If you are writing a boolean, integer, or array value, be sure to add the appropriate type flag. For example:
+If you use the `/usr/bin/defaults` command to set values for keys in ManagedInstalls.plist, remember that values default to the "string" type. If you are writing a boolean, integer, or array value, be sure to add the appropriate type flag. For example:
 
 `defaults write /Library/Preferences/ManagedInstalls SuppressAutoInstall -bool false`
 
