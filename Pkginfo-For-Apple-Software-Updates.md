@@ -12,16 +12,16 @@ Read more about Munki's support for installing Apple software updates [[Apple So
 
 This additional metadata does not and can not influence what updates are offered by Apple Software Update -- it can only provide additional information for Munki to use when displaying and installing available updates.
 
-Pkginfo items created for this purpose (providing additional Apple software update metadata) **should never be added to any manifest.** Think instead of the list of available Apple software updates as a dynamically generated manifest. If an update is offered by Apple Software Update (and therefore in this virtual Apple update manifest), Munki will check for an apple_update_metadata item with the same name as the update's !ProductKey.
+Pkginfo items created for this purpose (providing additional Apple software update metadata) **should never be added to any manifest.** Think instead of the list of available Apple software updates as a dynamically generated manifest. If an update is offered by Apple Software Update (and therefore in this virtual Apple update manifest), Munki will check for an apple_update_metadata item with the same name as the update's ProductKey.
 
 ### Identifying Updates
 
-Apple Software Update items are uniquely identified by their !ProductKey. You can find the !ProductKey in a Reposado product listing, or by getting detail on an update using Apple's Software Update Service.
+Apple Software Update items are uniquely identified by their ProductKey. You can find the ProductKey in a Reposado product listing, or by getting detail on an update using Apple's Software Update Service.
 
 If the item is currently offered by softwareupdate on a client machine, you can also do this:
-`softwareupdate -l -f /tmp/updatelist.plist` and examine /tmp/updatelist.plist for !ProductKeys.
+`softwareupdate -l -f /tmp/updatelist.plist` and examine /tmp/updatelist.plist for ProductKeys.
 
-Here's an example of using Reposado to find !ProductKeys for iTunes:
+Here's an example of using Reposado to find ProductKeys for iTunes:
 
     % ./repoutil --products | grep iTunes
     061-3453        iTunes Producer                                    1.6        2007-11-29  (Deprecated)
@@ -32,9 +32,9 @@ Here's an example of using Reposado to find !ProductKeys for iTunes:
     zzzz041-9792    iTunes                                             11.0.2     2013-02-21  
     041-8900        iTunes Producer                                    2.9.0      2013-03-06  
 
-The !ProductKey is displayed in the first column of the Product listing.
+The ProductKey is displayed in the first column of the Product listing.
 
-Munki uses the !ProductKey as the "name" of the update.
+Munki uses the ProductKey as the "name" of the update.
 
 ### Supported additional metadata keys:
 
