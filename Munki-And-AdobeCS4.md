@@ -15,11 +15,11 @@ Note that an Adobe deployment 'package' is really closer to an Installer ChoiceC
 ## Installing and Uninstalling Adobe CS4 apps
 
 - Use the CS4 Deployment Toolkit to create your deployment 'package':
-- Output is:
-- !AdobeUberInstaller
-- !AdobeUberInstaller.xml
-- !AdobeUberUninstaller
-- !AdobeUberInstaller.xml
+  - Output is:
+    - AdobeUberInstaller
+    - AdobeUberInstaller.xml
+    - AdobeUberUninstaller
+    - AdobeUberInstaller.xml
 - Make note of the total installed size reported by the Toolkit; you'll probably want to add this to the pkginfo file later.
 
 - Bundle the deployment package and installation files into a disk image following a very strict format (this is due to a a bug in Adobe's tools when dealing with disk images).
@@ -27,40 +27,40 @@ Note that an Adobe deployment 'package' is really closer to an Installer ChoiceC
 - Here is an example disk layout:
 
 - Adobe Photoshop CS4/           <- top level of DMG; same name as original install DMG volume.
-- !AdobeUberInstaller
-- !AdobeUberInstaller.xml        <- four files output from CS4 Deployment Toolkit
-- !AdobeUberUninstaller
-- !AdobeUberInstaller.xml
-- Adobe Photoshop CS4/         <- Install media folder from original disk image (or maybe DVD)
-- resources/
-- payloads/
-- extensions/
-- Deployment/
-- Setup.app
-- Bootstrapper.dmg
+  - AdobeUberInstaller
+  - AdobeUberInstaller.xml        <- four files output from CS4 Deployment Toolkit
+  - AdobeUberUninstaller
+  - AdobeUberInstaller.xml
+  - Adobe Photoshop CS4/         <- Install media folder from original disk image (or maybe DVD)
+    - resources/
+    - payloads/
+    - extensions/
+    - Deployment/
+    - Setup.app
+    - Bootstrapper.dmg
 
 - The key is the path to the Setup.app and the installation payloads must be exactly the same as on the original media (disk or disk image) -- the volume name must match and the folder(s) containing the payloads must be at the same relative paths.
 
-- The four !AdobeUber files should be either at the root level of the disk image, or one folder down. This allows you to have a single disk image that supports multiple install combinations. You can have multiple Adobe "packages", each in its own root-level directory.
+- The four AdobeUber files should be either at the root level of the disk image, or one folder down. This allows you to have a single disk image that supports multiple install combinations. You can have multiple Adobe "packages", each in its own root-level directory.
   
 - Test the DMG. If it doesn't do the right thing manually, it's not going to work via munki.
-- Copy to test machine
-- Mount the disk image. It should appear under /Volumes with the same name as original media.
-- `sudo /Volumes/Adobe\ Product\ Name/AdobeUberInstaller`
-- Make sure the install succeeds.
-- `sudo /Volumes/Adobe\ Product\ Name/AdobeUberUninstaller`
-- Make sure the uninstall is successful.
+  - Copy to test machine
+  - Mount the disk image. It should appear under /Volumes with the same name as original media.
+  - ``sudo /Volumes/Adobe\ Product\ Name/AdobeUberInstaller``
+  - Make sure the install succeeds.
+  - ``sudo /Volumes/Adobe\ Product\ Name/AdobeUberUninstaller``
+  - Make sure the uninstall is successful.
 
 - Optionally create an uninstaller disk image.
-- This is not strictly necessary. munki can use the installer disk image to do the uninstall. But consider:
-- munki will need to download the disk image, and may require a GB or several GBs of space to cache the image.
-- You can create a slimmed-down diskimage that supports uninstall only; these can be a fraction of the size of the full disk image needed for install.
-- To create a uninstaller disk image, simply create a read/write copy of the installer disk image and delete all the .dmg files in the payloads and extensions directories. Be sure to leave the Bootstrapper.dmg in place, though. Convert the trimmed-down image back to read-only compressed and you should find it takes up less than 10 percent of the space of the intstaller disk image.
+  - This is not strictly necessary. munki can use the installer disk image to do the uninstall. But consider:
+    - munki will need to download the disk image, and may require a GB or several GBs of space to cache the image.
+    - You can create a slimmed-down diskimage that supports uninstall only; these can be a fraction of the size of the full disk image needed for install.
+  - To create a uninstaller disk image, simply create a read/write copy of the installer disk image and delete all the .dmg files in the payloads and extensions directories. Be sure to leave the Bootstrapper.dmg in place, though. Convert the trimmed-down image back to read-only compressed and you should find it takes up less than 10 percent of the space of the intstaller disk image.
 
 - Upload the installer DMG and uninstaller DMG (if applicable) to munki server.
 - Use `/usr/bin/munki/makepkginfo` to create a skeleton pkginfo file; manual post-editing will certainly be required. Specifically, you will need to add "installs" items, which you can generate like so:
-- `makepkginfo -f /Applications/Adobe\ Photoshop\ CS4/Adobe\ Photoshop\ CS4.app`
-- munki needs these "installs" items since Adobe "packages" don't leave receipts like standard Apple packages.
+  - `makepkginfo -f /Applications/Adobe\ Photoshop\ CS4/Adobe\ Photoshop\ CS4.app`
+  - munki needs these "installs" items since Adobe "packages" don't leave receipts like standard Apple packages.
 - Treat like any other packages managed with munki.
 
 ## Deploying CS4 updates
@@ -68,9 +68,9 @@ Note that an Adobe deployment 'package' is really closer to an Installer ChoiceC
 - Download the update from Adobe's web site.  This should be a DMG containing a Setup.app that does the actual update install.
 - Upload the DMG to your munki server.
 - Use `/usr/bin/munki/makepkginfo` to create a skeleton pkginfo file; manual post-editing will certainly be required.  Specifically, you will need to add "installs" items, which you can generate like so:
-- `makepkginfo -f /Applications/Adobe\ Photoshop\ CS4/Adobe\ Photoshop\ CS4.app`
-- munki needs these "installs" items since Adobe "packages" don't leave receipts like standard Apple packages.
-- You'll almost certainly need to add "update_for" items as well so munki knows what items can be updated with this updater.
+  - `makepkginfo -f /Applications/Adobe\ Photoshop\ CS4/Adobe\ Photoshop\ CS4.app`
+  - munki needs these "installs" items since Adobe "packages" don't leave receipts like standard Apple packages.
+  - You'll almost certainly need to add "update_for" items as well so munki knows what items can be updated with this updater.
 - Treat like any other packages managed with munki.
 
 ## Other resources
