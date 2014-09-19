@@ -1,5 +1,3 @@
-# How to import Adobe Flash Player into your Munki rep.
-
 # Details
 
 Starting with release 10.1 of Adobe Flash Player, and at least through the current 10.3 releases, the item at the root of the disk image is NOT an Apple package, but rather a wrapper application. 
