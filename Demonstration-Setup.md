@@ -4,7 +4,7 @@
 
 Since Munki can use virtually any web server as its server, and since Mac OS X ships with Apache 2,  it’s very easy to set up a demonstration Munki server on any available Mac. You can even set up a Munki server on a single machine that is also a Munki client, and that is what we'll do here.
 
-  This wiki page is adapted and updated from the !MacTech column here: http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html
+  This wiki page is adapted and updated from the MacTech column [here](http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html)
 
 # Details
 
@@ -35,16 +35,15 @@ If you are running Lion or earlier, turn on Web Sharing in the Sharing preferenc
 
 If you are running Mountain Lion (and not Mountain Lion Server), you can turn on Apache 2 like so:
 
-   {{{
-   sudo apachectl start
-   }}}
+     sudo apachectl start
+
 
    This activates the Apache web server, and also activates the launchd job so that Apache will be active across restarts.
    To revert this change:
 
-   {{{
-   sudo apachectl stop
-   }}}
+
+     sudo apachectl stop
+
 
 Now that Apache is running, you can test your work so far. Using your favorite web browser, navigate to `http://localhost/munki_repo`. If you’ve done things correctly to this point, you should see a directory listing, showing the catalogs, manifests, pkgsinfo, and pkgs directories. If you don't see a directory listing, and you are using a web server other than OS X client's Web Sharing, see the following note.
 
@@ -54,13 +53,14 @@ Now that Apache is running, you can test your work so far. Using your favorite w
 
 We now have a working Munki repo – but it’s completely empty and not useful at all. So let’s start to populate the repo.
 
-We’re going to use some tools distributed with munki to import packages into our new Munki repo. Download the current munki installation package at http://code.google.com/p/munki/downloads/list.
+We’re going to use some tools distributed with munki to import packages into our new Munki repo. Download the current munki installation package at https://github.com/munki/munki/releases/latest.
 
 Install the Munki tools by mounting the disk image and double-clicking the Installer package and installing like any other package. A restart is required after installation.
 
 The tools you’ll use as an administrator are available from the command-line, and are installed in `/usr/local/munki`. This location is not in the standard search path, so you’ll need to either add this directory to your search paths, or be sure to type the full path when invoking these tools.
 
 The tool we will use to import packages into the munki repo is called `munkiimport`. We need to configure it before we can use it – telling it where to find our repo, among other things.
+
 
     bash-3.2$ /usr/local/munki/munkiimport --configure
     Path to munki repo (example: /Volumes/repo): /Users/Shared/munki_repo   
@@ -69,13 +69,14 @@ The tool we will use to import packages into the munki repo is called `munkiimpo
     pkginfo editor (examples: /usr/bin/vi or TextMate.app): TextMate.app <substitute your favorite text editor>
     Default catalog to use (example: testing): testing
 
+
 We are first asked for the path to the Munki repo, and since we set one up at `/Users/Shared/munki_repo`, that’s what we enter. 
 
 Next, we are asked for a repo fileshare URL. This is used when the repo is hosted on a remote file server, and this would typically be an afp:// or smb:// URL specifying the share. Since we’re hosting the repo on the local machine, we’ll leave this blank.
 
 We are then asked to specify an extension to append to the name of pkginfo files. Some admins prefer “.plist”, some prefer “.pkginfo”. Personally, I just leave it blank – Munki doesn’t care. 
 
-Next, you are asked for an editor to use for the pkginfo files. If you like command-line editors, you can specify `/usr/bin/vi` or `/usr/bin/emacs` for example. If you, like me, prefer GUI text editors, you can specify a GUI text editor application by name (but be sure to include the “.app” extension). I picked !TextMate.app, but you could choose !TextWrangler.app, BBEdit.app, or even !TextEdit.app.
+Next, you are asked for an editor to use for the pkginfo files. If you like command-line editors, you can specify `/usr/bin/vi` or `/usr/bin/emacs` for example. If you, like me, prefer GUI text editors, you can specify a GUI text editor application by name (but be sure to include the “.app” extension). I picked TextMate.app, but you could choose TextWrangler.app, BBEdit.app, or even TextEdit.app.
 
 Finally, you are asked for the default catalog new packages/pkginfo should be added to. We'll use a "testing" catalog for this.
 
@@ -112,7 +113,7 @@ We run the `munkiimport` tool and provide it a path to our downloaded disk image
 
 Finally, `munkiimport` copies the Firefox package to `/Users/Shared/munki_repo/pkgs/apps/mozilla/` and saves the pkginfo to `/Users/Shared/munki_repo/pkgsinfo/apps/mozilla/Firefox-10.0`.
 
-Since I chose !TextMate.app as my editor when I configured `munkiimport` earlier, `munkiimport` next opens the newly created pkginfo file in !TextMate. No matter which editor you choose, you'll see a standard Apple property list file (plist) describing the package you just imported.
+Since I chose TextMate.app as my editor when I configured `munkiimport` earlier, `munkiimport` next opens the newly created pkginfo file in TextMate. No matter which editor you choose, you'll see a standard Apple property list file (plist) describing the package you just imported.
 
 This gives you another opportunity to edit the pkginfo using your favorite text editor. We don’t need to make any changes, though, so we can just close it. If we return our attention to the terminal window we used to run `munkiimport`, we’ll see it’s prompting us for one more bit of information:
 
@@ -180,7 +181,7 @@ We’ve told the client tools the top-level URL for the munki repo -- `http://lo
 
     defaults read /Library/Preferences/ManagedInstalls
 
-Make sure the values of "SoftwareRepoURL" and "!ClientIdentifier" are as expected.
+Make sure the values of "SoftwareRepoURL" and "ClientIdentifier" are as expected.
 
 ## Testing the Munki client software
 
@@ -229,9 +230,9 @@ If you click on **Update now**, you’ll be asked if you want to install without
 
 You've set up a demonstration of Munki's server and client components.
 
-For a more in-depth introduction to Munki, see these !MacTech articles:
+For a more in-depth introduction to Munki, see these MacTech articles:
 
-http://www.mactech.com/articles/mactech/Vol.26/26.10/2610MacEnterprise-ManagingSoftwareInstallswithMunki/index.html<br>
-http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html<br>
-http://www.mactech.com/articles/mactech/Vol.26/26.12/2612MacEnterprise-ManagingSoftwareInstallswithMunki-Part3/index.html<br>
-http://www.mactech.com/articles/mactech/Vol.27/27.01/2701MacEnterprise-ManagingSoftwareInstallswithMunki-Part4/index.html
+[Part 1](http://www.mactech.com/articles/mactech/Vol.26/26.10/2610MacEnterprise-ManagingSoftwareInstallswithMunki/index.html)  
+[Part 2](http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html)  
+[Part 3](http://www.mactech.com/articles/mactech/Vol.26/26.12/2612MacEnterprise-ManagingSoftwareInstallswithMunki-Part3/index.html)  
+[Part 4](http://www.mactech.com/articles/mactech/Vol.27/27.01/2701MacEnterprise-ManagingSoftwareInstallswithMunki-Part4/index.html)  
