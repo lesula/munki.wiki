@@ -216,7 +216,7 @@ This is a preview release for Munki 0.8.3. Do not use in a production environmen
 
 - munkiimport now supports all makepkginfo options. Thanks to Heig Gregorian.
 
-- Previously, if !ClientIdentifier is empty or undefined, Munki would ask for manifests in the following order:
+- Previously, if ClientIdentifier is empty or undefined, Munki would ask for manifests in the following order:
 
 1. Fully qualified hostname
 1. "Short" hostname
@@ -237,7 +237,7 @@ Thanks to Nate Walck.
 
 - French and Finnish localizations. Thanks to Claude Perrin and Hannes Juutilainen.
 
-- !ApplicationInventory.plist now includes non-bundle applications.
+- ApplicationInventory.plist now includes non-bundle applications.
 
 - Miscellaneous bug fixes.
 
@@ -251,7 +251,7 @@ This is the official release for munki tools 0.8.2.
 
 - Munki preferences stored in /var/root/Library/Preferences/ManagedInstalls.plist do not work as expected under Mountain Lion DP.
 
-- A corrupt !LaunchServices database may cause managedsoftwareupdate to throw a !FileNotFound exception and exit.
+- A corrupt LaunchServices database may cause managedsoftwareupdate to throw a FileNotFound exception and exit.
 
 ## Change log
 
@@ -278,7 +278,7 @@ This is a release candidate for munki tools 0.8.2. Please test in your environme
 
 - Fixed a typo in some Managed Software Update output
 
-- Skip /.!MobileBackups directory when scanning for apps
+- Skip /.MobileBackups directory when scanning for apps
 
 - make sure all Exceptions are converted to strings before sending to munkicommon.display_error() (Fix for "object has no attribute 'rstrip'" errors)
 
@@ -343,7 +343,7 @@ Changes in this release:
 
 - `managedsoftwareupdate` now waits to call Managed Software Update.app to notify the user until after the postflight script has finished executing.
 
-- Application inventory now written to /Library/Managed Installs/!ApplicationInventory.plist for use by reporting scripts.
+- Application inventory now written to /Library/Managed Installs/ApplicationInventory.plist for use by reporting scripts.
 
 - Other miscellaneous tweaks and bug fixes.
 
@@ -361,7 +361,7 @@ Some of the new features available in this release:
 
 - force_install_after_date: See http://code.google.com/p/munki/wiki/PkginfoFiles#force_install_after_date
 
-- Completely rewritten support for checking for, downloading and installing Apple Software Updates that should be compatible with a larger number of Apple updates.  **Note:** If you point Munki to a custom SoftwareUpdateServerURL, or use a custom CatalogURL in com.apple.!SoftwareUpdate (either directly or by using MCX), you must point to the actual OS-specific catalog, and not rely on Apache URL rewrites. (In other words, using a CatalogURL of the form 'http://<your server>:8088/index.sucatalog' will not currently work correctly with Munki.)
+- Completely rewritten support for checking for, downloading and installing Apple Software Updates that should be compatible with a larger number of Apple updates.  **Note:** If you point Munki to a custom SoftwareUpdateServerURL, or use a custom CatalogURL in com.apple.SoftwareUpdate (either directly or by using MCX), you must point to the actual OS-specific catalog, and not rely on Apache URL rewrites. (In other words, using a CatalogURL of the form 'http://<your server>:8088/index.sucatalog' will not currently work correctly with Munki.)
 
 - And, of course, lots of miscellaneous bug fixes and tweaks. See http://code.google.com/p/munki/source/list for recent changes.
 
@@ -384,7 +384,7 @@ Some of the new features available in this release:
 
 - The munki tools can now be used without a munki repo if all you are interested in is allowing users to install Apple Software Updates without needing admin rights. See: AppleSoftwareUpdatesWithMunki
 
-- A new secure configuration file option to store sensitive munki settings that might be risky to store in /Library/Preferences/!ManagedInstalls.plist, which is world-readable. See: http://code.google.com/p/munki/wiki/configuration#Secure_Config
+- A new secure configuration file option to store sensitive munki settings that might be risky to store in /Library/Preferences/ManagedInstalls.plist, which is world-readable. See: http://code.google.com/p/munki/wiki/configuration#Secure_Config
 
 - Support for "forced" installs and uninstalls.  See:
 http://code.google.com/p/munki/wiki/PkginfoFiles#Forced_Installs_and_Uninstalls
@@ -393,13 +393,13 @@ http://code.google.com/p/munki/wiki/PkginfoFiles#Forced_Installs_and_Uninstalls
 
 - New 'munkiimport' tool for importing installer items into a munki repo. See: http://code.google.com/p/munki/wiki/munkiimport
 
-- munki now uses the !LaunchServices database and Spotlight to search for applications that are not in their default location; this is faster than the previous System Profiler implementation and finds more apps on Leopard.
+- munki now uses the LaunchServices database and Spotlight to search for applications that are not in their default location; this is faster than the previous System Profiler implementation and finds more apps on Leopard.
 
 - New method for installing Apple Software Updates that is more reliable than prior methods.
 
 - German language localization of Managed Software Update.app, and readiness for additional localizations. Thanks to Martin R. Hufsky.
 
-- MCX support for the preferences normally specified in !ManagedInstalls.plist. Thanks to Dan Roque.
+- MCX support for the preferences normally specified in ManagedInstalls.plist. Thanks to Dan Roque.
 
 - An MCX manifest in Managed Software Update.app
 
@@ -434,17 +434,17 @@ http://code.google.com/p/munki/wiki/PkginfoFiles#Forced_Installs_and_Uninstalls
 
 - Removed support for "modifies" dependency type. This was deprecated several months ago.
 
-- Support for SHA-256 checksum to verify downloaded package integrity. makepkginfo now generates this checksum for pkginfo items. The !PackageVerificationMode key in !ManagedInstalls.plist controls this behavior. Set  !PackageVerificationMode to "none" to disable package verification. The default is "hash"; the checksum will be verified if it exists; set the !PackageVerificationMode to "hash-strict" to require checksums verification on all downloads. Thanks to Justin !McWilliams for this submission.
+- Support for SHA-256 checksum to verify downloaded package integrity. makepkginfo now generates this checksum for pkginfo items. The PackageVerificationMode key in ManagedInstalls.plist controls this behavior. Set  PackageVerificationMode to "none" to disable package verification. The default is "hash"; the checksum will be verified if it exists; set the PackageVerificationMode to "hash-strict" to require checksums verification on all downloads. Thanks to Justin McWilliams for this submission.
 
-- preflight and postflight scripts are now checked for security: they must be owned by the user running the managedsoftwareupdate process (this is generally root), the group must match that of the munki process (or be 'wheel') and the scripts must not be world-writable.  Thanks to Justin !McWilliams for this submission.
+- preflight and postflight scripts are now checked for security: they must be owned by the user running the managedsoftwareupdate process (this is generally root), the group must match that of the munki process (or be 'wheel') and the scripts must not be world-writable.  Thanks to Justin McWilliams for this submission.
 
-- Support for additional HTTP headers to be sent when communicating with the munki server. These headers are specified in /Library/Preferences/!ManagedInstalls.plist in the key "!AdditionalHttpHeaders", which is an array of strings, each with an HTTP header:
+- Support for additional HTTP headers to be sent when communicating with the munki server. These headers are specified in /Library/Preferences/ManagedInstalls.plist in the key "AdditionalHttpHeaders", which is an array of strings, each with an HTTP header:
         <key>AdditionalHttpHeaders</key> 
         <array> 
                 <string>Key-With-Optional-Dashes: Foo Value</string> 
                 <string>another-custom-header: bar value</string> 
         </array>
-One could use this to obtain a cookie in a preflight script and update !ManagedInstalls.plist with the appropriate header.  Thanks to Justin !McWilliams for this submission. 
+One could use this to obtain a cookie in a preflight script and update ManagedInstalls.plist with the appropriate header.  Thanks to Justin McWilliams for this submission. 
 
 - Installation of Adobe CS5 products should now install Adobe Help and Adobe Media Player if they are included in the install.
 
@@ -475,25 +475,25 @@ Fixed version number returned by managedsoftwareupdate -V
 - Partial download resumption
 - Using E-Tags instead of modification dates to determine if a file has changed on the server
 
-- Support for using a client certificate CN as the client identifier (defaults write /Library/Preferences/!ManagedInstalls UseClientCertificateCNAsClientIdentifier -bool YES)
+- Support for using a client certificate CN as the client identifier (defaults write /Library/Preferences/ManagedInstalls UseClientCertificateCNAsClientIdentifier -bool YES)
 
 
 ## 0.5.0 Release notes - 08 March 2010
 
-- Managed Software Update.app rewritten in Cocoa-Python (PyObjC), replacing the !AppleScript Studio application.
-- Managed Software Update.app now launched via a !LaunchAgent to follow Apple recommendations on not calling !LaunchServices from a daemon context.
+- Managed Software Update.app rewritten in Cocoa-Python (PyObjC), replacing the AppleScript Studio application.
+- Managed Software Update.app now launched via a LaunchAgent to follow Apple recommendations on not calling LaunchServices from a daemon context.
 
-- !MunkiStatus.app moved from /Library/Application Support/Managed Installs to  inside the Managed Software Update.app application bundle (in /Applications/Utilities/Managed Software Update.app/Contents/Resources/)
+- MunkiStatus.app moved from /Library/Application Support/Managed Installs to  inside the Managed Software Update.app application bundle (in /Applications/Utilities/Managed Software Update.app/Contents/Resources/)
 
 - Some work done to make munki behave better if Fast User Switching is enabled:
 - Managed Software Update.app will warn if there are multiple users logged in and refuse to initiate an update if an update requires a restart.
-- !MunkiStatus.app should now properly display in front of the loginwindow when Fast User Switching is active and we're switched to the loginwindow with (possibly) a user switched out.
-- a new tool (/usr/local/munki/launchapp) is used by the !LaunchAgents that launch Managed Software Update.app and !MunkiStatus.app to ensure the app is launched only in the context of the current GUI user.
+- MunkiStatus.app should now properly display in front of the loginwindow when Fast User Switching is active and we're switched to the loginwindow with (possibly) a user switched out.
+- a new tool (/usr/local/munki/launchapp) is used by the LaunchAgents that launch Managed Software Update.app and MunkiStatus.app to ensure the app is launched only in the context of the current GUI user.
 - /usr/bin/munki/managedsoftwareupdate checks for switched-out GUI users before restarting after an update session that requires a restart.
 
-- appleupdates.getSoftwareUpdateInfo() now scans a packages in a downloaded distribution for !RestartAction info. This addresses a case where the .dist file has no !RestartAction info, but one or more of the subpackages does.
+- appleupdates.getSoftwareUpdateInfo() now scans a packages in a downloaded distribution for RestartAction info. This addresses a case where the .dist file has no RestartAction info, but one or more of the subpackages does.
 
-- Running makepkginfo no longer causes a default !ManagedInfo.plist file to be written to /Library/Preferences if the file does not already exist.
+- Running makepkginfo no longer causes a default ManagedInfo.plist file to be written to /Library/Preferences if the file does not already exist.
 
 - Support for suppressing package relocation for bundle-style packages. Add:
     <key>suppress_bundle_relocation</key>
@@ -507,7 +507,7 @@ Fixed version number returned by managedsoftwareupdate -V
 ## 0.4.9 Release notes - Jan 06 2010
 
 - Support for Adobe Acrobat Pro 9 updater disk images.
-- !MunkiStatus now launched indirectly via a !LaunchAgent to follow Apple recommendations on not calling !LaunchServices from a daemon context.
+- MunkiStatus now launched indirectly via a LaunchAgent to follow Apple recommendations on not calling LaunchServices from a daemon context.
 - Various fixes for Adobe edge cases.
 
 ## 0.4.8 Release notes - Dec 04 2009
@@ -522,20 +522,20 @@ Fixed version number returned by managedsoftwareupdate -V
 - New errors.log and warnings.log contain only the most recent errors and warnings
 
 - Changes to reporting:
-- /Library/Managed Installs/!InstallInfo.plist now contains ONLY items that need to be installed or removed.
-- /Library/Managed Installs/!ManagedInstallReport.plist is a comphrensive summary of the most recent managedsoftwareupdate session. It contains info on:
-- !ManagedInstallVersion
-- !AvailableDiskSpace
-- !ConsoleUser
-- !MachineInfo
-- !ManifestName
-- !StartTime/!EndTime
-- !ItemsToInstall/!ItemsToRemove
-- !InstallResults/!RemovalResults
-- !ManagedInstalls
-- !ManagedRemovals
-- !ProblemInstalls
-- !ProblemRemovals
+- /Library/Managed Installs/InstallInfo.plist now contains ONLY items that need to be installed or removed.
+- /Library/Managed Installs/ManagedInstallReport.plist is a comphrensive summary of the most recent managedsoftwareupdate session. It contains info on:
+- ManagedInstallVersion
+- AvailableDiskSpace
+- ConsoleUser
+- MachineInfo
+- ManifestName
+- StartTime/EndTime
+- ItemsToInstall/ItemsToRemove
+- InstallResults/RemovalResults
+- ManagedInstalls
+- ManagedRemovals
+- ProblemInstalls
+- ProblemRemovals
 - Errors
 - Warnings
 
@@ -552,7 +552,7 @@ Fixed version number returned by managedsoftwareupdate -V
 
 - pkginfo now has an optional "package_path" key, which is a string containing a relative path to the package to be installed on a disk image. This allows munki to install items that aren't at the root of the disk image, and to install the "correct" item when there are multiple packages at the disk image root.
 
-- /Library/Preferences/!ManagedInstalls.plist now supports explicit URLs for:
+- /Library/Preferences/ManagedInstalls.plist now supports explicit URLs for:
 - ManifestURL - example - "http://munki/repo/manifests/"
 - CatalogURL  - example - "http://munki/repo/catalogs/"
 - PackageURL  - example - "http://differentserver/pkgs/"
@@ -583,7 +583,7 @@ An example:
               <string>AdobeCS4MasterCollection</string>
     	</array>
 
-The !PhotoshopCameraRaw item is an update for PhotoshopCS4, AdobeCS4DesignStandard, and the AdobeCS4MasterCollection. 
+The PhotoshopCameraRaw item is an update for PhotoshopCS4, AdobeCS4DesignStandard, and the AdobeCS4MasterCollection. 
 
 Whenever munki processes a managed_installs item or removals item, it looks in the currently available catalogs for items that declare they are updates for the current item, and will add them to the list of things to install or remove. You can use the 'requires' key to ensure the updates are installed in the correct order.
 
@@ -651,7 +651,7 @@ To turn it on,
 
    `defaults write /Library/Preferences/ManagedInstalls InstallAppleSoftwareUpdates -bool YES`
 
-Since it's using Apple's tools, it should talk to whichever Software Update Server you have configured (via MCX or in /Library/Preferences/com.apple.!SoftwareUpdate.plist).  If none is configured, it talks to Apple's SUS.
+Since it's using Apple's tools, it should talk to whichever Software Update Server you have configured (via MCX or in /Library/Preferences/com.apple.SoftwareUpdate.plist).  If none is configured, it talks to Apple's SUS.
 
 If you'd like the munkitools to use an alternate SUS URL:
 
@@ -661,7 +661,7 @@ Some notes:
 
 - Most of the code for Apple Updates is in munkilib/appleupdates.py; some is in managedsoftwareupdate.
 
-- On Leopard, when checking for updates, appleupdates.py uses /System/Library/!CoreServices/Software Update.app/Contents/Resources/!SoftwareUpdateCheck
+- On Leopard, when checking for updates, appleupdates.py uses /System/Library/CoreServices/Software Update.app/Contents/Resources/SoftwareUpdateCheck
 - On Snow Leopard, /usr/sbin/softwareupdate is used.
 
 - Since I could not get the 'install-and-restart' behavior of Software Update.app working consistently to my satlisfaction, I've gone back to the approach of using /usr/sbin/installer install the items downloaded by softwareupdate (using existing code in munkilib/installer.py).  The last time I tried this, I kept finding downloads /usr/sbin/installer refused to install.  I'm trying a slightly different approach this time and have not yet had an issue, but the sample size is small.
