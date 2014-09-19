@@ -1,5 +1,3 @@
-# Information on conditional_items in Munki manifests
-
 # Introduction
 
 This mechanism allows Munki to conditionally install or remove items based on certain conditions.
