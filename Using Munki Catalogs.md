@@ -12,7 +12,7 @@ test machines before making software updates available to all production Mac OS 
 Munki catalogs are searched in the same order as they are specified in the client
 manifest; if a software item is available in more than one catalog, the version in the earliest listed catalog will be used. Please be aware that development and testing catalog key entries should be placed before the production entry. As such, the earlier catalog entries will take precedence over the later entries in the manifest. Also, if there are no catalog entries in a particular client munki manifest, then the catalog listed in the parent manifest will be used.
 
-As a caveat, munki catalogs are not recommended for making arbitrary or logical software groupings like "!AdobeApps" or "Utilities", but rather for unstable/stable or development/test/production staging, or similar deployment workflow purposes. 
+As a caveat, munki catalogs are not recommended for making arbitrary or logical software groupings like "AdobeApps" or "Utilities", but rather for unstable/stable or development/test/production staging, or similar deployment workflow purposes. 
 
 ### Catalog naming
 
