@@ -1,5 +1,3 @@
-# Info on munki's support for installer ChoiceChangesXML files
-
 # Introduction
 
 Munki supports embedding metapackage ChoiceChangesXML information into a pkginfo item to customize the installation of a metapackage.
