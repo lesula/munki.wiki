@@ -95,6 +95,6 @@
 
 ### MunkiWebAdmin
 - [Introduction](MunkiWebAdmin)
-- [OS X Setup](MunkiWebAdminOSXSetup)
-- [RHEL Setup](MunkiWebAdmin Linux Setup)
+- [OS X Setup](MunkiWebAdmin OSX Setup)
+- [RHEL/CentOS Setup](MunkiWebAdmin Linux Setup)
 - [Ubuntu Setup](MunkiWebAdmin Ubuntu Setup)
