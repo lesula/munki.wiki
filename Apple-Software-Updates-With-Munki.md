@@ -6,9 +6,12 @@ Munki can be configured to managed Apple Software Updates instead of the regular
 # Details
 
 To manage Apple Software Updates with Munki, set InstallAppleSoftwareUpdates to True in [/Library/Preferences/ManagedInstalls.plist](configuration):
+
         <key>InstallAppleSoftwareUpdates</key>
         <true/>
-Or using `defaults`:
+
+Or using defaults:
+
     defaults write /Library/Preferences/ManagedInstalls InstallAppleSoftwareUpdates -bool True
 
 You may also direct Munki to use a different Apple Software Update server (for example, one you host internally) by settings the XXX key in /Library/Preferences/ManagedInstalls.plist to the appropriate CatalogURL:
