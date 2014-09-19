@@ -40,7 +40,7 @@
 ### Advanced configuration
 - Securing the Munki repo
   - [Using SSL client certificates](UsingMunkiWithSSLClientCertificates)
-  - [[Securing Munki Using Basic Authentication|Using Basic Authentication]]
+  - [[Using Basic Authentication]]
 - PreflightAndPostflightScripts
   - [[DynamicClientConfigurationsViaPreflightScripting]]
   - [[ReportBrokenClient]]
