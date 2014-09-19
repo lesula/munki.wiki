@@ -1,4 +1,4 @@
-# Information about munki preflight and postflight scripts
+_Information about munki preflight and postflight scripts_
 
 # Introduction
 
