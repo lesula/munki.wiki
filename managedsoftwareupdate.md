@@ -16,10 +16,10 @@ This is the main client tool. It functions in a similar manner to Apple's `softw
 | short | the&nbsp;long&nbsp;command&nbsp;&nbsp;&nbsp;| description |
 --- | ----------- | :--- |
 | -h | --help  | Show a help message and exit |
-| -a | --auto | Used by launchd !LaunchAgent for scheduled runs. No user feedback or intervention. All other options ignored. |
-| -l | --logoutinstall | Used by launchd !LaunchAgent when running at the loginwindow. |
+| -a | --auto | Used by launchd LaunchAgent for scheduled runs. No user feedback or intervention. All other options ignored. |
+| -l | --logoutinstall | Used by launchd LaunchAgent when running at the loginwindow. |
 | | --installwithnologout | Used by Managed Software Update.app when user triggers an install without logging out. |
-| | --manualcheck  | Used by launchd !LaunchAgent when checking manually. |
+| | --manualcheck  | Used by launchd LaunchAgent when checking manually. |
 | -m | --munkistatusoutput | Provides GUI progress feedback when installing. |
 | | --id=ID | Alternate identifier for catalog retreival |
 | -q | --quiet | Quiet mode. Logs messages, but nothing to stdout. --verbose is ignored if --quiet is used. |
@@ -45,10 +45,10 @@ Client asks for a main manifest.  It's retrieved.  Main manifest contains some m
 http://webserver/repo/manifests/**arbitrarystring**
 
 
-2) If no --id option is passed, it looks for a !ClientIdentifier value in /Library/Preferences/!ManagedInstalls.plist and uses that.
+2) If no --id option is passed, it looks for a ClientIdentifier value in /Library/Preferences/ManagedInstalls.plist and uses that.
 
 
-3) If no !ClientIdentifier is available, it uses the fully-qualified hostname of the machine:
+3) If no ClientIdentifier is available, it uses the fully-qualified hostname of the machine:
 
 http://webserver/repo/manifests/**hostname.mycompany.com**
 
@@ -79,6 +79,6 @@ We then check the items to see if they are already installed.
 For items that are not installed, or have an older version, we download installer items and put them in a staging folder.
 
 (any items previously staged that have no corresponding catalog item are removed from the staging folder - this covers the case where an item is erroneously added to a manifest and then removed before it is actually installed)
-Using the dependency info and the catalog items, we build a list of items to be installed and their order. (!InstallInfo.plist)
+Using the dependency info and the catalog items, we build a list of items to be installed and their order. (InstallInfo.plist)
 
 Unless the --auto option is passed, after checking for and downloading updates, managedsoftwareupdate will quit. You'll need to run it a second time with --installonly to get it to install the updates.  This is a safety measure to make it less likely you'll accidently install something that requires a restart underneath a logged-in user.
