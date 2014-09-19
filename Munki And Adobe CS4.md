@@ -1,4 +1,4 @@
-# Notes on using munki with the Adobe CS4 apps
+_Notes on using munki with the Adobe CS4 apps_
 
 # Introduction
 
