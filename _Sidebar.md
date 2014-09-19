@@ -1,6 +1,6 @@
 - [[Introduction]]
-- [[Discussion Group|Discussion-Group]]
-- [[Getting Started With Munki|Getting-Started]]
+- [[Discussion Group]]
+- [[Getting Started With Munki]]
 - [[Demonstration Setup|Demonstration Setup]]
 - [[Glossary]]
 - [Frequently Asked Questions](FAQ)
