@@ -2,15 +2,15 @@ _Details on Munki's preferences_
 
 # Introduction
 
-munki stores its configuration info in the "|ManagedInstalls" preferences domain. By default, this info is stored in /Library/Preferences/|ManagedInstalls.plist, but you can also use MCX (as of the 0.7.0 release) or /private/var/root/Library/Preferences/|ManagedInstalls.plist, or a combination of these locations with the normal defaults precedence:
+munki stores its configuration info in the "ManagedInstalls" preferences domain. By default, this info is stored in /Library/Preferences/ManagedInstalls.plist, but you can also use MCX, configuration profiles, or /private/var/root/Library/Preferences/ManagedInstalls.plist, or a combination of these locations with the normal defaults precedence:
 
-- MCX
+- MCX/Configuration profiles
 - /private/var/root/Library/Preferences/|ManagedInstalls.plist
 - /Library/Preferences/|ManagedInstalls.plist
 
 # Details
 
-Here's a sample /Library/Preferences/|ManagedInstalls.plist:
+Here's a sample /Library/Preferences/ManagedInstalls.plist:
 
     <?xml version="1.0" encoding="UTF-8"?>
     <|DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -27,7 +27,7 @@ Here's a sample /Library/Preferences/|ManagedInstalls.plist:
     </dict>
     </plist>
 
-# Supported |ManagedInstalls Keys
+# Supported ManagedInstalls Keys
 
 | *Key* | *Type* | *Default* | *Description* |
 | --- | -------- | ------- | ----------- |
