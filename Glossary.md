@@ -1,4 +1,4 @@
-# Definition of common munki terms.
+_Definition of common munki terms._
 
 # Catalog
 
