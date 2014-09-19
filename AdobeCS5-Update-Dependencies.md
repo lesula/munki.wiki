@@ -1,5 +1,3 @@
-# List of dependencies for Adobe CS5 Products.
-
 ### Introduction
 
 The purpose of this list is so that when installing Adobe CS5 products using munki, one can determine which updates are needed to bring a fresh install fully up to date.  This list is ordered by Product and also by Update.  This allows for easier creation of update_for keys in your pkginfo files.
