@@ -1,4 +1,4 @@
-# Introduction to Munki 2
+_Introduction to Munki 2_
 
 # Introduction
 
