@@ -50,6 +50,16 @@
 - [[Bootstrapping With Munki]]
 - [[License Seat Tracking]]
 
+### Munki 2
+- [[Munki2 Introduction]]
+- [[Munki Links|Munki Protocol Links]]
+- [[Product Icons|Product icons]]
+- [[Screenshots In Product Descriptions|Screenshots in Product Descriptions]]
+- [[Client Customization|Client customization]]
+- [[Custom Help Content|Custom Help content]]
+- [Building Munki 2](Building Munki2 Pkgs)
+- [Upgrading to Munki 2](Upgrading To Munki2)
+
 ### Related tasks
 - [[Repackaging]]
 - [[Creating Disk Images]]
@@ -58,6 +68,11 @@
   - [[Managing Printers With Munki]]
   - [[Managing Admin Rights With Munki]]
   - [[Execute Munki With LogoutHook]]
+
+- [[Troubleshooting]]
+- [[Building Munki|Building Munki]]
+- [[Removing Munki|Removing Munki]]
+- [[More Links And Tools|More Links and Tools]]
 
 ### Product-specific notes
 - [[App Store Apps]]
@@ -83,18 +98,3 @@
 - [OS X Setup](MunkiWebAdminOSXSetup)
 - [[Munki Web Admin Linux Setup|CentOS & RHEL 6 Setup]]
 - [[Munki Web Admin Ubuntu Setup|Ubuntu Setup]]
-
-- [[Troubleshooting]]
-- [[Building Munki|Building Munki]]
-- [[Removing Munki|Removing Munki]]
-- [[More Links And Tools|More Links and Tools]]
-
-### Munki 2
-- [[Munki2 Introduction]]
-- [[Munki Links|Munki Protocol Links]]
-- [[Product Icons|Product icons]]
-- [[Screenshots In Product Descriptions|Screenshots in Product Descriptions]]
-- [[Client Customization|Client customization]]
-- [[Custom Help Content|Custom Help content]]
-- [Building Munki 2](Building Munki2 Pkgs)
-- [Upgrading to Munki 2](Upgrading To Munki2)
