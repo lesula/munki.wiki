@@ -5,8 +5,9 @@
 Usage: `/usr/local/munki/makecatalogs [[/path/to/repo](options])`
 
 Options:
-|| -h || --help || show this help message and exit ||
-|| -V || --version || Print the version of the munki tools and exit. ||
+
+    -h, --help            show this help message and exit
+    -V, --version         Print the version of the munki tools and exit.
 
 This tool scans the repo/pkgsinfo directory and builds catalogs from the pkginfo files.
 
