@@ -1,5 +1,3 @@
-# Using a blocking_applications list to control when software is installed.
-
 # Introduction
 
 Munki supports the concept of 'blocking_applications'. This causes Munki to skip unattended_installs or uninstalls if certain applications are running, and causes Managed Software Update.app to warn the user to quit conflicting applications if they are running when the user chooses to update without logging out.
