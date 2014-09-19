@@ -1,12 +1,10 @@
-# Home page for documentation on MunkiWebAdmin.
-
 # Introduction
 
-!MunkiWebAdmin is a Django web application that incorporates the functionality of the !MunkiReport project and also provides the ability to browse catalogs, and browse and edit manifests of an existing Munki repo.
+MunkiWebAdmin is a Django web application that incorporates the functionality of the!MunkiReport project and also provides the ability to browse catalogs, and browse and edit manifests of an existing Munki repo.
 
 ## Components and Credits
 
-!MunkiWebAdmin was developed using the [Django web framework](https://www.djangoproject.com).
+MunkiWebAdmin was developed using the [Django web framework](https://www.djangoproject.com).
 
 It also makes use of the following projects:
 
