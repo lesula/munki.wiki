@@ -22,28 +22,40 @@ Since you can't edit the Apache configuration files directly (well you can, but 
 1. Select the Web service, and switch to the Sites tab.
 1. Select the site that hosts your munki repository.
 1. Select the Options tab, and enable Allow All Overrides.
-- NB: Your repository has to live under the Web Folder root, and not under an Alias. Overrides (.htaccess files) will not be enabled for folders under Aliases.
+  - NB: Your repository has to live under the Web Folder root, and not under an Alias. Overrides (.htaccess files) will not be enabled for folders under Aliases.
 1. Click Save.
 
 You then have to create a [.htaccess](http://httpd.apache.org/docs/2.2/howto/htaccess.html) file in the root of your munki repository:
 
 1. Launch Terminal.app and cd to your repo_root.
 1. Create a user that will be used to access the repository using htpasswd (here `munki` is used as an example):
-    $ htpasswd -c .htpasswd munki
-    New password: 
-    Re-type new password: 
-    Adding password for user munki
+
+```bash
+        $ htpasswd -c .htpasswd munki
+        New password: 
+        Re-type new password: 
+        Adding password for user munki
+```
+
 1. You can add more users to the `.htpasswd` file using `htpasswd .htpasswd ANOTHERUSER` if you don't want to use the same username and password for all clients.
 1. Using vi, emacs, pico or nano, create a new file called `.htaccess` (including the leading dot, making the file hidden).
 1. Enable basic authentication with:
-    AuthType Basic
-    AuthName "Munki Repository"
-    AuthUserFile /path/to/your/munki/repo_root/.htpasswd
-    Require valid-user
+
+```
+        AuthType Basic
+        AuthName "Munki Repository"
+        AuthUserFile /path/to/your/munki/repo_root/.htpasswd
+        Require valid-user
+```
+
 1. While you're at it, you might want to restrict access based on IP address as well:
-    Order Deny,Allow
-    Deny from all
-    Allow from 192.168.0.0/16
+
+```
+        Order Deny,Allow
+        Deny from all
+        Allow from 192.168.0.0/16
+```
+
 1. Save the file and exit.
 
 
@@ -53,25 +65,37 @@ I will assume that you already have a repository set up that clients can connect
 
 1. In the terminal, cd to your munki repo_root.
 1. Create a user that will be used to access the repository using htpasswd (here `munki` is used as an example):
-    $ htpasswd -c .htpasswd munki
-    New password: 
-    Re-type new password: 
-    Adding password for user munki
+
+```bash
+        $ htpasswd -c .htpasswd munki
+        New password: 
+        Re-type new password: 
+        Adding password for user munki
+```
+
 1. You can add more users to the `.htpasswd` file using `htpasswd .htpasswd ANOTHERUSER` if you don't want to use the same username and password for all clients.
 1. Open the Apache configuration file (typically `/etc/apache2/httpd.conf`) in a text editor (as root or using [sudo](http://en.wikipedia.org/wiki/Sudo)).
-1. Find the `<Directory>` section for your munki repository, and after the existing configuration directives add:
-    <Directory "/path/to/your/web/root">
-        Options All +MultiViews -ExecCGI -Indexes -Includes  # Just an example
-        AllowOverride None                                   # Just an example
-        AuthType Basic
-        AuthName "Munki Repository"
-        AuthUserFile /path/to/your/munki/repo_root/.htpasswd
-        Require valid-user
-    </Directory>
+  1. Find the `<Directory>` section for your munki repository, and after the existing configuration directives add:
+
+```xml
+      <Directory "/path/to/your/web/root">
+          Options All +MultiViews -ExecCGI -Indexes -Includes  # Just an example
+          AllowOverride None                                   # Just an example
+          AuthType Basic
+          AuthName "Munki Repository"
+          AuthUserFile /path/to/your/munki/repo_root/.htpasswd
+          Require valid-user
+      </Directory>
+```
+
 1. While you're at it, you might want to restrict access based on IP address as well:
+
+```
         Order Deny,Allow
         Deny from all
         Allow from 192.168.0.0/16
+```
+
 1. Save the file and exit.
  
 
@@ -86,17 +110,26 @@ I will assume that you already have a repository set up that clients can connect
 
 [HTTP Basic Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) consists of an extra `Authorization` header, which we can add to the [munki configuration file](configuration) in the `AdditionalHttpHeaders` array. But first we have to [base64](http://en.wikipedia.org/wiki/Base64) encode the username and password:
 
-    $ python -c 'import base64; print "Authorization: Basic %s" % base64.b64encode("USERNAME:PASSWORD")'
-    Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ=
+```bash
+        $ python -c 'import base64; print "Authorization: Basic %s" % base64.b64encode("USERNAME:PASSWORD")'
+        Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ=
+```
 
 Substitute the username and password you created in the .htpasswd file in your repository. Add this line to [ManagedInstalls.plist](configuration):
-    <key>AdditionalHttpHeaders</key>
-    <array>
-      <string>Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ=</string>
-    </array>
+
+```xml
+        <key>AdditionalHttpHeaders</key>
+        <array>
+          <string>Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ=</string>
+        </array>
+```
 
 Or if you prefer you can set it with `defaults` (e.g. to push it to your existing clients with ARD):
-    $ defaults write /Library/Preferences/ManagedInstalls AdditionalHttpHeaders -array "Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ="
+
+```bash
+        $ defaults write /Library/Preferences/ManagedInstalls AdditionalHttpHeaders -array "Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ="
+```
+
 If you have multiple `AdditionalHttpHeaders` use -array-add, otherwise the whole array will be overwritten by the defaults command.
 
 ### Protecting the Password From Local Users
