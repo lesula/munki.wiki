@@ -1,4 +1,4 @@
-# Details on using MCX to configure munki clients.
+_Details on using MCX to configure munki clients._
 
 # Introduction
 
