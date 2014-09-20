@@ -28,7 +28,7 @@
 
 If there is no "installs" list, Munki relies on package receipts listed in the "receipts" array to determine installation status.
 
-See [How Munki Decides What Needs To Be Installed](https://github.com/munki/munki/wiki/How-Munki-Decides-What-Needs-To-Be-Installed) for even more information on this topic.
+See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-To-Be-Installed]] for even more information on this topic.
 
 ### Q: How often do Munki clients check for updates?
 
@@ -36,11 +36,11 @@ See [How Munki Decides What Needs To Be Installed](https://github.com/munki/munk
 
 ### Q:  How is a user notified of available updates?
 
-A: An application named "Managed Software Update", which looks very much like Apple's Software Update application, will open and display available updates. Like with Apple's Software Update, the user can then choose to install the updates now, or wait until later. Unlike with Apple's Software Update, the user cannot pick and choose among the updates. Those are managed by the Munki administrator. If any update requires a logout or restart, Managed Software Update triggers a logout before proceeding. Otherwise, the user can choose to update without logging out.
+**A**: An application named "Managed Software Update", which looks very much like Apple's Software Update application, will open and display available updates. Like with Apple's Software Update, the user can then choose to install the updates now, or wait until later. Unlike with Apple's Software Update, the user cannot pick and choose among the updates. Those are managed by the Munki administrator. If any update requires a logout or restart, Managed Software Update triggers a logout before proceeding. Otherwise, the user can choose to update without logging out.
 
 ### Q:  What happens if the user chooses to update without logging out, but some of the updates are for applications that are currently open?
 
-**A:** Munki can check for certain applications and notify the user to quit them before proceeding. See [Blocking Applications](https://github.com/munki/munki/wiki/Blocking-Applications) for more info on this feature.
+**A:** Munki can check for certain applications and notify the user to quit them before proceeding. See [[Blocking Applications|Blocking-Applications]] for more info on this feature.
 
 ### Q:  What if there is no user logged in?
 
@@ -48,7 +48,7 @@ A: An application named "Managed Software Update", which looks very much like Ap
 
 ### Q:  Can Munki install Apple Software Updates?
 
-**A**: Yes. See [Apple Software Updates With Munki](https://github.com/munki/munki/wiki/Apple-Software-Updates-With-Munki) for more information.
+**A**: Yes. See [[Apple Software Updates With Munki|Apple-Software-Updates-With-Munki]] for more information.
 
 ### Q: I keep getting 'Can't install Foo-1.0 because the integrity check failed.'
 
@@ -68,7 +68,7 @@ A: An application named "Managed Software Update", which looks very much like Ap
 ### Q: Munki *successfully* installed some software, but now each time Munki runs, it wants to install the software again. Why is this?
 
 **A**: Munki uses one of two arrays in the pkginfo to determine if an item is installed. If the "installs" array exists, each item in the array is checked; if it does not exist or the currently installed version is older than the one described in the pkginfo, Munki will attempt to install the item. If there is no "installs" array, Munki will use the "receipts" array, again installing if any receipt is missing or is an older version that that described in the pkginfo.<br>
-If Munki repeatedly presents an item for install after a successful installation, then one or more items in the "installs" array is not being installed, or one or more items in the "receipts" array is not being recorded in the receipts database. You'll need to determine what is not being installed and remove it from the installs or receipts array. (Or in the case of a receipt, mark it as "optional".) Alternately, if there is no installs array, you can often resolve this issue by *adding* an installs array.  See HowMunkiDecidesWhatNeedsToBeInstalled for even more information on this topic.
+If Munki repeatedly presents an item for install after a successful installation, then one or more items in the "installs" array is not being installed, or one or more items in the "receipts" array is not being recorded in the receipts database. You'll need to determine what is not being installed and remove it from the installs or receipts array. (Or in the case of a receipt, mark it as "optional".) Alternately, if there is no installs array, you can often resolve this issue by *adding* an installs array.  See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-To-Be-Installed]] for even more information on this topic.
 
 ### Q: Can I deploy Mac App Store apps using Munki?
 
@@ -77,4 +77,4 @@ If Munki repeatedly presents an item for install after a successful installation
 ### Q: Why does does the munkitools.mpkg/launchd.pkg require a restart? This prevents an unattended upgrade of the Munki tools!
 
 **A**: It is non-trivial to load launchd jobs, especially user-level LaunchAgents, in the correct Mach context from a package postinstall script in all possible execution contexts in which a package can be installed. But more importantly, the launchd jobs control Munki itself, and so Munki could not unload and reload these jobs without killing itself during the unload. So for maximum reliability, we require a restart so we ensure the jobs are loaded in the correct context and that Munki can actually complete the task!
-As for unattended updates of the Munki tools, in most cases it *is* possible to upgrade them without requiring a logout or restart. See UpdatingMunkiTools for additional information.
+As for unattended updates of the Munki tools, in most cases it *is* possible to upgrade them without requiring a logout or restart. See [[Updating Munki Tools|Updating-Munki-Tools]] for additional information.
