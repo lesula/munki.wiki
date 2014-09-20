@@ -11,11 +11,17 @@ Munki supports embedding ChoiceChangesXML information into a pkginfo item to cus
 
 Previously, generating a working ChoiceChangesXML was difficult. With 10.6.6 or later's `/usr/sbin/installer`, you can generate a template ChoiceChangesXML file like so:
 
+```bash
     installer -showChoiceChangesXML -pkg /path/to/pkg
+```
 
 Let's use the munki tools metapackage as an example:
 
+```bash
     installer -showChoiceChangesXML -pkg munkitools-0.7.1.1173.0.mpkg
+```
+
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -118,9 +124,11 @@ Let's use the munki tools metapackage as an example:
     	</dict>
     </array>
     </plist>
+```
 
 There are four subpackage choices and three choiceAttributes ("visible", "enabled", and "selected") for each choice, for a total of twelve dictionaries inside the array. Changing the "visible" and "enabled" attributes only affects their display in Installer.app; to control what is installed, we need to control the "selected" choiceAttributes.  We can delete the other choiceAttributes, and are left with:
 
+```xml
     <array>
     	<dict>
     		<key>attributeSetting</key>
@@ -155,11 +163,13 @@ There are four subpackage choices and three choiceAttributes ("visible", "enable
     		<string>launchd</string>
     	</dict>
     </array>
+```
 
 Note that I've also removed the plist "wrapper" from around the array. We are going to later add this array to a pkginfo file and we don't want the plist wrapper.
 
 If we don't want to install the munki admin tools (Currently: makecatalogs, makepkginfo, and munkiimport) we'd change the attributeSetting to 0 for choiceAttribute "selected" for choiceIdentifier "admin":
 
+```xml
     <array>
     	<dict>
     		<key>attributeSetting</key>
@@ -194,9 +204,11 @@ If we don't want to install the munki admin tools (Currently: makecatalogs, make
     		<string>launchd</string>
     	</dict>
     </array>
+```
 
 We can then add this plist/XML snippet to a pkginfo item. The key is "installer_choices_xml":
 
+```xml
     <key>installer_choices_xml</key>
     <array>
     	<dict>
@@ -232,6 +244,7 @@ We can then add this plist/XML snippet to a pkginfo item. The key is "installer_
     		<string>launchd</string>
     	</dict>
     </array>
+```
 
 When installing, munki will pass this ChoiceChangesXML to `/usr/sbin/installer` to customize the installation of the munkitools metapackage. You can use this same technique to customize the installation of most metapackages.
 
