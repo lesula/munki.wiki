@@ -33,6 +33,7 @@ Images should be 1158x200 (or at least look good when resized to that resolution
 
 Here's an example of a customized showcase_template.html. Note that this is a copy of the file at `Managed Software Center.app/Contents/Resources/templates/showcase_template.html`. **The JavaScript at the beginning of the file is left unchanged** (though you could change it if you wanted different behaviors).  In this example, we are only customizing the actual images shown and what they link to.
 
+```html
     <script type="text/javascript">
     var currentSlide = 0, playing = 1
     
@@ -80,6 +81,7 @@ Here's an example of a customized showcase_template.html. Note that this is a co
             <img href="developer-Google.html" alt="Google Applications" src="custom/resources/Google.png" />
         </div>
     </div>
+```
 
 We have three images, `"custom/resources/Apple.png"`, `"custom/resources/Chrome.png"`, and `"custom/resources/Google.png"`. These will be in our archive of custom files. You could, if you wished, link to a full (external) http URL for these images, but Managed Software Center.app would display broken image link placeholders if it can't reach those URLs (for example, if the images are hosted on an internal web server not available when a user is at home or out of the office).
 
@@ -91,6 +93,7 @@ Notice the special links for the second and third images. These are URLs interna
 
 Here's an example of a customized sidebar_template.html showing some of the possibilities:
 
+```html
     <div class="sidebar">
         <div class="chart titled-box quick-links">
             <h2>Quick Links</h2>
@@ -122,6 +125,7 @@ Here's an example of a customized sidebar_template.html showing some of the poss
             </div>
         </div>
     </div>
+```
 
 The customized sidebar would look like this:
 
@@ -131,6 +135,7 @@ http://wiki.munki.googlecode.com/git/images/customized_sidebar.png
 
 Finally, an example of a customized footer_template.html:
 
+```html
     <div class="bottom-links">
         <ul class="list" role="presentation">
             <li><a target="_blank" href="http://www.apple.com">Apple</a></li>
@@ -138,6 +143,7 @@ Finally, an example of a customized footer_template.html:
             <li><a href="updates.html">Updates</a></li>
         </ul>
     </div>
+```
 
 ## Creating the client customization archive
 
@@ -146,12 +152,16 @@ Create two directories: "templates" and "resources". Place all your customized t
 
 I recommend that you use the command-line `zip` tool to create the actual archive. Using the Finder's "Compress foo" command will not create archives with the expected layout. Assuming you are in the directory containing your templates and resources directories:
 
+```bash
     zip -r site_default.zip resources/ templates/
+```
 
 `-r` tells zip to add the resources and templates directories recursively to the archive named site_default.zip (without the '-r' flag, you'll get only empty directories in the archive!).
 
 To verify the contents of an archive you've created, use 
+```bash
     unzip -l site_default.zip
+```
 You'll see a listing of the archive contents.
 
 A sample archive is here: http://downloads.munki.googlecode.com/git/site_default.zip
