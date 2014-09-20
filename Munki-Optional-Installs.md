@@ -9,6 +9,7 @@ Optional installs allow administrators to specify packages as available for opti
 
 You can now add a "optional_installs" key to any manifest (or included manifest):
 
+```xml
     <key>optional_installs</key>
     <array>
         <string>GoogleChrome</string>
@@ -16,6 +17,7 @@ You can now add a "optional_installs" key to any manifest (or included manifest)
         <string>GoogleSketchUp</string>
         <string>TextWrangler</string>
     </array>
+```
 
 These items are checked against the available catalogs and added to a list of optional installs displayed in Managed Software Update.app. Users can then select any of these items for install, or if they are installed, for removal.
 
