@@ -13,6 +13,7 @@ Manifests are essentially just a simple list of the items to install or verify t
 
 The key 'catalogs' defines which catalogs to search for the given items. The catalogs are searched in order, but any valid match stops the search, so in the below example, a matching item in the testing catalog would stop the search - the production catalog would not be searched.
 
+```xml
     <dict>
     	<key>catalogs</key>
             <array>
@@ -26,12 +27,13 @@ The key 'catalogs' defines which catalogs to search for the given items. The cat
     		<string>Silverlight</string>
     	</array>
     </dict>
-
+```
 
 ### included_manifests
 
 Manifests support references to other manifests (nested manifests):
 
+```xml
     <dict>
     	<key>catalogs</key>
             <array>
@@ -47,17 +49,20 @@ Manifests support references to other manifests (nested manifests):
     		<string>TextWrangler</string>
     	</array>
     </dict>
+```
 
 Where there is a manifest leopard_standard_apps that contains some standard apps for your users:
 
+```xml
     <dict>
-    	<key>managed_installs</key>
-    	<array>
-    		<string>MicrosoftOffice2008</string>
-    		<string>Firefox</string>
-    		<string>Thunderbird</string>
-    	</array>
+        <key>managed_installs</key>
+        <array>
+            <string>MicrosoftOffice2008</string>
+    	    <string>Firefox</string>
+    	    <string>Thunderbird</string>
+        </array>
     </dict>
+```
 
 Included manifests do not need to have a "catalogs" entry (and in most cases, should *not* include a "catalogs" list) -- if this is missing, the catalogs of the parent manifest will be searched.
 
@@ -65,23 +70,27 @@ Included manifests do not need to have a "catalogs" entry (and in most cases, sh
 
 managed_installs contains a list of items you would like to ensure are installed and kept up-to-date:
 
-    	<key>managed_installs</key>
-    	<array>
-    		<string>MicrosoftOffice2008</string>
-    		<string>Firefox</string>
-    		<string>Thunderbird</string>
-    	</array>
+```xml
+    <key>managed_installs</key>
+    <array>
+        <string>MicrosoftOffice2008</string>
+    	<string>Firefox</string>
+    	<string>Thunderbird</string>
+    </array>
+```
 
 ### managed_uninstalls
 
 You may include a "managed_uninstalls" key:
 
-    	<key>managed_uninstalls</key>
-    	<array>
-                    <string>ServerAdminTools</string>
-                    <string>TextWrangler</string>
-                    <string>Silverlight</string>
-            </array>
+```xml
+    <key>managed_uninstalls</key>
+    <array>
+        <string>ServerAdminTools</string>
+        <string>TextWrangler</string>
+        <string>Silverlight</string>
+    </array>
+```
 
 These items will be checked to see if they're installed, and removed if possible.
 
@@ -89,6 +98,7 @@ These items will be checked to see if they're installed, and removed if possible
 
 Manifests may also have an "optional_installs" key:
 
+```xml
     <key>optional_installs</key>
     <array>
         <string>GoogleChrome</string>
@@ -96,6 +106,7 @@ Manifests may also have an "optional_installs" key:
         <string>GoogleSketchUp</string>
         <string>TextWrangler</string>
     </array>
+```
 
 These items are checked against the available catalogs and added to a list of optional installs displayed in Managed Software Update.app. Users can then select any of these items for install, or if they are installed, for removal.
 
@@ -114,11 +125,13 @@ An item in a managed_updates list that is scheduled for removal (because it appe
 
 For managed_installs, managed_uninstalls and optional_installs, items are typically referred to by name only, but if you need to specify the install of a specific version, you can append the version number:
 
-    	<key>managed_installs</key>
-    	<array>
-    		<string>MicrosoftOffice2008</string>
-    		<string>Firefox-3.0.9</string>
-    		<string>Thunderbird</string>
+```xml
+    <key>managed_installs</key>
+    <array>
+        <string>MicrosoftOffice2008</string>
+    	<string>Firefox-3.0.9</string>
+    	<string>Thunderbird</string>
+```
 
 In the above example, the catalog(s) will be searched for the latest version of MicrosoftOffice2008, version 3.0.9 of Firefox, and the latest version of Thunderbird. 
 
