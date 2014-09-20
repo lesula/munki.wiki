@@ -23,6 +23,7 @@ If the item is currently offered by softwareupdate on a client machine, you can 
 
 Here's an example of using Reposado to find ProductKeys for iTunes:
 
+```bash
     % ./repoutil --products | grep iTunes
     061-3453        iTunes Producer                                    1.6        2007-11-29  (Deprecated)
     041-5144        iTunes Producer                                    2.6.0      2012-03-28  (Deprecated)
@@ -31,6 +32,7 @@ Here's an example of using Reposado to find ProductKeys for iTunes:
     zzzz041-9793    iTunes                                             11.0.2     2013-02-21  
     zzzz041-9792    iTunes                                             11.0.2     2013-02-21  
     041-8900        iTunes Producer                                    2.9.0      2013-03-06  
+```
 
 The ProductKey is displayed in the first column of the Product listing.
 
@@ -38,18 +40,23 @@ Munki uses the ProductKey as the "name" of the update.
 
 ### Supported additional metadata keys:
 
+```
       blocking_applications
       description
       display_name
       force_install_after_date
       unattended_install
       RestartAction
+```
 
 ### Creating Apple Update Metadata pkginfo:
 
 Both `makepkginfo` and `munkiimport` can use a new option: `--apple-update`, which is intended to accept an Apple update `productKey`.  Let's use the recent iTunes 11.0.2 update as an example:
 
+```bash
     % ./makepkginfo --apple-update zzzz041-9597 --unattended_install --catalog=testing
+```
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -68,7 +75,7 @@ Both `makepkginfo` and `munkiimport` can use a new option: `--apple-update`, whi
     	<string>1.0</string>
     </dict>
     </plist>
-
+```
 You may also use `munkiimport`; `munkiimport` will then upload the created pkginfo into your repo.
 
 Again, you should never add the name of an apple_update_metadata to any Munki manifest.
