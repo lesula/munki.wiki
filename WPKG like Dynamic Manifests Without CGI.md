@@ -20,8 +20,9 @@ Below is an example based on the configuration currently in use at my organizati
 
 My test machine has the hostname "IT2". Editorial machines have hostnames like "Editorial1", "Editorial2","Editorial3", and so on. Other machines have a variety of other names. In practice, my `ManagedMunkiHosts.plist` file comes out looking something like this:
 
-## !MunkiManagedHosts.plist
+## MunkiManagedHosts.plist
 
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -58,6 +59,7 @@ My test machine has the hostname "IT2". Editorial machines have hostnames like "
     		</array>
     </dict>
     </plist>
+```
 
 The `MunkiManagedHosts.plist` regex solution allows fine control over granularity, but doesn't make that granularity a requirement for admins that don't want to shoot themselves in the foot with something that would be difficult to change later. 
 
@@ -67,6 +69,7 @@ The preflight script that makes this all possible is as follows:
 
 ## preflight
 
+```python
     #!/usr/bin/python
     
     import sys
@@ -115,6 +118,7 @@ The preflight script that makes this all possible is as follows:
     				print "     Setting ClientIdentifier to manifest name: %s." % (manifest)
     				UpdateClientIdentifier(ConfigPath, manifest)
     				break
+```
 
 If this technique is used in conjunction with [DynamicClientConfigurationsViaPreflightScripting](http://code.google.com/p/munki/wiki/DynamicClientConfigurationsViaPreflightScripting) then we have an extremely dynamic configuration with global configuration options and client -> manifest linking all handled by just 2 extra files on the server with 1 preflight script on the client.
 
