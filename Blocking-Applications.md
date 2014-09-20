@@ -13,21 +13,25 @@ Additionally, using similar logic as above, Managed Software Update.app will dis
 
 The blocking_applications list may be added to the pkginfo for any package, and takes this form:
 
+```xml
     <key>blocking_applications</key>
     <array>
     	<string>Firefox</string>
     	<string>Safari</string>
     	<string>Opera</string>
     </array>
+```
 
 or
 
+```xml
     <key>blocking_applications</key>
     <array>
     	<string>Firefox.app</string>
     	<string>Safari.app</string>
     	<string>Opera.app</string>
     </array>
+```
 
 This sample blocking_applications list would be suitable for use with the Adobe Flash Player installation package.
 
