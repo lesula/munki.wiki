@@ -15,6 +15,7 @@ See [[Supported Pkginfo Keys]] for an exhaustive list of valid pkginfo keys.
 
 Here's an example pkginfo file:
 
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -79,11 +80,13 @@ Here's an example pkginfo file:
     	<string>removepackages</string>
     </dict>
     </plist>
+```
 
 Let's tear it apart:
 
 ## Basic keys
 
+```xml
     <dict>
     	<key>name</key>
     	<string>ServerAdministrationSoftware</string>
@@ -93,18 +96,62 @@ Let's tear it apart:
     	<string>Administration tools for OS X Server</string>
     	<key>display_name</key>
     	<string>Server Administration Software</string>
+```
 
 *name*, *version*, and *description* should be easy to understand.  *display_name* is an optional key, used to provide a "pretty" display name in the ManagedSoftwareUpdate app.
 
 ## installs array
 
-c367f51f59003bc93d1f9ec5587e8688
+```xml
+    <key>installs</key>
+    <array>
+        <dict>
+            <key>type</key>
+            <string>application</string>
+            <key>path</key>
+            <string>/Applications/Server/Server Admin.app</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.apple.ServerAdmin</string>
+            <key>CFBundleName</key>
+            <string>Server Admin</string>
+            <key>CFBundleShortVersionString</key>
+            <string>10.5.3</string>
+        </dict>
+        <dict>
+             <key>type</key>
+             <string>application</string>
+             <key>path</key>
+             <string>/Applications/Server/Workgroup Manager.app</string>
+             <key>CFBundleIdentifier</key>
+             <string>com.apple.WorkgroupManager</string>
+             <key>CFBundleName</key>
+             <string>Workgroup Manager</string>
+             <key>CFBundleShortVersionString</key>
+             <string>10.5.5</string>
+         </dict>
+    </array>
+```
 
 The (optional) *installs* key is interesting.  This must be created by the administrator.  It is a list of dictionaries; each dictionary item describes something that is installed by the installation package.  Currently supported items:
 
 ### installs array item: application
 
-49e991942d2a17216d9c3e9d876dcee8
+```xml
+        <dict>
+            <key>type</key>
+            <string>application</string>
+            <key>path</key>
+            <string>/Applications/Server/Workgroup Manager.app</string>
+            <key>CFBundleName</key>
+            <string>Workgroup Manager</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.apple.WorkgroupManager</string>
+            <key>CFBundleShortVersionString</key>
+            <string>10.5.5</string>
+            <key>minimum_update_version</key>
+            <string>1.0</string>
+        </dict>
+```
 
 First, installcheck looks for the application at the specified path. If it doesn't find it there, system_profiler is used to look for an application matching the CFBundleName or CFBundleIdentifier. Once found, the application's version is compared to CFBundleShortVersionString.  All of these values can be found in an application's Contents/Info.plist.  
 
@@ -112,16 +159,18 @@ If (optional) *minimum_update_version* is supplied, only installed versions of t
 
 ### installs array item: bundle
 
-    		<dict>
-    			<key>type</key>
-    			<string>bundle</string>
-    			<key>path</key>
-    			<string>/Applications/Server/Server Assistant.app/Contents/Plug-ins/BackupServer.bundle</string>
-    			<key>CFBundleShortVersionString</key>
-    			<string>10.5.1</string>
-                            <key>minimum_update_version</key>
-                            <string>1.0</string>
-    		</dict>
+```xml
+        <dict>
+            <key>type</key>
+    	    <string>bundle</string>
+    	    <key>path</key>
+    	    <string>/Applications/Server/Server Assistant.app/Contents/Plug-ins/BackupServer.bundle</string>
+    	    <key>CFBundleShortVersionString</key>
+    	    <string>10.5.1</string>
+            <key>minimum_update_version</key>
+            <string>1.0</string>
+        </dict>
+```
 
 A more generic bundle comparison, this time found by path.  If the *bundle* is found at the given path, the CFBundleShortVersionString is compared with the CFBundleShortVersionString in *bundle's* Contents/Info.plist.
 
@@ -129,27 +178,31 @@ Once again, if (optional) *minimum_update_version* is supplied, only installed v
 
 ### installs array item: plist
 
-    		<dict>
-    			<key>type</key>
-    			<string>plist</string>
-    			<key>path</key>
-    			<string>/Applications/Server/Server Admin.app/Contents/Info.plist</string>
-    			<key>CFBundleShortVersionString</key>
-    			<string>10.5.3</string>
-    		</dict>
+```xml
+        <dict>
+    	    <key>type</key>
+    	    <string>plist</string>
+    	    <key>path</key>
+    	    <string>/Applications/Server/Server Admin.app/Contents/Info.plist</string>
+    	    <key>CFBundleShortVersionString</key>
+    	    <string>10.5.3</string>
+        </dict>
+```
 
 A generic *plist* comparison which might be useful for Info.plists or version.plists in odd locations.
 
 ### installs array item: file
 
-    		<dict>
-    			<key>type</key>
-    			<string>file</string>
-    			<key>path</key>
-    			<string>/var/db/b.receiptdb</string>
-    			<key>md5checksum</key>
-    			<string>375bb4dca4624474019338a5c1246f82</string>
-                    </dict>
+```xml
+        <dict>
+    	    <key>type</key>
+    	    <string>file</string>
+    	    <key>path</key>
+    	    <string>/var/db/b.receiptdb</string>
+    	    <key>md5checksum</key>
+    	    <string>375bb4dca4624474019338a5c1246f82</string>
+        </dict>
+```
 
 The attribute *path* is checked for existence.  If the key *md5checksum* exists, the checksum of the *file* on disk is compared with the provided checksum.
 
@@ -161,6 +214,7 @@ The easiest way to create the *installs* item keys is using the [makepkginfo](ma
 
 Back to the original catalogitem:
 
+```xml
     	<key>receipts</key>
     	<array>
     		<dict>
@@ -176,6 +230,7 @@ Back to the original catalogitem:
     			<string>10.5.3.0</string>
     		</dict>
     	</array>
+```
 
 **receipts** is a list of packageids installed by the installer item.  The tool does its best to figure out what packageids are in a given installer item.
 
@@ -185,31 +240,39 @@ Back to the original catalogitem:
 
 Returning to the catalogitem:
 
+```xml
         <key>minimum_os_version</key>
         <string>10.5.0</string>
+```
 
 When managedsoftwareupdate is looking for valid items to install, it checks the OS version of the current machine against this key. installitems that require a later OS version than the OS on the current machine are skipped.  Note this can cause errors in the log if a manifest refers to "MyGreatApp" for a machine, but all the pkginfo items for various versions of "MyGreatApp" require a later version of the OS than the current machine.  managedsoftwareinstall will complain that it cannot find info for MyGreatApp.
 
 **maximum_os_version** can also be specified, using the same format as **minimum_os_version**.
 
+```xml
         <key>installer_item_location</key>
         <string>apps/ServerAdminToold1055.dmg</string>
+```
 
 This is the relative path to the installer item on the repo webserver.
 
+```xml
     	<key>uninstallable</key>
     	<true/>
     	<key>uninstall_method</key>
     	<string>removepackages</string>
     </dict>
     </plist>
+```
 
 These optional keys determine if ManagedInstaller can attempt to uninstall this item.  The two supported **uninstall_methods** are **removepackages** and a full path to an executable script that does the uninstall, for example from the catalogitem for XcodeTools:
 
+```xml
     	<key>uninstallable</key>
     	<true/>
     	<key>uninstall_method</key>
     	<string>/Developer/Library/uninstall-devtools</string>
+```
 
 # Additional keys not shown in the example
 
@@ -224,19 +287,23 @@ if package B is removed, package A is unaffected.
 
 The **requires** key has an array as its value, as a given item could require multiple items to be installed first.
 
+```xml
     <key>requires</key>
         <array>
               <string>XcodeTools</string>
         </array>
+```
 
 With **requires**, if you remove an item A that is required by an item B, both A and B will be removed, since presumably B will be broken without A. An example:  let's say you have a Photoshop plugin. It requires that Photoshop be installed in order to operate, so it specifies Photoshop in its **requires** attribute. Later you remove Photoshop, managedsoftwareupdate sees that there is a plugin installed that requires Photoshop, so it removes the plugin as well.
 
 No checking is done for circular dependencies - so don't make any.
 
+```xml
     <key>requires</key>
         <array>
               <string>XcodeTools</string>
         </array>
+```
 
 If the above dependencies key was included in the pkginfo for ServerAdminTools, it would ensure that XcodeTools was installed before installing ServerAdminTools.  On removal, if you tried to remove XcodeTools, ServerAdminTools would also be removed.
 
@@ -249,6 +316,7 @@ This provides a mechanism for munki to automatically discover new updates for it
 
 Some examples:
 
+```xml
     	<key>name</key>
     	<string>PhotoshopCameraRaw</string>
     	<key>version</key>
@@ -258,9 +326,11 @@ Some examples:
     	  <string>PhotoshopCS4</string>
     	  <string>AdobeCS4DesignStandard</string>
     	</array>
+```
 
 and
 
+```xml
         <key>name</key>
         <string>iWork09_Update</string>
         <key>version</key>
@@ -273,12 +343,15 @@ and
         <array>
           <string>iWork09</string>
         </array>
+```
 
 Note that you would not use this for new versions of a package - these would simply have the same name as the older package, but a higher version number. But some (much?) commercial software packages its updates as updaters or "patches", in which the new package is added to the existing package, instead of replacing it. The **update_for** key identifies these and provides the "parent" packages they update.
 
 Note also this construction: 
 
+```xml
     <string>iWork09_Update-4.0.2.0.0</string>
+```
 
 This tells munki to look for a specific version (in this case '4.0.2.0.0') of 'iWork09_Update'.  Without the version extension, munki always uses the most recent (or "highest") version it can find in the catalogs that are available. You can use this construction anywhere you'd refer to a package, including in the managed_installs key of a manifest.
 
@@ -286,10 +359,12 @@ When processing removals, if item 'A' is scheduled to be removed, any item that 
 
 ## More optional keys
 
+```xml
         <key>installed_size</key>
         <integer>198356</integer>
         <key>installer_item_size</key>
         <integer>588922</integer>
+```
 
 updatecheck uses these to determine if there is enough free space to download the installer item and install it.
 
@@ -299,18 +374,22 @@ You can specify which architectures a pkg is compatible with:
 
 PowerPC only:
 
+```xml
         <key>supported_architectures</key>
         <array>
                 <string>Power Macintosh</string>
         </array>
+```
 
 Intel Only (Both 32bit and 64bit) :
 
+```xml
     	<key>supported_architectures</key>
     	<array>
     		<string>i386</string>
     		<string>x86_64</string>
     	</array>
+```
 
 ### RestartAction
 
@@ -318,23 +397,30 @@ You may specify which type of Restart you would prefer for a given package:
 
 Shutdown
 
+```xml
     <key>RestartAction</key>
     <string>RequireShutdown</string>
+```
 
 Restart
 
+```xml
     <key>RestartAction</key>
     <string>RequireRestart</string>
+```
 
 Logout
 
+```xml
     <key>RestartAction</key>
     <string>RequireLogout</string>
+```
 
 ### Embedded uninstall scripts
 
 You may embed uninstall scripts directly into the pkginfo item:
 
+```xml
     	<key>uninstall_method</key>
     	<string>uninstall_script</string>
     	<key>uninstall_script</key>
@@ -350,7 +436,7 @@ You may embed uninstall scripts directly into the pkginfo item:
     	</string>
     	<key>uninstallable</key>
     	<true/>
-
+```
 
 ### preinstall_script/postinstall_script
 
@@ -382,10 +468,12 @@ Using an additional key in the pkginfo file, admins can designate installs/updat
 
 Below is an example of the unattended pkginfo keys, where the install would not be unattended (the user will be notified as normal), and the uninstall is unattended (package will be uninstalled in the background).
 
+```xml
     	<key>unattended_install</key>
     	<false/>
     	<key>unattended_uninstall</key>
     	<true/>
+```
 
 **Note**: this is an optional key, to setting to false is the same as omitting the key altogether.
 
@@ -427,19 +515,23 @@ You may be able to work around broken pre/postinstall scripts that reference the
 
 Here's the most common implementation:
 
+```xml
     <key>installer_environment</key> 
     <dict> 
         <key>USER</key> 
         <string>CURRENT_CONSOLE_USER</string> 
     </dict>
+```
 
 Which causes Munki to substitute the current console user name (or root if there is none). Alternately, you could specify a known-to-exist local user:
 
+```xml
     <key>installer_environment</key> 
     <dict> 
         <key>USER</key> 
         <string>localstudentuser</string> 
     </dict>
+```
 
 ### installable_condition
 
@@ -458,10 +550,14 @@ For more examples on conditional items in the context of manifests, see [[Condit
 
 Here's an example that specifies that a package requires a minimum OS X version of 10.7.5 *or* 10.8.2:
 
+```xml
     <key>installable_condition</key>
     <string>(os_vers BEGINSWITH "10.7" AND os_vers_patch &gt;= 5) OR (os_vers BEGINSWITH "10.8" AND os_vers_patch &gt;= 2)</string>
+```
 
 ...or a more succinct version that would evaluate true as long as the version is between 10.7.5-10.7.9 or 10.8.2-10.8.9 inclusively:
 
+```xml
     <key>installable_condition</key>
     <string>os_vers MATCHES '10\.(7\.[5-9]|8\.[2-9])'</string>
+```
