@@ -12,6 +12,7 @@ TextWrangler, a popular text editor, is distributed as a "drag-n-drop" disk imag
 
 An alternative is to implement a postinstall_script that copies the command-line tools from the TextWrangler bundle to their intended locations.  Here's an example of such a postinstall_script embedded into the pkginfo for TextWrangler 3.5.3:
 
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -87,8 +88,11 @@ An alternative is to implement a postinstall_script that copies the command-line
     	<string>3.5.3</string>
     </dict>
     </plist>
+```
 
 If your pre- or postinstall_script is in a file, you can generate the embedded version of the script with makepkginfo (from SVN r1164 or later) like so:
 
+```bash
     makepkginfo --postinstall_script /path/to/a/script
     makepkginfo --preinstall_script /path/to/a/script
+```
