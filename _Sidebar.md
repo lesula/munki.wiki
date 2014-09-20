@@ -44,8 +44,8 @@
 - Preflight And Postflight Scripts
   - [Introduction](Preflight And Postflight Scripts)
   - [[Dynamic Client Configurations Via Preflight Scripting]]
-  - [[Report Broken Client]]
   - [[WPKG like Dynamic Manifests Without CGI]]
+- [[Report Broken Client]]
 - [[MSU Logging]]
 - [[Munki With Git]]
 - [[Bootstrapping With Munki]]
