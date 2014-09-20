@@ -1,4 +1,4 @@
-# How to add, remove, and manage printers with Munki.
+## How to add, remove, and manage printers with Munki.
 
 # Introduction
 
@@ -18,19 +18,21 @@ So to install and remove a printer using Munki do the following:
 
 1. Install XCode: http://developer.apple.com/technologies/xcode.html
 
-2. Install The Luggage: 
-Download: https://github.com/unixorn/luggage/zipball/master
+2. Install The Luggage: Download: https://github.com/unixorn/luggage/zipball/master
 
 3. Open Terminal and type:
+    ```bash
     cd ~/Downloads/directory_you_extracted_the_luggage_to/
     make pkg
-
+    ```
 4. Install the package that was created by the previous command. This installs The Luggage on your system.
 
 **II. Prepare the Printer Install Script**
 
 1. Create a postflight script for a package that will be installed using Munki. This is the simple shell
 script I made that you can use or modify if you deem it necessary:
+
+    ```bash
     #!/bin/sh
     
     # (c) 2010 Walter Meyer SUNY Purchase College
@@ -83,6 +85,7 @@ script I made that you can use or modify if you deem it necessary:
     chmod -R 700 /private/etc/cups/printers_deployment
     
     exit 0
+    ```
 
 The comments in the script should explain what is going on. But basically
 the script installs a printer based on the variables set at the
@@ -96,6 +99,7 @@ Now we are going to build a package that contains the postflight script we made 
 
 2. Create a file called 'Makefile' in the directory you created. You can use the example Makefile below. Edit the TITLE and the REVERSE_DOMAIN at a minimum.
 
+    ```bash
     #
     #   Copyright 2009 Joe Block <jpb@ApesSeekingKnowledge.net>
     #
@@ -120,6 +124,7 @@ Now we are going to build a package that contains the postflight script we made 
     REVERSE_DOMAIN=com.yourcompany
     PAYLOAD=pack-script-postflight
     PACKAGE_VERSION=1.0
+    ```
 
 3. Drop the postflight script we made earlier in the directory with the Makefile.
 
@@ -135,20 +140,27 @@ Now we are going to build a package that contains the postflight script we made 
 
 1. Run makepkginfo on your printer install dmg/package located on your repo.
 E.g:
+    ```bash
     makepkginfo /Volumes/munki/repo/path_to_your_pkg.dmg > /Volumes/munki/repo/path_to_your_pkg.dmg.pkginfo
+    ```
 
 2. Next change the uninstall_method key in the pkginfo file to look like so (edit this):
-            <key>uninstall_method</key>
-            <string>/etc/cups/printers_deployment/uninstalls/your_printername_variable_from_the_postflight_script.sh</string>
+    ```xml
+        <key>uninstall_method</key>
+    <string>/etc/cups/printers_deployment/uninstalls/your_printername_variable_from_the_postflight_script.sh</string>
+    ```
 
 3. Finally add a requires key to the pkginfo file and reference the required driver installation package(s) for the printer (if you haven't added the printer driver installer(s) to your repo yet do it now). E.g.:
-            <key>requires</key>
-            <array>
-                    <string>Lexmark Printer Drivers</string>
-            </array>
 
+    ```xml
+        <key>requires</key>
+        <array>
+            <string>Lexmark Printer Drivers</string>
+        </array>
+    ```
 Here is one of my printer install pkginfo files: http://pastebin.com/uwakXxVH
 
+    ```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -194,21 +206,28 @@ Here is one of my printer install pkginfo files: http://pastebin.com/uwakXxVH
     	<string>1.1.0.0.0</string>
     </dict>
     </plist>
+    ```
 
 **How do I find out what options are available to configure the printer with (Duplex, etc.)?**
 
 Install the printer in question on your system first.
 
 Then in terminal:
+```bash
     lpoptions -p YOUR_CUPS_PRINTER_QUEUE_NAME -l
+```
 This command will output a list of configurable options for your printer.
 So if the output is this:
+```bash
     BRMonoColor/Color/Grayscale: *Color Mono
     BRSlowDrying/Slow Drying Paper: *OFF ON
+```
 I could set the options variables in the script to look like this:
+```bash
     option_1="BRMonoColor=Mono"
     option_2="BRSlowDrying=ON"
     option_3=""
+```
 
 **Potential Problems:**
 
@@ -248,6 +267,8 @@ We can use the uninstall_script to remove the printer from the pkginfo directly,
 ## Installing Printers Using nopkg
 
 1) Create your installcheck_script file locally:
+
+```bash
     #!/bin/sh
     
     # Based on 2010 Walter Meyer SUNY Purchase College (c)
@@ -290,8 +311,11 @@ We can use the uninstall_script to remove the printer from the pkginfo directly,
         # We are of lesser version, and therefore we should delete the printer and reinstall.
         exit 0
     fi
+```
 
 1.5) Create the postinstall_script as well:
+
+```bash
     #!/bin/sh
     
     # Based on 2010 Walter Meyer SUNY Purchase College (c)
@@ -361,17 +385,26 @@ We can use the uninstall_script to remove the printer from the pkginfo directly,
     chmod -R 700 /private/etc/cups/deployment
     
     exit 0
+```
 
 2) We do the same for the uninstall script:
+
+```bash
     #!/bin/sh
     printerName="queue_name".example.com
     /usr/sbin/lpadmin -x $printerName
     rm -f /private/etc/cups/deployment/receipts/$printerName.plist
+```
 
 3) Now that the scripts exist, we can create a pkginfo out of it that is properly escaped and formatted for XML:
+
+```bash
     makepkginfo --installcheck_script=installcheck_script.sh --uninstall_script=uninstall_script.sh > printer.pkginfo
+```
 
 4) Fill in the rest of the important things into the pkginfo:
+
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -522,7 +555,7 @@ We can use the uninstall_script to remove the printer from the pkginfo directly,
     	<string>2.1</string>
     </dict>
     </plist>
-    
+``` 
 
 This pkginfo makes it an unattended_install, which means it'll trigger even if a user is logged in, without requiring the GUI to activate. 
 
