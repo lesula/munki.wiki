@@ -1,6 +1,6 @@
 _Details on Munki's preferences_
 
-# Introduction
+## Introduction
 
 munki stores its configuration info in the "ManagedInstalls" preferences domain. By default, this info is stored in /Library/Preferences/ManagedInstalls.plist, but you can also use MCX, configuration profiles, or /private/var/root/Library/Preferences/ManagedInstalls.plist, or a combination of these locations with the normal defaults precedence:
 
@@ -8,10 +8,11 @@ munki stores its configuration info in the "ManagedInstalls" preferences domain.
 - /private/var/root/Library/Preferences/ManagedInstalls.plist
 - /Library/Preferences/ManagedInstalls.plist
 
-# Details
+## Details
 
 Here's a sample /Library/Preferences/ManagedInstalls.plist:
 
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -26,8 +27,9 @@ Here's a sample /Library/Preferences/ManagedInstalls.plist:
       <integer>1</integer>
     </dict>
     </plist>
+```
 
-# Supported ManagedInstalls Keys
+## Supported ManagedInstalls Keys
 
 | *Key* | *Type* | *Default* | *Description* |
 | --- | -------- | ------- | ----------- |
@@ -64,9 +66,9 @@ Here's a sample /Library/Preferences/ManagedInstalls.plist:
 | ShowRemovalDetail | boolean | false | If true, Managed Software Update will display detail for scheduled removals.|
 
 
-# Additional Notes
+## Additional Notes
 
-## LogFile
+### LogFile
 
 munki normally writes its logs to /Library/Managed Installs/Logs/, with the main log written to ManagedSoftwareUpdate.log in that directory. Other logs are named "Install.log", "errors.log", and "warnings.log".  If you'd like the logs to be written somewhere else (for example /var/log or /Library/Logs), set LogFile to the desired pathname of the main log:
 
@@ -74,46 +76,49 @@ munki normally writes its logs to /Library/Managed Installs/Logs/, with the main
 
 The other logs will be written to the same directory.
 
-## InstallAppleSoftwareUpdates
+### InstallAppleSoftwareUpdates
 
 If this key is present and set to True, munki will call softwareupdate and attempt to install Apple Software Updates.
 
-## SoftwareUpdateServerURL
+### SoftwareUpdateServerURL
 
 This key can be used to point to an internal Apple Software Update server.
 
-## SuppressUserNotification
+### SuppressUserNotification
 
 This key (when present and value is set to True) causes munki to never notify users of available updates. This might be useful in a lab environment, where you'd like updates to be applied only when no-one is logged in and the machine is at the login window.
 
-## SuppressAutoInstall
+### SuppressAutoInstall
 
 Normally, munki automatically installs and removes software if there are changes needed and that machine is at the loginwindow with no users logged in. If you have a need to do updates always and only with the consent of the user, setting SuppressAutoInstall to True prevents munki from automatically installing updates (and processing removals).
 
-## SuppressLoginwindowInstall
+### SuppressLoginwindowInstall
 
 (Added in version 0.8.4.1696.0) If this preference is set to true, Munki will not install updates when idle at the loginwindow, with the exception of updates marked for unattended_install or unattended_uninstall.
 
-## ShowRemovalDetail
+### ShowRemovalDetail
 
 By default, Managed Software Update.app suppresses detail on what will be removed, instead showing a simple "Software removals" entry in the list. If you'd like Managed Software Update.app to show specific detail about what will be removed, set ShowRemovalDetail to True. This key has no effect on /usr/local/munki/managedsoftwareupdate, which always shows all detail.
 
-## InstallRequiresLogout
+### InstallRequiresLogout
 
 Managed Software Update.app enforces a logout before it installs or removes software only if one or more items to be installed/removed requires a logout or restart. You can force a logout for all updates by setting InstallRequiresLogout to True. This key has no effect on running /usr/local/munki/managedsoftwareupdate from the command-line.
 
-## AdditionalHttpHeaders
+### AdditionalHttpHeaders
 
 This key provides the ability to specify custom HTTP headers to be sent with all curl() HTTP requests. AdditionalHttpHeaders must be an array of strings with valid HTTP header format. For example:
+
+```xml
         <key>AdditionalHttpHeaders</key>
         <array>
                 <string>Key-With-Optional-Dashes: Foo Value</string>
                 <string>another-custom-header: bar value</string>
         </array>
+```
 
 One could use this to obtain a cookie in a preflight script and update ManagedInstalls.plist with the appropriate header.  However, it is recommended that you use Secure Config for sensitive data (i.e. cookie) since ManagedInstalls.plist is world-readable.
 
-# Secure Config
+## Secure Config
 
 This feature is completely optional, and is enabled purely by the presence of the config.
 
@@ -132,7 +137,7 @@ This feature is necessary since `/Library/Preferences` is not meant for secure d
 - InstallRequiresLogout
 - HelpURL
 
-# Using the `defaults` command
+## Using the `defaults` command
 
 If you use the `/usr/bin/defaults` command to set values for keys in ManagedInstalls.plist, remember that values default to the "string" type. If you are writing a boolean, integer, or array value, be sure to add the appropriate type flag. For example:
 
