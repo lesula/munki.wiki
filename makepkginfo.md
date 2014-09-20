@@ -30,7 +30,11 @@ Usage: `makepkginfo [[-f /path/to/item/it/installs ...](/path/to/package_or_dmg]
 
 A simple example:
 
-    > ./makepkginfo /path/to/ServerAdminToold1055.dmg 
+```bash
+    > ./makepkginfo /path/to/ServerAdminToold1055.dmg
+```
+
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -62,10 +66,15 @@ A simple example:
     	<string>10.5.3.0</string>
     </dict>
     </plist>
+```
 
 Another example:
 
-    makepkginfo --file /Applications/iWork\ \'08/Keynote.app --file /Applications/iWork\ \'08/Pages.app --file /Applications/iWork\ \'08/Numbers.app /Volumes/iWork08/iWork08.pkg
+```bash
+    > makepkginfo --file /Applications/iWork\ \'08/Keynote.app --file /Applications/iWork\ \'08/Pages.app --file /Applications/iWork\ \'08/Numbers.app /Volumes/iWork08/iWork08.pkg
+```
+
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -122,12 +131,17 @@ Another example:
     	<string>08</string>
     </dict>
     </plist>
+```
 
 Note that in both of these examples the required key installer_item_location will almost certainly be wrong unless you store all of your installer items at the root of the pkgs directory in the repo.
 
 Here's makepkginfo run against a Firefox dmg:
 
+```bash
     > makepkginfo /Volumes/repo/pkgs/apps/Firefox\ 3.5.3.dmg
+```
+
+```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -169,6 +183,7 @@ Here's makepkginfo run against a Firefox dmg:
     	<string>3.5.3.0.0</string>
     </dict>
     </plist>
+```
 
 # Options
 
