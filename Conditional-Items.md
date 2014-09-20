@@ -6,29 +6,31 @@ This mechanism allows Munki to conditionally install or remove items based on ce
 
 Manifests can contain a "conditional_items" key/value pair:
 
-    	<key>conditional_items</key>
-    	<array>
-    	  <dict>
+```xml
+    <key>conditional_items</key>
+    <array>
+        <dict>
     	    <key>condition</key>
     	    <string>machine_type == "laptop" AND os_vers BEGINSWITH "10.7"</string>
     	    <key>managed_installs</key>
     	    <array>
-    	      <string>LionVPNprofile</string>
+    	        <string>LionVPNprofile</string>
     	    </array>
     	    <key>managed_uninstalls</key>
     	    <array>
-    	      <string>CiscoVPNclient</string>
+    	        <string>CiscoVPNclient</string>
     	    </array>
-    	  </dict>
-    	  <dict>
+        </dict>
+        <dict>
     	    <key>condition</key>
     	    <string>machine_type == "laptop" AND os_vers BEGINSWITH "10.6"</string>
     	    <key>managed_installs</key>
     	    <array>
-    	      <string>CiscoVPNclient</string>
+    	        <string>CiscoVPNclient</string>
     	    </array>
-    	  </dict>
-    	</array>
+        </dict>
+    </array>
+```
 
 The above conditional_items section will cause the CiscoVPNclient to be installed on laptops running Snow Leopard. If such a laptop is later upgraded to Lion, the CiscoVPNclient will be removed and a Lion profile that configures VPN will be installed.
 
@@ -93,6 +95,7 @@ Authoring condition scripts is a great way to extend your munki administrative c
 
 This first example (albeit not terribly useful), creates a key/value pair of active hardware ports.  Note that outputted key "hardware_ports" contains an array of values.  Also note that since we're using the `defaults` command, we must ensure that the `ConditionalItems.plist` is converted to xml and does NOT remain in binary format.
 
+```bash
     #!/bin/sh
     # This is an example of a bash conditional script which outputs a key with an array of values
     # Please note how the array is created and used within the defaults statement for proper output
@@ -115,9 +118,11 @@ This first example (albeit not terribly useful), creates a key/value pair of act
     plutil -convert xml1 "$plist_loc".plist
     
     exit 0
+````
 
 This second example, while similar to the built-in 'ipv4_address', generates two key/value pairs; the first is the name of the primary network interface, and the second is its IP address.  Note that they're represented by keys "primary_interface_name" and "primary_ip_address".  Additionally, we're ensuring that we read the `ConditionalItems.plist` and adding our additional key/value pairs prior to writing the plist back out.  Python's 'plistlib' will completely overwrite an existing plist if this is not performed.
 
+```python
     #!/usr/bin/python
     '''This is a basic example of a conditional script which outputs 2 key/value pairs:
     Examples:
@@ -194,8 +199,11 @@ This second example, while similar to the built-in 'ipv4_address', generates two
             plistlib.writePlist(output_dict, conditionalitemspath)
     
     getNetworkInfo()
+````
 
 This last example, shows a custom condition used as a "conditional_item" within a manifest.  It specifically demonstrates that if any of the active hardware ports contain the string "Wi-Fi", the 'managed_install' package, "TestPackage", will be considered for deployment.
+
+```xml
     <key>conditional_items</key>
     <array>
         <dict>
@@ -207,13 +215,15 @@ This last example, shows a custom condition used as a "conditional_item" within 
             </array>
         <dict>
     </array>
+````
 
 ### Nested conditional_items
 
 If you'd like to achieve a higher degree of granularity, you may also nest conditional_items:
 
-      <key>conditional_items</key>
-      <array>
+```xml
+    <key>conditional_items</key>
+    <array>
         <dict>
           <key>condition</key>
           <string>machine_type == "laptop"</string>
@@ -237,12 +247,14 @@ If you'd like to achieve a higher degree of granularity, you may also nest condi
             </dict>
           </array>
         </dict>
-      </array>
+    </array>
+````
 
 which is functionally the same as:
 
-      <key>conditional_items</key>
-      <array>
+```xml
+    <key>conditional_items</key>
+    <array>
         <dict>
           <key>condition</key>
           <string>machine_type == "laptop" AND os_vers BEGINSWITH "10.7"</string>
@@ -259,6 +271,7 @@ which is functionally the same as:
             <string>CiscoVPNClient</string>
           </array>
         </dict>
-      </array>
+    </array>
+````
 
 But either style is fine, and either might be easier to maintain/understand in different circumstances.
