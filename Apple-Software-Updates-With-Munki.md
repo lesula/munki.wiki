@@ -5,7 +5,7 @@ Munki can be configured to managed Apple Software Updates instead of the regular
 
 # Details
 
-To manage Apple Software Updates with Munki, set InstallAppleSoftwareUpdates to True in [/Library/Preferences/ManagedInstalls.plist](configuration):
+To manage Apple Software Updates with Munki, set InstallAppleSoftwareUpdates to True in [[/Library/Preferences/ManagedInstalls.plist|Preferences]]:
 
         <key>InstallAppleSoftwareUpdates</key>
         <true/>
@@ -14,7 +14,7 @@ Or using defaults:
 
     defaults write /Library/Preferences/ManagedInstalls InstallAppleSoftwareUpdates -bool True
 
-You may also direct Munki to use a different Apple Software Update server (for example, one you host internally) by settings the XXX key in /Library/Preferences/ManagedInstalls.plist to the appropriate CatalogURL:
+You may also direct Munki to use a different Apple Software Update server (for example, one you host internally) by setting the SoftwareUpdateServerURL key in /Library/Preferences/ManagedInstalls.plist to the appropriate CatalogURL:
 
         <key>SoftwareUpdateServerURL</key>
         <string>http://applesus.myorg.org:8088/index-leopard-snowleopard.merged-1.sucatalog</string>
@@ -33,7 +33,7 @@ Build 0.8.4.1713.0 changes the above behavior. Munki updates and Apple Software 
 
 Build 0.8.4.1749.0 adds support for admin-provided additional metadata for Apple updates, which allows admins to better control the timing and conditions of Apple updates.  Adding metadata information for an Apple update cannot cause Munki to offer (or not offer) any update Apple Software Update will not offer. It can only change *how* the update, if available from Apple Software Update, is installed. It can allow Munki to install an Apple update in an unattended manner; it can require a logout or restart even if the update normally would not require these, or it can be force installed after a certain date.
 
-More info on Apple Update Metadata is [[Pkginfo For Apple Software Updates|here]].
+More info on Apple Update Metadata is [[Pkginfo For Apple Software Updates|Pkginfo-For-Apple-Software-Updates]].
 
 
 ### Using the Munki tools only to install Apple Software Updates
