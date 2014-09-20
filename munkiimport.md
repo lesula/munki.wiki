@@ -11,14 +11,17 @@ Basic usage:
 
 Run munkiimport --configure to tell the utility about your repo and preferred editor:
 
+```bash
     munkiimport --configure
     Path to munki repo (example: /Volumes/repo): 
     Repo URL (example: afp://munki.pretendco.com/repo): 
     pkginfo extension (Example: .plist): 
     pkginfo editor (examples: /usr/bin/vi or TextMate.app):
+```
 
 Now import a pkg, or disk image:
 
+```bash
     munkiimport /Users/gneagle/Downloads/tl-3.1.1-client-osx.dmg
          Item name [ThinLinc Client]: 
       Display name []: 
@@ -36,9 +39,12 @@ Now import a pkg, or disk image:
     Upload installer item to subdirectory path [None]: apps
     Copying tl-3.1.1-client-osx.dmg to /Volumes/repo/pkgs/apps/tl-3.1.1-client-osx.dmg...
     Saving pkginfo to /Volumes/repo/pkgsinfo/apps/ThinLinc Client-3.1.1.0.0...
+```
 
 ...and then /Volumes/repo/pkgsinfo/apps/ThinLinc Client-3.1.1.0.0 opens in TextMate for additional editing. Once you're done with any editing, the command line shows:
 
+```bash
     Rebuild catalogs? [y/n] 
+```
 
 Most of the time you'll answer 'y' to rebuild the catalogs after you've made changes. You might answer 'n' if you are going to be importing more items and want to wait until all new items are imported before rebuilding the catalogs.
