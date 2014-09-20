@@ -15,7 +15,7 @@ A postflight script must be named "postflight" and have no extension. It must be
 
 Both scripts are passed a single parameter - the "runtype". This allows the script to distinguish between the various "modes" in which managedsoftwareupdate runs.  These runtypes have not yet been formally defined, and may change in the future. Here are the current runtypes:
 
-- auto - this corresponds to the periodic run of managedsoftwareupdate, currently controlled by /Library/!LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist
+- auto - this corresponds to the periodic run of managedsoftwareupdate, currently controlled by /Library/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist
 
 - logoutinstall - this runtype occurs when a user has chosen to install updates using Managed Software Update.app and is logging out and installing (either by choice, or because the items to be installed require a logout or restart). This always happens at the login window.
 
@@ -37,6 +37,7 @@ Here are two examples uses of preflight scripting with their own documentation o
 
 Here's an example of a script that emails warnings or errors to an administrator:
 
+```python
     #!/usr/bin/python
     # encoding: utf-8
     """
@@ -125,3 +126,4 @@ Here's an example of a script that emails warnings or errors to an administrator
     
     if __name__ == '__main__':
     	main()
+```
