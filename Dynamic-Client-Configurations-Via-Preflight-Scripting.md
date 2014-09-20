@@ -12,6 +12,7 @@ The following script abuses that fact:
 
 ## preflight
 
+```python
     import sys
     import os
     from munkilib import updatecheck
@@ -44,6 +45,7 @@ The following script abuses that fact:
                 ServerConfigURL, ServerConfigPath):
     		print "     Merging new server settings into configuration."
     		MergePlists(ServerConfigPath, ConfigPath)
+```
 
 This script looks to the munki repository for a file called `ManagedMunkiServer.plist`. This file is a version of the configuration that contains all non-unique configuration items such as the URL of our Server, the time between notifications, whether a user can cancel updates or not, etc. If the file on the server is newer than the version on the disk then it downloads it. It then opens this file, and overwrites the elements of  `ManagedInstalls.plist` with the elements from the newly downloaded `ManagedMunkiServer.plist`.
 
