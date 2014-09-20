@@ -17,13 +17,17 @@ See this post: https://groups.google.com/d/msg/munki-web-admin/rofv6CiYNto/MzwvP
 
 Once you have MWA functioning with license seat tracking, and you'd updated one or more clients to 0.9.1.x, you'll need to tell the client(s) where to ask for license info. This is stored in Munki's preferences in LicenseInfoURL:
 
+```bash
     % defaults read /Library/Preferences/ManagedInstalls LicenseInfoURL
     http://mwa:8444/licenses/available/
+```
 
 You must mark the pkginfo for any licensed item]to say "this one has licensed seat info on the server". Only uninstalled optional installs with this key will be checked for available licensed seats; if there is no response from the server, we act as though the number of available seats is zero. 
 
+```xml
     <key>licensed_seat_info_available</key>
     <true/>
+```
 
 ### How does this work?
 
@@ -31,10 +35,11 @@ During a managedsoftwareupdate run that includes checking with the server for up
 
 `LicenseInfoURL?name=ItemOne&name=ItemTwo&name=ItemThree`
 
-where LicenseInfoURL is the license info URL (for MunkiWebAdmin, that's something like http://mwaserver/licenses/available/) and !ItemOne, !ItemTwo and !ItemThree are names of pkginfo items.
+where LicenseInfoURL is the license info URL (for MunkiWebAdmin, that's something like http://mwaserver/licenses/available/) and ItemOne, ItemTwo and ItemThree are names of pkginfo items.
 
-The server then looks up license seat info for !ItemOne, !ItemTwo and !ItemThree and responds with a plist:
+The server then looks up license seat info for ItemOne, ItemTwo and ItemThree and responds with a plist:
 
+```bash
     % curl "http://mwa:8444/licenses/available/?name=MicrosoftOffice2008&name=MicrosoftOffice2011&name=FooBarBaz"
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -46,9 +51,11 @@ The server then looks up license seat info for !ItemOne, !ItemTwo and !ItemThree
     	<true/>
     </dict>
     </plist>
+```
 
 The returned plist should contain key/value pairs, where the key is the item name and the value is a boolean: true if there are available seats, false otherwise. If the server has no information for an item (as is the case for item "FooBarBaz") it is acceptable to return nothing. A request and response for only "FooBarBaz" looks like this:
 
+```bash
     % curl "http://mwa:8444/licenses/available/?name=FooBarBaz"
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -56,9 +63,11 @@ The returned plist should contain key/value pairs, where the key is the item nam
     <dict>
     </dict>
     </plist>
+```
 
 The returned results are recorded in `/Library/Managed Installs/InstallInfo.plist`. Any optional_installs item with license seat info gets a new key -- **`licensed_seats_available`**:
 
+```xml
     		<dict>
     			<key>description</key>
     			<string>Installs Adobe Photoshop CS5 and related components.</string>
@@ -79,8 +88,9 @@ The returned results are recorded in `/Library/Managed Installs/InstallInfo.plis
     			<key>version_to_install</key>
     			<string>12.0.0.0.0</string>
     		</dict>
+```
 
 When Managed Software Update is displaying Optional Software, any item with a `licensed_seats_available` key equal to `false` will have its checkbox greyed out, preventing a user from selecting it for install. Additionally, the Status column will read "No available licensed seats".
 
-Note that there is no explicit mechanism for a client to notify the server that it has installed an item (or will install an item). Instead, the client submits an updated !ApplicationInventory.plist to the server. The server uses this information to determine the number of installed seats. (A server other than MunkiWebAdmin is free to use some other method to determine the number of installed seats.)
+Note that there is no explicit mechanism for a client to notify the server that it has installed an item (or will install an item). Instead, the client submits an updated ApplicationInventory.plist to the server. The server uses this information to determine the number of installed seats. (A server other than MunkiWebAdmin is free to use some other method to determine the number of installed seats.)
 
