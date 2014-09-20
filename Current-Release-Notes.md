@@ -1,5 +1,3 @@
-# Current release notes for munkitools
-
 # Details
 
 ## 2.0.0 Build 2212 release notes - 17 Sep 2014
