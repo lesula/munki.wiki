@@ -7,7 +7,7 @@ Simple getting started info.
 
 # Details
 
-See [[Demonstration-Setup]] for a walk-through of setting up a functional Munki client and server on a single machine; no separate web server needed. This is a quick and easy way to get started with Munki, and is a recommended starting point for people new to Munki.
+See [[Demonstration Setup]] for a walk-through of setting up a functional Munki client and server on a single machine; no separate web server needed. This is a quick and easy way to get started with Munki, and is a recommended starting point for people new to Munki.
 
 ## Requirements:
 
@@ -15,7 +15,7 @@ See [[Demonstration-Setup]] for a walk-through of setting up a functional Munki 
 
 The Munki client and admin tools requires Python 2.5 or higher with Objective-C Python bindings, which is included by default in Mac OS X. Munki is supported on Leopard through Mavericks. The upcoming Munki 2 will drop support for Leopard. 
 
-To see how to report cases where Python dependencies are broken, see [[Report-Broken-Client]].
+To see how to report cases where Python dependencies are broken, see [[Report Broken Client]].
 
 ### Web server
 
@@ -34,7 +34,7 @@ https://github.com/munki/munki/releases
 
 The installer package installs the munki command-line tools in `/usr/local/munki/`, and the GUI Managed Software Update.app in `/Applications/Utilities/`.
 
-Then follow the walkthrough here: [[Demonstration-Setup]] to setup a demo Munki server and client.
+Then follow the walkthrough here: [[Demonstration Setup]] to setup a demo Munki server and client.
 
 ## Key tools
 
@@ -65,8 +65,8 @@ Users can also run this app to trigger a check for available updates; if there a
 
 ## Demonstration setup of Munki server and client
 
-See [[Demonstration-Setup]] for a walkthrough of setting up a demo Munki server and client.
+See [[Demonstration Setup]] for a walkthrough of setting up a demo Munki server and client.
 
 ## Where to go for more info and help
 
-If, after working through the [[Demonstration-Setup]], and reading the documentation here, and checking out the !MacTech "Introduction to Munki" articles ([Part 1](http://www.mactech.com/articles/mactech/Vol.26/26.10/2610MacEnterprise-ManagingSoftwareInstallswithMunki/index.html) [Part 2](http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html) [Part 3](http://www.mactech.com/articles/mactech/Vol.26/26.12/2612MacEnterprise-ManagingSoftwareInstallswithMunki-Part3/index.html) [Part 4](http://www.mactech.com/articles/mactech/Vol.27/27.01/2701MacEnterprise-ManagingSoftwareInstallswithMunki-Part4/index.html)) you are still perplexed and need some help, post a a question on the [munki-dev Google Group](http://groups.google.com/group/munki-dev).
+If, after working through the [[Demonstration Setup]], and reading the documentation here, and checking out the !MacTech "Introduction to Munki" articles ([Part 1](http://www.mactech.com/articles/mactech/Vol.26/26.10/2610MacEnterprise-ManagingSoftwareInstallswithMunki/index.html) [Part 2](http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html) [Part 3](http://www.mactech.com/articles/mactech/Vol.26/26.12/2612MacEnterprise-ManagingSoftwareInstallswithMunki-Part3/index.html) [Part 4](http://www.mactech.com/articles/mactech/Vol.27/27.01/2701MacEnterprise-ManagingSoftwareInstallswithMunki-Part4/index.html)) you are still perplexed and need some help, post a a question on the [munki-dev Google Group](http://groups.google.com/group/munki-dev).
