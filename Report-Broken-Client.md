@@ -1,5 +1,3 @@
-# overviews the optional "report_broken_client" script.
-
 # Introduction
 
 This optional functionality provides Munki admins a way to get notified of clients in the field that are broken. Admins can choose to post a report to any existing report server or simply email themselves by simply placing an executable script named "report_broken_clients" in the munkitools root (/usr/local/munki) ala PreflightAndPostflightScripts.
