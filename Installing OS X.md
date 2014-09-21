@@ -17,7 +17,9 @@ https://github.com/munki/createOSXinstallPkg/archive/master.zip
 
 Or you may clone the Git repo:
 
-`git clone https://github.com/munki/createOSXinstallPkg.git`
+```bash
+    git clone https://github.com/munki/createOSXinstallPkg.git
+```
 
 The toolset includes:
 
@@ -36,25 +38,41 @@ Finally, and most importantly, you'll need the rights to install OS X on the mac
 ------------------
 You must run createOSXinstallPkg with root privileges.
 
+```bash
     sudo ./createOSXinstallPkg --source /path/to/Install\ OS\ X\ Mountain\ Lion.app
+```
+
 This creates an installation package in the current directory named InstallOSX_[version]_[build].pkg, where "version" and "build" are the version and build numbers of the OS X version that will be installed.
 
+```bash
     sudo ./createOSXinstallPkg --source /path/to/Install\ OS\ X\ Mountain\ Lion.app --output /path/to/some/directory/
 
     sudo ./createOSXinstallPkg --source /path/to/Install\ OS\ X\ Mountain\ Lion.app --output /path/to/output.pkg
+```
+
 Adding the --output option allows you to specify an alternate location and/or name for the output package.
 
+```bash
     sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --pkg /path/to/LocalAdmin.pkg --pkg /path/to/DisableSetupAssistant.pkg
+```
+
 The ``--pkg`` option allows you to add one or more packages to be installed after the OS is installed. You may specify multiple packages. They will be installed in the order given at the command line.
 
+```bash
     sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --identifier 'com.example.installosx.pkg'
+```
+
 The ``--identifier`` option allows you to change the package identifier, which is by default ``com.googlecode.munki.installlion.pkg`` or ``com.googlecode.munki.installmountainlion.pkg``
 
+```bash
     sudo ./createOSXinstallPkg --plist /path/to/xml.plist
+```
+
 Options to createOSXinstallPkg can be stored in a plist file. This allows you to save the "ingredients" and "recipe" for a package for future reuse.
 
 Example plist:
 
+```xml
 	<?xml version="1.0" encoding="UTF-8"?>
 	<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN"  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 	<plist version="1.0">
@@ -74,6 +92,7 @@ Example plist:
 	    <string>com.example.installmountainlion.pkg</string>
 	</dict>
 	</plist>
+```
 
 If an option is specified in the plist and also explicitly at the command-line, the command-line "wins". (Note this means also that since multiple packages can be specified, that packages in a plist and packages at the command-line are not merged; the packages given at the command-line are the only packages used.)
 
@@ -131,7 +150,9 @@ The most likely customization you will want to do is to add additional packages 
 
 Additional packages are added to the InstallOSX.pkg by using the `--pkg` option to `createOSXinstallPkg`:
 
-        sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --pkg /path/to/LocalAdmin.pkg --pkg /path/to/DisableSetupAssistant.pkg
+```bash
+    sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --pkg /path/to/LocalAdmin.pkg --pkg /path/to/DisableSetupAssistant.pkg
+```
 
 You can specify multiple packages. They will be installed in the order given.
 
@@ -166,7 +187,8 @@ So instead we should look for receipts that will be there no matter how Lion or 
 Here is what I've been using successfully:
 
 **Lion:**
-    
+
+```xml    
     	<key>receipts</key>
     	<array>
     		<dict>
@@ -176,9 +198,11 @@ Here is what I've been using successfully:
     			<string>10.7.0.1.1.1306847324</string>
     		</dict>
     	</array>
+```
 
 **Mountain Lion:**
-    
+
+```xml    
     	<key>receipts</key>
     	<array>
     		<dict>
@@ -188,9 +212,11 @@ Here is what I've been using successfully:
     			<string>10.8.0.1.1.1306847324</string>
     		</dict>
     	</array>
+```
 
 **Mavericks:**
-    
+
+```xml    
 	<key>receipts</key> 
 	<array>
 		<dict>
@@ -200,3 +226,4 @@ Here is what I've been using successfully:
 			<string>10.9.0.1.1.1306847324</string>
 		</dict>
 	</array>
+```
