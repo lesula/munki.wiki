@@ -8,6 +8,7 @@ Office 2011 updates typically work with little modification as downloaded from M
 
 In order to prevent this problem, simply add the following installer_choice_xml entry to your Office 14.1.2 or 14.1.3 update pkginfo file:
 
+```xml
     	<key>installer_choices_xml</key>
     	<array>
         	<dict>
@@ -19,7 +20,7 @@ In order to prevent this problem, simply add the following installer_choice_xml 
                 <string>quit</string>
         	</dict>
     	</array>
-
+```
 
 This installer_choices_xml section tells the installer to NOT install the "quit" subpackage in the update; this payload-free package attempts to quit open Microsoft applications before doing the update. It's written in a way that hangs when executed while at the login window. We work around the problem by telling the installer to skip the install of this specific subpackage.
 
@@ -31,6 +32,7 @@ With prior Office 2011 updates, it was recommended to use an installer_choices_x
 
 The corresponding package in the 14.1.4 update has a new preflight script:
 
+```bash
     #!/bin/bash
     
     /usr/bin/w | /usr/bin/grep -e "console" | /usr/bin/grep -v grep > /dev/null
@@ -51,6 +53,7 @@ The corresponding package in the 14.1.4 update has a new preflight script:
     fi
     
     /usr/bin/su "${USERNAME}" -c "\"${QUIT_APPS_PATH}\" $MODE"
+```
 
 Some brief testing shows that the modified !QuitApps binary, when run as root with a COMMAND_LINE_INSTALLATION parameter, causes open web browsers and Office apps to be quit without warning. This makes the installation of the update more effective, but isn't great user experience if you are doing this while a GUI user is logged in.
 
@@ -58,6 +61,7 @@ Therefore, if you deploy this update with Munki, I'd recommend either marking it
 
 "What are those apps?" you might ask. !QuitApps.app/Contents/Resources/MSApplicationSignatures.plist seems to contain that list:
 
+```xml
     <string>Alerts Daemon</string>
     <string>Database Utility</string>
     <string>Equation Editor</string>
@@ -113,9 +117,11 @@ Therefore, if you deploy this update with Munki, I'd recommend either marking it
     <string>Safari</string>
     <string>Microsoft SkyDrive</string>
     <string>Microsoft SkyDrive Setup</string>
+```
 
 It's a bad idea to put applications that have no UI into the blocking_applications list, since users have no way to quit them directly; besides, !QuitApps will quit them if needed. So I'd suggest pruning this list to something like:
 
+```xml
     <string>MSN Messenger</string>
     <string>Microsoft Cert Manager</string>
     <string>Microsoft Chart Converter</string>
@@ -143,12 +149,14 @@ It's a bad idea to put applications that have no UI into the blocking_applicatio
     <string>Google Chrome</string>
     <string>Firefox</string>
     <string>Safari</string>
+```
 
 ###Office 2011 14.2.0 Update
 
 This update, released in mid-April 2012, has deployment issues with JAMF Casper and Munki. In Munki's case, the installation hangs for a very long time at the end. Munki's supervisor module will eventually kill the process, but that only happens after two hours. This hang is due to a script that is launched at the beginning of the install process. This script waits until the installer exits, then does some temp file cleanup. Unfortunately, in many circumstances, the script fails to detect that the install is complete and hangs indefinitely.
 
 Microsoft has acknowledged the issue, and currently suggests this workaround:
+
 
     Attempts to do a command line install on Lion are failing due to the script to clean up the temporary folder
     used to hold the bits during installation. This issue can also occur on any OS if multiple command line installs 
@@ -166,10 +174,10 @@ Microsoft has acknowledged the issue, and currently suggests this workaround:
      7.   Save the script and then run your installation with this modified pkg
     
     Your final code should look like this:
-     
-     #!/bin/sh
-     exit 0
-      
+
+        #!/bin/sh
+        exit 0
+
     We recommend that you restart after this installation to remove the temporary folder from the machine and
     avoid potential update problems in the future if the temporary folder still existed.
      
@@ -177,5 +185,6 @@ Microsoft has acknowledged the issue, and currently suggests this workaround:
      
     David Pelton
     Release Test Lead, Microsoft Macintosh group.
+
 
 Munki tools version **0.8.3 Build 1564** makes changes to how `/usr/sbin/installer` is called that avoids the issue in this update.
