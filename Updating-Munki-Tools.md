@@ -1,6 +1,6 @@
-# Options for updating munki tools on client machines
+## Options for updating munki tools on client machines
 
-# Details
+## Details
 
 The munki tools are distributed as a metapackage. This enables several things for the Munki admin:
 
@@ -11,6 +11,8 @@ The munki tools are distributed as a metapackage. This enables several things fo
 All of these require installing only a subset of the packages included in the metapackage. There are a few approaches to accomplishing that:
 
 1. Using installer's ChoiceChangesXML files and munki's support for embedding them into pkginfo. You could, for example, use the following installer_choices_xml to install only the core tools and Managed Software Update.app; skipping the install of the admin tools and the launchd plists:
+
+    ```xml
     <key>installer_choices_xml</key>
     <array>
         <dict>
@@ -46,13 +48,17 @@ All of these require installing only a subset of the packages included in the me
             <string>launchd</string>
         </dict>
     </array>
+    ```
+
 1. Editing the distribution.dist file inside the munkitools.mpkg -- this would have a similar effect as the previous approach, but could be used outside of munki -- for example, if installing the tools via ARD or manually.
 1. Disassembling or ignoring the metapackage and installing only those sub packages you wish. With munki, you could create separate diskimages for each subpackage, or you can use a feature of makepkginfo to specify a specific package from a disk image. Here's an example of specifying just the core tools subpackage:
 
+    ```bash
     /usr/local/munki/makepkginfo -p munkitools-0.7.1.1173.0.mpkg/Contents/Packages/munkitools_core-0.7.1.1173.0.pkg /Users/Shared/pkgs/munkitools-0.7.1.1173.0.mpkg.dmg
-
+    ```
 Which results in:
 
+    ```xml
     <?xml version="1.0" encoding="UTF-8"?>
     <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
     <plist version="1.0">
@@ -102,6 +108,7 @@ Which results in:
     	<string>0.7.1.1173.0</string>
     </dict>
     </plist>
+    ```
 
 You can create pkginfo items for munki-core, munki-admin, munki-app, munki-launchd and use munki's dependency relationships to ensure everything needed gets installed and that reboots are enforced only when necessary.
 
@@ -120,10 +127,12 @@ In my opinion, the easiest approach is to use "Show Contents" to dig into the mu
 
 This might look like:
 
-    /usr/local/munki/munkiimport /Volumes/munkitools-0.8.2.1430.0/munkitools-0.8.2.1430.0.mpkg/Contents/Packages/munkitools_core-0.8.2.1430.0.pkg
-    /usr/local/munki/munkiimport /Volumes/munkitools-0.8.2.1430.0/munkitools-0.8.2.1430.0.mpkg/Contents/Packages/munkitools_admin-0.8.2.1430.0.pkg
-    /usr/local/munki/munkiimport /Volumes/munkitools-0.8.2.1430.0/munkitools-0.8.2.1430.0.mpkg/Contents/Packages/munkitools_launchd-0.8.0.1.pkg
-    /usr/local/munki/munkiimport /Volumes/munkitools-0.8.2.1430.0/munkitools-0.8.2.1430.0.mpkg/Contents/Packages/munkitools_app-3.3.1.1398.pkg
+```bash
+/usr/local/munki/munkiimport /Volumes/munkitools-0.8.2.1430.0/munkitools-0.8.2.1430.0.mpkg/Contents/Packages/munkitools_core-0.8.2.1430.0.pkg
+/usr/local/munki/munkiimport /Volumes/munkitools-0.8.2.1430.0/munkitools-0.8.2.1430.0.mpkg/Contents/Packages/munkitools_admin-0.8.2.1430.0.pkg
+/usr/local/munki/munkiimport /Volumes/munkitools-0.8.2.1430.0/munkitools-0.8.2.1430.0.mpkg/Contents/Packages/munkitools_launchd-0.8.0.1.pkg
+/usr/local/munki/munkiimport /Volumes/munkitools-0.8.2.1430.0/munkitools-0.8.2.1430.0.mpkg/Contents/Packages/munkitools_app-3.3.1.1398.pkg
+```
 
 You'll still need either use requires/update_for relationships to ensure all the sub packages are installed, or perhaps just all all of these packages as individual managed_installs items to an included_manifest.
 
