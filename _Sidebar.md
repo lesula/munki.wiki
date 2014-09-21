@@ -1,6 +1,5 @@
 ### Introduction
 * [[Discussion Group]]
-* [[Getting Started With Munki]]
 * [[Demonstration Setup]]
 * [[Glossary]]
 * [Frequently Asked Questions](FAQ)
