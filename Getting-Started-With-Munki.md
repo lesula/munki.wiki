@@ -13,7 +13,7 @@ See [[Demonstration Setup]] for a walk-through of setting up a functional Munki 
 
 The Munki client and admin tools requires Python 2.5 or higher with Objective-C Python bindings, which is included by default in Mac OS X. Munki is supported on Leopard through Mavericks. The upcoming Munki 2 will drop support for Leopard. 
 
-To see how to report cases where Python dependencies are broken, see ReportBrokenClient.
+To see how to report cases where Python dependencies are broken, see [[Report Broken Client]].
 
 ### Web server
 
