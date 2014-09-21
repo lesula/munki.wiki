@@ -5,7 +5,7 @@ Simple getting started info.
 
 # Details
 
-See DemonstrationSetup for a walk-through of setting up a functional Munki client and server on a single machine; no separate web server needed. This is a quick and easy way to get started with Munki, and is a recommended starting point for people new to Munki.
+See [[Demonstration Setup]] for a walk-through of setting up a functional Munki client and server on a single machine; no separate web server needed. This is a quick and easy way to get started with Munki, and is a recommended starting point for people new to Munki.
 
 ## Requirements:
 
