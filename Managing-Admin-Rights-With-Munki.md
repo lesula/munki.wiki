@@ -17,6 +17,7 @@ Steps:
 
 1. Create a postflight script for a package that will be installed using Munki. This is the script I made that you can use or modify if you deem it necessary:
 
+    ```bash
     #!/bin/sh
     
     # (c) 2010 Walter Meyer SUNY Purchase College
@@ -64,6 +65,7 @@ Steps:
     /bin/chmod -R 700 /Library/Scripts/Administrative-Rights
     
     exit 0
+    ```
 
 2. Make a package that contains the postflight script. I recommend using The Luggage to build the package, but you don't have to. http://wiki.github.com/unixorn/luggage/
 
@@ -71,11 +73,16 @@ Steps:
 
 4. Install the package on a test workstation. Then run the following command (if you used my script):
 
+    ```bash
     makepkginfo -f /Library/Scripts/Administrative-Rights/granted-admin-rights_some.user
+    ```
 
 Take the installs key information and append it to your pkginfo file you created.
 
 5. Next change the uninstall_method key in the pkginfo file to look
 like this:
+
+    ```xml
     	<key>uninstall_method</key>
     	<string>/Library/Scripts/Administrative-Rights/remove-admin-rights_some.user.sh</string>
+    ```
