@@ -1,4 +1,4 @@
-# Getting started with Munki
+_Getting started with Munki_
 
 # Introduction
 
