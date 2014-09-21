@@ -6,11 +6,14 @@ There are two extra installers that need to be installed after installing Xcode 
 
 You should mark them as update_for Xcode 4.5.2 so they can be uninstalled as well when Xcode is uninstalled. You can import the packages using munkiimport:
 
-	munkiimport /Applications/Xcode.app/Contents/Resources/Packages/MobileDevice.pkg --update_for=Xcode-4.5.2
-	munkiimport /Applications/Xcode.app/Contents/Resources/Packages/MobileDeviceDevelopment.pkg --update_for=Xcode-4.5.2
+```bash
+munkiimport /Applications/Xcode.app/Contents/Resources/Packages/MobileDevice.pkg --update_for=Xcode-4.5.2
+munkiimport /Applications/Xcode.app/Contents/Resources/Packages/MobileDeviceDevelopment.pkg --update_for=Xcode-4.5.2
+```
 
 Xcode also needs a postinstall_script to enable developer mode and add users to the developer group:
 
+```bash
     #!/bin/sh
     
     # Enable developer mode policies
@@ -20,9 +23,11 @@ Xcode also needs a postinstall_script to enable developer mode and add users to 
     /usr/sbin/dseditgroup -o edit -a <your_group_name> -t group _developer
     
     exit 0
+```
 
 And postuninstall_script to revert the changes:
 
+```bash
     #!/bin/sh
     
     # Disable developer mode policies
@@ -32,7 +37,7 @@ And postuninstall_script to revert the changes:
     /usr/sbin/dseditgroup -o edit -d <your_group_name> -t group _developer
     
     exit 0
-
+```
 
 # Xcode 4.3 and later
 
@@ -52,6 +57,7 @@ The receipts left on disk after installing versions of Xcode prior to 4.3 do not
 
 ### Xcode 4.2.1 for Lion
 
+```xml
     	<key>installs</key>
     	<array>
     		<dict>
@@ -69,9 +75,11 @@ The receipts left on disk after installing versions of Xcode prior to 4.3 do not
     	</array>
     	<key>minimum_os_version</key>
     	<string>10.7.2</string>
+```
 
 ### Xcode 4.2 for Snow Leopard
 
+```xml
     	<key>installs</key>
     	<array>
     		<dict>
@@ -91,9 +99,11 @@ The receipts left on disk after installing versions of Xcode prior to 4.3 do not
     	<string>10.6.9</string>
     	<key>minimum_os_version</key>
     	<string>10.6.8</string>
+```
 
 ### Xcode 3.2.6
 
+```xml
     	<key>installs</key>
     	<array>
     		<dict>
@@ -113,14 +123,16 @@ The receipts left on disk after installing versions of Xcode prior to 4.3 do not
     	<string>10.6.9</string>
     	<key>minimum_os_version</key>
     	<string>10.6.6</string>
-    
+```    
 
 ## Uninstalling Xcode
 
 Since the package receipt info for Xcode is not useful, it can't be used for uninstalls, either. Fortunately, Apple has provided an uninstall script that Munki can use:
 
+```xml
     	<key>uninstall_method</key>
     	<string>/Developer/Library/uninstall-devtools</string>
+```
 
 ## More XCode 4 for Lion notes
 
