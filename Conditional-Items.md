@@ -7,29 +7,29 @@ This mechanism allows Munki to conditionally install or remove items based on ce
 Manifests can contain a "conditional_items" key/value pair:
 
 ```xml
-    <key>conditional_items</key>
-    <array>
-        <dict>
-    	    <key>condition</key>
-    	    <string>machine_type == "laptop" AND os_vers BEGINSWITH "10.7"</string>
-    	    <key>managed_installs</key>
-    	    <array>
-    	        <string>LionVPNprofile</string>
-    	    </array>
-    	    <key>managed_uninstalls</key>
-    	    <array>
-    	        <string>CiscoVPNclient</string>
-    	    </array>
-        </dict>
-        <dict>
-    	    <key>condition</key>
-    	    <string>machine_type == "laptop" AND os_vers BEGINSWITH "10.6"</string>
-    	    <key>managed_installs</key>
-    	    <array>
-    	        <string>CiscoVPNclient</string>
-    	    </array>
-        </dict>
-    </array>
+<key>conditional_items</key>
+<array>
+    <dict>
+    	<key>condition</key>
+    	<string>machine_type == "laptop" AND os_vers BEGINSWITH "10.7"</string>
+        <key>managed_installs</key>
+        <array>
+            <string>LionVPNprofile</string>
+        </array>
+        <key>managed_uninstalls</key>
+        <array>
+            <string>CiscoVPNclient</string>
+        </array>
+    </dict>
+    <dict>
+    	<key>condition</key>
+    	<string>machine_type == "laptop" AND os_vers BEGINSWITH "10.6"</string>
+    	<key>managed_installs</key>
+    	<array>
+    	    <string>CiscoVPNclient</string>
+    	</array>
+    </dict>
+</array>
 ```
 
 The above conditional_items section will cause the CiscoVPNclient to be installed on laptops running Snow Leopard. If such a laptop is later upgraded to Lion, the CiscoVPNclient will be removed and a Lion profile that configures VPN will be installed.
@@ -96,125 +96,127 @@ Authoring condition scripts is a great way to extend your munki administrative c
 This first example (albeit not terribly useful), creates a key/value pair of active hardware ports.  Note that outputted key "hardware_ports" contains an array of values.  Also note that since we're using the `defaults` command, we must ensure that the `ConditionalItems.plist` is converted to xml and does NOT remain in binary format.
 
 ```bash
-    #!/bin/sh
-    # This is an example of a bash conditional script which outputs a key with an array of values
-    # Please note how the array is created and used within the defaults statement for proper output
+#!/bin/sh
+# This is an example of a bash conditional script which outputs a key with an array of values
+# Please note how the array is created and used within the defaults statement for proper output
     
-    # Read the location of the ManagedInstallDir from ManagedInstall.plist
-    managedinstalldir="$(defaults read /Library/Preferences/ManagedInstalls ManagedInstallDir)"
-    # Make sure we're outputting our information to "ConditionalItems.plist" (plist is left off since defaults requires this)
-    plist_loc="$managedinstalldir/ConditionalItems"
+# Read the location of the ManagedInstallDir from ManagedInstall.plist
+managedinstalldir="$(defaults read /Library/Preferences/ManagedInstalls ManagedInstallDir)"
+# Make sure we're outputting our information to "ConditionalItems.plist" 
+# (plist is left off since defaults requires this)
+plist_loc="$managedinstalldir/ConditionalItems"
     
-    IFS=$'\n' # Set our field spearator to newline since each unique item is on its own line
-    for hardware_port in `networksetup -listallhardwareports | awk -F ": " '/Hardware Port/{print $2}'`; do
-    	# build array of values from output of above command
-    	hardware_ports+=( $hardware_port )
-    done
+IFS=$'\n' # Set our field spearator to newline since each unique item is on its own line
+for hardware_port in `networksetup -listallhardwareports | awk -F ": " '/Hardware Port/{print $2}'`; do
+    # build array of values from output of above command
+    hardware_ports+=( $hardware_port )
+done
     
-    # Note the key "hardware_ports" which becomes the condition that you would use in a predicate statement
-    defaults write "$plist_loc" "hardware_ports" -array "${hardware_ports[@]}"
+# Note the key "hardware_ports" which becomes the condition that you would use in a predicate statement
+defaults write "$plist_loc" "hardware_ports" -array "${hardware_ports[@]}"
     
-    # CRITICAL! Since 'defaults' outputs a binary plist, we need to ensure that munki can read it by converting it to xml
-    plutil -convert xml1 "$plist_loc".plist
+# CRITICAL! Since 'defaults' outputs a binary plist, we need to ensure that munki can read it by 
+# converting it to xml
+plutil -convert xml1 "$plist_loc".plist
     
-    exit 0
+exit 0
 ````
 
 This second example, while similar to the built-in 'ipv4_address', generates two key/value pairs; the first is the name of the primary network interface, and the second is its IP address.  Note that they're represented by keys "primary_interface_name" and "primary_ip_address".  Additionally, we're ensuring that we read the `ConditionalItems.plist` and adding our additional key/value pairs prior to writing the plist back out.  Python's 'plistlib' will completely overwrite an existing plist if this is not performed.
 
 ```python
-    #!/usr/bin/python
-    '''This is a basic example of a conditional script which outputs 2 key/value pairs:
-    Examples:
-    primary_interface_name: en0
-    primary_ip_address: 192.168.1.128
+#!/usr/bin/python
+'''This is a basic example of a conditional script which outputs 2 key/value pairs:
+Examples:
+primary_interface_name: en0
+primary_ip_address: 192.168.1.128
     
-    NOTE: Information gathered is ONLY for the primary interface'''
+NOTE: Information gathered is ONLY for the primary interface'''
     
-    from SystemConfiguration import *    # from pyObjC
-    import socket
-    import collections
-    import os
-    import plistlib
+from SystemConfiguration import *    # from pyObjC
+import socket
+import collections
+import os
+import plistlib
     
-    from Foundation import CFPreferencesCopyAppValue
+from Foundation import CFPreferencesCopyAppValue
     
-    # Read the location of the ManagedInstallDir from ManagedInstall.plist
-    BUNDLE_ID = 'ManagedInstalls'
-    pref_name = 'ManagedInstallDir'
-    managedinstalldir = CFPreferencesCopyAppValue(pref_name, BUNDLE_ID)
-    # Make sure we're outputting our information to "ConditionalItems.plist"
-    conditionalitemspath = os.path.join(managedinstalldir, 'ConditionalItems.plist')
+# Read the location of the ManagedInstallDir from ManagedInstall.plist
+BUNDLE_ID = 'ManagedInstalls'
+pref_name = 'ManagedInstallDir'
+managedinstalldir = CFPreferencesCopyAppValue(pref_name, BUNDLE_ID)
+# Make sure we're outputting our information to "ConditionalItems.plist"
+conditionalitemspath = os.path.join(managedinstalldir, 'ConditionalItems.plist')
     
-    NETWORK_INFO = {}
-    def getIPAddress(service_uuid):
-        ds = SCDynamicStoreCreate(None, 'GetIPv4Addresses', None, None)
-        newpattern = SCDynamicStoreKeyCreateNetworkServiceEntity(None,
-                                                              kSCDynamicStoreDomainState,
-                                                              service_uuid,
-                                                              kSCEntNetIPv4)
+NETWORK_INFO = {}
+def getIPAddress(service_uuid):
+    ds = SCDynamicStoreCreate(None, 'GetIPv4Addresses', None, None)
+    newpattern = SCDynamicStoreKeyCreateNetworkServiceEntity(None,
+                                                             kSCDynamicStoreDomainState,
+                                                             service_uuid,
+                                                             kSCEntNetIPv4)
     
-        newpatterns = CFArrayCreate(None, (newpattern, ), 1, kCFTypeArrayCallBacks)
-        ipaddressDict = SCDynamicStoreCopyMultiple(ds, None, newpatterns)
-        for ipaddress in ipaddressDict.values():
-            ipv4address = ipaddress['Addresses'][0]
-            return ipv4address
+    newpatterns = CFArrayCreate(None, (newpattern, ), 1, kCFTypeArrayCallBacks)
+    ipaddressDict = SCDynamicStoreCopyMultiple(ds, None, newpatterns)
+    for ipaddress in ipaddressDict.values():
+        ipv4address = ipaddress['Addresses'][0]
+        return ipv4address
     
     
-    def getNetworkInfo():
-        ds = SCDynamicStoreCreate(None, 'GetIPv4Addresses', None, None)
+def getNetworkInfo():
+    ds = SCDynamicStoreCreate(None, 'GetIPv4Addresses', None, None)
     
-        pattern = SCDynamicStoreKeyCreateNetworkGlobalEntity(None,
-                                                            kSCDynamicStoreDomainState,
-                                                            kSCEntNetIPv4);
-        patterns = CFArrayCreate(None, (pattern, ), 1, kCFTypeArrayCallBacks)
-        valueDict = SCDynamicStoreCopyMultiple(ds, None, patterns)
+    pattern = SCDynamicStoreKeyCreateNetworkGlobalEntity(None,
+                                                         kSCDynamicStoreDomainState,
+                                                         kSCEntNetIPv4);
+    patterns = CFArrayCreate(None, (pattern, ), 1, kCFTypeArrayCallBacks)
+    valueDict = SCDynamicStoreCopyMultiple(ds, None, patterns)
     
-        ipv4info = collections.namedtuple('ipv4info', 'ifname ip router service')
+    ipv4info = collections.namedtuple('ipv4info', 'ifname ip router service')
     
-        for serviceDict in valueDict.values():
-            ifname = serviceDict[u'PrimaryInterface']
-            NETWORK_INFO['interface'] = serviceDict[u'PrimaryInterface']
-            NETWORK_INFO['service_uuid'] = serviceDict[u'PrimaryService']
-            NETWORK_INFO['router'] = serviceDict[u'Router']
-            NETWORK_INFO['ip_address'] = getIPAddress(serviceDict[u'PrimaryService'])
+    for serviceDict in valueDict.values():
+        ifname = serviceDict[u'PrimaryInterface']
+        NETWORK_INFO['interface'] = serviceDict[u'PrimaryInterface']
+        NETWORK_INFO['service_uuid'] = serviceDict[u'PrimaryService']
+        NETWORK_INFO['router'] = serviceDict[u'Router']
+        NETWORK_INFO['ip_address'] = getIPAddress(serviceDict[u'PrimaryService'])
     
-            netinfo_dict = dict(
-                primary_interface_name = ifname,
-                primary_ip_address = NETWORK_INFO['ip_address'],
-            )
+        netinfo_dict = dict(
+            primary_interface_name = ifname,
+            primary_ip_address = NETWORK_INFO['ip_address'],
+        )
     
-            # CRITICAL!
-            if os.path.exists(conditionalitemspath):
-                # "ConditionalItems.plist" exists, so read it FIRST (existing_dict)
-                existing_dict = plistlib.readPlist(conditionalitemspath)
-                # Create output_dict which joins new data generated in this script with existing data
-                output_dict = dict(existing_dict.items() + netinfo_dict.items())
-            else:
-                # "ConditionalItems.plist" does not exist,
-                # output only consists of data generated in this script
-                output_dict = netinfo_dict
+        # CRITICAL!
+        if os.path.exists(conditionalitemspath):
+            # "ConditionalItems.plist" exists, so read it FIRST (existing_dict)
+            existing_dict = plistlib.readPlist(conditionalitemspath)
+            # Create output_dict which joins new data generated in this script with existing data
+            output_dict = dict(existing_dict.items() + netinfo_dict.items())
+        else:
+            # "ConditionalItems.plist" does not exist,
+            # output only consists of data generated in this script
+            output_dict = netinfo_dict
     
-            # Write out data to "ConditionalItems.plist"
-            plistlib.writePlist(output_dict, conditionalitemspath)
+        # Write out data to "ConditionalItems.plist"
+        plistlib.writePlist(output_dict, conditionalitemspath)
     
-    getNetworkInfo()
+getNetworkInfo()
 ````
 
 This last example, shows a custom condition used as a "conditional_item" within a manifest.  It specifically demonstrates that if any of the active hardware ports contain the string "Wi-Fi", the 'managed_install' package, "TestPackage", will be considered for deployment.
 
 ```xml
-    <key>conditional_items</key>
-    <array>
-        <dict>
-            <key>condition</key>
-            <string>ANY hardware_ports CONTAINS 'Wi-Fi'</string>
-            <key>managed_installs</key>
-            <array>
-                <string>TestPackage</string>
-            </array>
-        <dict>
-    </array>
+<key>conditional_items</key>
+<array>
+    <dict>
+        <key>condition</key>
+        <string>ANY hardware_ports CONTAINS 'Wi-Fi'</string>
+        <key>managed_installs</key>
+        <array>
+            <string>TestPackage</string>
+        </array>
+    <dict>
+</array>
 ````
 
 ### Nested conditional_items
@@ -222,56 +224,56 @@ This last example, shows a custom condition used as a "conditional_item" within 
 If you'd like to achieve a higher degree of granularity, you may also nest conditional_items:
 
 ```xml
-    <key>conditional_items</key>
-    <array>
-        <dict>
-          <key>condition</key>
-          <string>machine_type == "laptop"</string>
-          <key>conditional_items</key>
-          <array>
+<key>conditional_items</key>
+<array>
+    <dict>
+        <key>condition</key>
+        <string>machine_type == "laptop"</string>
+        <key>conditional_items</key>
+        <array>
             <dict>
-              <key>condition</key>
-              <string>os_vers BEGINSWITH "10.7"</string>
-              <key>managed_installs</key>
-              <array>
-                <string>LionVPNProfile</string>
-              </array>
+                <key>condition</key>
+                <string>os_vers BEGINSWITH "10.7"</string>
+                <key>managed_installs</key>
+                <array>
+                    <string>LionVPNProfile</string>
+                </array>
             </dict>
             <dict>
-              <key>condition</key>
-              <string>os_vers BEGINSWITH "10.6"</string>
-              <key>managed_installs</key>
-              <array>
-                <string>CiscoVPNClient</string>
-              </array>
+                <key>condition</key>
+                <string>os_vers BEGINSWITH "10.6"</string>
+                <key>managed_installs</key>
+                <array>
+                    <string>CiscoVPNClient</string>
+                </array>
             </dict>
-          </array>
-        </dict>
-    </array>
+        </array>
+    </dict>
+</array>
 ````
 
 which is functionally the same as:
 
 ```xml
-    <key>conditional_items</key>
-    <array>
-        <dict>
-          <key>condition</key>
-          <string>machine_type == "laptop" AND os_vers BEGINSWITH "10.7"</string>
-          <key>managed_installs</key>
-          <array>
+<key>conditional_items</key>
+<array>
+    <dict>
+        <key>condition</key>
+        <string>machine_type == "laptop" AND os_vers BEGINSWITH "10.7"</string>
+        <key>managed_installs</key>
+        <array>
             <string>LionVPNProfile</string>
-          </array>
-        </dict>
-        <dict>
-          <key>condition</key>
-          <string>machine_type == "laptop" AND os_vers BEGINSWITH "10.6"</string>
-          <key>managed_installs</key>
-          <array>
+        </array>
+    </dict>
+    <dict>
+        <key>condition</key>
+        <string>machine_type == "laptop" AND os_vers BEGINSWITH "10.6"</string>
+        <key>managed_installs</key>
+        <array>
             <string>CiscoVPNClient</string>
-          </array>
-        </dict>
-    </array>
+        </array>
+    </dict>
+</array>
 ````
 
 But either style is fine, and either might be easier to maintain/understand in different circumstances.
