@@ -20,8 +20,8 @@ An example description:
     &lt;br&gt;&lt;br&gt;
     &lt;img src="http://munkiserver/repo/artwork/Firefox_screenshot_01.png"&gt;</string>
 
-http://wiki.munki.googlecode.com/git/images/screen_shots_in_descriptions.png
+![](https://github.com/munki/munki/wiki/images/screen_shots_in_descriptions.png)
 
 Note that this artwork will not be cached for offline viewing; if your web server is not available when the description is viewed, a broken image placeholder will be displayed instead.
 
-http://wiki.munki.googlecode.com/git/images/screen_shot_with_broken_link.png
+![](https://github.com/munki/munki/wiki/images/screen_shot_with_broken_link.png)
