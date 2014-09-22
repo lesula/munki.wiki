@@ -19,7 +19,7 @@
 
 ### Manifests
 - [[Manifests]]
-- [[Munki Optional Installs]]
+- [Optional Installs](Munki Optional Installs)
 - [[Conditional Items]]
 
 ### Catalogs
