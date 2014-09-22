@@ -1,11 +1,11 @@
-# Tool for making pkginfo files
+_Tool for making pkginfo files_
 
-# Introduction
+### Introduction
 
 Well-crafted pkginfo files are the key to munki's functionality. Creating these by hand is tedious and error-prone. The makepkginfo tool can help.
 
 
-# Details
+### Details
 
 Tool: makepkginfo
 
@@ -31,106 +31,106 @@ Usage: `makepkginfo [[-f /path/to/item/it/installs ...](/path/to/package_or_dmg]
 A simple example:
 
 ```bash
-    > ./makepkginfo /path/to/ServerAdminToold1055.dmg
+> ./makepkginfo /path/to/ServerAdminToold1055.dmg
 ```
 
 ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
-    <dict>
-    	<key>description</key>
-    	<string></string>
-    	<key>installer_item_location</key>
-    	<string>ServerAdminToold1055.dmg</string>
-    	<key>minimum_os_version</key>
-    	<string>10.4.0</string>
-    	<key>name</key>
-    	<string>ServerAdministrationSoftware</string>
-    	<key>receipts</key>
-    	<array>
-    		<dict>
-    			<key>packageid</key>
-    			<string>com.apple.pkg.ServerAdminTools</string>
-    			<key>version</key>
-    			<string>10.5.3.0</string>
-    		</dict>
-    		<dict>
-    			<key>packageid</key>
-    			<string>com.apple.pkg.ServerSetup</string>
-    			<key>version</key>
-    			<string>10.5.3.0</string>
-    		</dict>
-    	</array>
-    	<key>version</key>
-    	<string>10.5.3.0</string>
-    </dict>
-    </plist>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>description</key>
+    <string></string>
+    <key>installer_item_location</key>
+    <string>ServerAdminToold1055.dmg</string>
+    <key>minimum_os_version</key>
+    <string>10.4.0</string>
+    <key>name</key>
+    <string>ServerAdministrationSoftware</string>
+    <key>receipts</key>
+    <array>
+    	<dict>
+    	    <key>packageid</key>
+    	    <string>com.apple.pkg.ServerAdminTools</string>
+    	    <key>version</key>
+    	    <string>10.5.3.0</string>
+    	</dict>
+    	<dict>
+    	    <key>packageid</key>
+    	    <string>com.apple.pkg.ServerSetup</string>
+    	    <key>version</key>
+    	    <string>10.5.3.0</string>
+        </dict>
+    </array>
+    <key>version</key>
+    <string>10.5.3.0</string>
+</dict>
+</plist>
 ```
 
 Another example:
 
 ```bash
-    > makepkginfo --file /Applications/iWork\ \'08/Keynote.app --file /Applications/iWork\ \'08/Pages.app --file /Applications/iWork\ \'08/Numbers.app /Volumes/iWork08/iWork08.pkg
+> makepkginfo --file /Applications/iWork\ \'08/Keynote.app --file /Applications/iWork\ \'08/Pages.app --file /Applications/iWork\ \'08/Numbers.app /Volumes/iWork08/iWork08.pkg
 ```
 
 ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
-    <dict>
-    	<key>description</key>
-    	<string></string>
-    	<key>installer_item_location</key>
-    	<string>iWork08.pkg</string>
-    	<key>installs</key>
-    	<array>
-    		<dict>
-    			<key>CFBundleIdentifier</key>
-    			<string>com.apple.iWork.Keynote</string>
-    			<key>CFBundleName</key>
-    			<string>Keynote</string>
-    			<key>CFBundleShortVersionString</key>
-    			<string>4.0.3</string>
-    			<key>type</key>
-    			<string>application</string>
-    		</dict>
-    		<dict>
-    			<key>CFBundleIdentifier</key>
-    			<string>com.apple.iWork.Pages</string>
-    			<key>CFBundleName</key>
-    			<string>Pages</string>
-    			<key>CFBundleShortVersionString</key>
-    			<string>3.0.2</string>
-    			<key>type</key>
-    			<string>application</string>
-    		</dict>
-    		<dict>
-    			<key>CFBundleIdentifier</key>
-    			<string>com.apple.iWork.Numbers</string>
-    			<key>CFBundleShortVersionString</key>
-    			<string>1.0.2</string>
-    			<key>type</key>
-    			<string>application</string>
-    		</dict>
-    	</array>
-    	<key>minimum_os_version</key>
-    	<string>10.4.0</string>
-    	<key>name</key>
-    	<string>iWork</string>
-    	<key>receipts</key>
-    	<array>
-    		<dict>
-    			<key>packageid</key>
-    			<string>com.apple.pkg.iWork08</string>
-    			<key>version</key>
-    			<string>3.0.0.1352</string>
-    		</dict>
-    	</array>
-    	<key>version</key>
-    	<string>08</string>
-    </dict>
-    </plist>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>description</key>
+    <string></string>
+    <key>installer_item_location</key>
+    <string>iWork08.pkg</string>
+    <key>installs</key>
+    <array>
+        <dict>
+            <key>CFBundleIdentifier</key>
+            <string>com.apple.iWork.Keynote</string>
+            <key>CFBundleName</key>
+            <string>Keynote</string>
+            <key>CFBundleShortVersionString</key>
+            <string>4.0.3</string>
+            <key>type</key>
+            <string>application</string>
+        </dict>
+        <dict>
+            <key>CFBundleIdentifier</key>
+            <string>com.apple.iWork.Pages</string>
+            <key>CFBundleName</key>
+            <string>Pages</string>
+            <key>CFBundleShortVersionString</key>
+            <string>3.0.2</string>
+            <key>type</key>
+            <string>application</string>
+        </dict>
+        <dict>
+            <key>CFBundleIdentifier</key>
+            <string>com.apple.iWork.Numbers</string>
+            <key>CFBundleShortVersionString</key>
+            <string>1.0.2</string>
+            <key>type</key>
+            <string>application</string>
+        </dict>
+    </array>
+    <key>minimum_os_version</key>
+    <string>10.4.0</string>
+    <key>name</key>
+    <string>iWork</string>
+    <key>receipts</key>
+    <array>
+        <dict>
+            <key>packageid</key>
+            <string>com.apple.pkg.iWork08</string>
+            <key>version</key>
+            <string>3.0.0.1352</string>
+        </dict>
+    </array>
+    <key>version</key>
+    <string>08</string>
+</dict>
+</plist>
 ```
 
 Note that in both of these examples the required key installer_item_location will almost certainly be wrong unless you store all of your installer items at the root of the pkgs directory in the repo.
@@ -138,54 +138,54 @@ Note that in both of these examples the required key installer_item_location wil
 Here's makepkginfo run against a Firefox dmg:
 
 ```bash
-    > makepkginfo /Volumes/repo/pkgs/apps/Firefox\ 3.5.3.dmg
+> makepkginfo /Volumes/repo/pkgs/apps/Firefox\ 3.5.3.dmg
 ```
 
 ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
-    <dict>
-    	<key>catalogs</key>
-    	<array>
-    		<string>testing</string>
-    	</array>
-    	<key>installer_item_location</key>
-    	<string>apps/Firefox 3.5.3.dmg</string>
-    	<key>installer_item_size</key>
-    	<integer>18002</integer>
-    	<key>installer_type</key>
-    	<string>appdmg</string>
-    	<key>installs</key>
-    	<array>
-    		<dict>
-    			<key>CFBundleIdentifier</key>
-    			<string>org.mozilla.firefox</string>
-    			<key>CFBundleName</key>
-    			<string>Firefox</string>
-    			<key>CFBundleShortVersionString</key>
-    			<string>3.5.3</string>
-    			<key>path</key>
-    			<string>/Applications/Firefox.app</string>
-    			<key>type</key>
-    			<string>application</string>
-    		</dict>
-    	</array>
-    	<key>minimum_os_version</key>
-    	<string>10.4.0</string>
-    	<key>name</key>
-    	<string>Firefox</string>
-    	<key>uninstall_method</key>
-    	<string>remove_app</string>
-    	<key>uninstallable</key>
-    	<true/>
-    	<key>version</key>
-    	<string>3.5.3.0.0</string>
-    </dict>
-    </plist>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>catalogs</key>
+    <array>
+        <string>testing</string>
+    </array>
+    <key>installer_item_location</key>
+    <string>apps/Firefox 3.5.3.dmg</string>
+    <key>installer_item_size</key>
+    <integer>18002</integer>
+    <key>installer_type</key>
+    <string>appdmg</string>
+    <key>installs</key>
+    <array>
+        <dict>
+            <key>CFBundleIdentifier</key>
+            <string>org.mozilla.firefox</string>
+            <key>CFBundleName</key>
+            <string>Firefox</string>
+            <key>CFBundleShortVersionString</key>
+            <string>3.5.3</string>
+            <key>path</key>
+            <string>/Applications/Firefox.app</string>
+            <key>type</key>
+            <string>application</string>
+        </dict>
+    </array>
+    <key>minimum_os_version</key>
+    <string>10.4.0</string>
+    <key>name</key>
+    <string>Firefox</string>
+    <key>uninstall_method</key>
+    <string>remove_app</string>
+    <key>uninstallable</key>
+    <true/>
+    <key>version</key>
+    <string>3.5.3.0.0</string>
+</dict>
+</plist>
 ```
 
-# Options
+### Options
 
 `makepkginfo` supports a lot of options:
 
