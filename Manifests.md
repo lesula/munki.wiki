@@ -122,6 +122,9 @@ The value for this key is in the same format as managed_installs. Items in manag
 
 An item in a managed_updates list that is scheduled for removal (because it appears in a managed_uninstalls list) will not be processed for updates.
 
+#### conditional_items
+
+Items can be added to a manifest conditionally. See [[Conditional Items]] for more information.
 
 #### item names
 
