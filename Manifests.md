@@ -1,15 +1,15 @@
-# Info about munki manifest files
+_Info about munki manifest files_
 
-# Introduction
+### Introduction
 
 Format of munki manifest files and supported keys
 
 
-# Details
+### Details
 
 Manifests are essentially just a simple list of the items to install or verify their installation or to remove or verify their removal.
 
-### catalogs
+#### catalogs
 
 The key 'catalogs' defines which catalogs to search for the given items. The catalogs are searched in order, but any valid match stops the search, so in the below example, a matching item in the testing catalog would stop the search - the production catalog would not be searched.
 
@@ -29,7 +29,7 @@ The key 'catalogs' defines which catalogs to search for the given items. The cat
     </dict>
 ```
 
-### included_manifests
+#### included_manifests
 
 Manifests support references to other manifests (nested manifests):
 
@@ -66,7 +66,7 @@ Where there is a manifest leopard_standard_apps that contains some standard apps
 
 Included manifests do not need to have a "catalogs" entry (and in most cases, should *not* include a "catalogs" list) -- if this is missing, the catalogs of the parent manifest will be searched.
 
-### managed_installs
+#### managed_installs
 
 managed_installs contains a list of items you would like to ensure are installed and kept up-to-date:
 
@@ -79,7 +79,7 @@ managed_installs contains a list of items you would like to ensure are installed
     </array>
 ```
 
-### managed_uninstalls
+#### managed_uninstalls
 
 You may include a "managed_uninstalls" key:
 
@@ -94,7 +94,7 @@ You may include a "managed_uninstalls" key:
 
 These items will be checked to see if they're installed, and removed if possible.
 
-### optional_installs
+#### optional_installs
 
 Manifests may also have an "optional_installs" key:
 
@@ -114,14 +114,14 @@ managed_installs and managed_uninstalls have higher precedence than optional_ins
 
 If a user chooses items to install or remove from the list of optional software, the choices are recorded in a locally-generated manifest: "/Library/Managed Installs/manifests/SelfServeManifest". This manifest inherits its catalogs from the primary manifest (the one pointed to by the ClientIdentifier) and is processed like any other manifest after all of the server-provided manifests have been processed.
 
-### managed_updates
+#### managed_updates
 
 The value for this key is in the same format as managed_installs. Items in managed_updates are each checked to see if **some** version of the item is already installed; if so, the item is processed just as if it was in the managed_installs list. You could use managed_updates to tell munki to update software that is not in a managed_installs list; for example, if you have machines that may or may not have Adobe Photoshop CS5 and you do not want to add Adobe Photoshop CS5 to a managed_installs list, but would still like munki to apply any applicable updates, you could add Adobe Photoshop CS5 to the managed_updates list.
 
 An item in a managed_updates list that is scheduled for removal (because it appears in a managed_uninstalls list) will not be processed for updates.
 
 
-### item names
+#### item names
 
 For managed_installs, managed_uninstalls and optional_installs, items are typically referred to by name only, but if you need to specify the install of a specific version, you can append the version number:
 
