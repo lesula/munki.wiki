@@ -15,7 +15,7 @@
 - Apple-flat meta-packages (.mpkg)
 - Apple-non-flat packages (.pkg)`**`
 - Apple-non-flat meta-packages (.mpkg)`**`
-- Drag-and-drop disk images
+- Drag-and-drop Applications`**`
 - Adobe CS3/CS4/CS5/CS6 Deployment "packages" created with Adobe's Enterprise Deployment tools - [CS3 info](http://www.adobe.com/support/deployment/cs3_deployment.pdf)  [CS4/CS5/CS6 info](http://www.adobe.com/devnet/creativesuite/enterprisedeployment.html)
 - Many Adobe CS3/CS4/CS5/CS6 product updaters
 - Adobe Acrobat Pro 9.x updater disk images as [downloaded from Adobe](http://www.adobe.com/support/downloads/product.jsp?product=1&platform=Macintosh)
