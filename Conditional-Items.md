@@ -1,8 +1,8 @@
-# Introduction
+### Introduction
 
 This mechanism allows Munki to conditionally install or remove items based on certain conditions.
 
-# Details
+### Details
 
 Manifests can contain a "conditional_items" key/value pair:
 
@@ -37,7 +37,7 @@ The above conditional_items section will cause the CiscoVPNclient to be installe
 conditional_items contains an array of dictionaries. Each dictionary contains a "condition" key, whose values is an NSPredicate-style string. Additional keys and values are the same as for the "main" part of a manifest: included_manifests, managed_installs, managed_uninstalls, managed_updates, and optional_installs.
 
 
-### Built-in Conditions
+#### Built-in Conditions
 
 Currently available built-in attributes for conditional comparison:
 
@@ -68,7 +68,7 @@ Comparisons are implemented via Cocoa's NSPredicate objects.
 Predicate syntax documented here:
 http://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html
 
-### Admin Provided Conditions
+#### Admin Provided Conditions
 
 Administrators may create their own custom conditions (key/value pairs) by way of authoring condition scripts.  Condition scripts should be placed in `/usr/local/munki/conditions` and can be written in any language of your choosing (shell, python, perl, ruby, etc.) and are evaluated each time `managedsoftwareupdate` is executed (command-line or GUI).
 
@@ -91,7 +91,7 @@ Authoring condition scripts is a great way to extend your munki administrative c
 - Build in an "exit strategy" so that your condition script doesn't hang indefinitely or stall for a lengthy period of time.  Since scripts are executed on each `managedsoftwareupdate` run, the potential exists to bog down overall execution.  Those familiar with preflight/postflight script usage should understand this.
 - If you're troubleshooting and looking for `ConditionalItems.plist` after a `managedsoftwareupdate` run, you won't find it.  Look for the 'ConditionalItems' dictionary ('Conditions' as of 0.8.3 Build 1355) in `/Library/Managed Installs/ManagedInstallReport.plist` for a full list of any conditions your scripts generated.
 
-### Examples (condition scripts)
+#### Examples (condition scripts)
 
 This first example (albeit not terribly useful), creates a key/value pair of active hardware ports.  Note that outputted key "hardware_ports" contains an array of values.  Also note that since we're using the `defaults` command, we must ensure that the `ConditionalItems.plist` is converted to xml and does NOT remain in binary format.
 
