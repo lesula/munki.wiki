@@ -1,16 +1,16 @@
-# Basic info on product icons for Munki 2
+_Basic info on product icons for Munki 2_
 
-# Introduction
+### Introduction
 
 The new Managed Software Center application displays "icons" (or more accurately, *artwork*) for software items. If you don't want a boring interface full of generic package icons, you should provide artwork for Managed Software Center to display.
 
-http://wiki.munki.googlecode.com/git/images/managed_software_center.png
+![](https://github.com/munki/munki/wiki/images/managed_software_center.png)
 
-# Details
+### Details
 
 Product artwork is typically stored in a new "icons" directory in your Munki repo. The preferred format is PNG. The preferred resolution is 300x300.
 
-   *Note:  Some web servers are configured to redirect requests for items in a top-level "icons" directory to some other directory. Configure your web server appropriately, or use the IconURL preference in Munki's preferences to direct the client to use a different URL. See [here](https://code.google.com/p/munki/wiki/configuration#Supported_ManagedInstalls_Keys) for more information on Munki's preferences. See your web server's documentation for configuration information for your web server.*
+>*Note:  Some web servers are configured to redirect requests for items in a top-level "icons" directory to some other directory. Configure your web server appropriately, or use the IconURL preference in Munki's preferences to direct the client to use a different URL. See [here](https://code.google.com/p/munki/wiki/configuration#Supported_ManagedInstalls_Keys) for more information on Munki's preferences. See your web server's documentation for configuration information for your web server.*
 
 `managedsoftwareupdate` attempts to download product artwork for all optional items and any managed_installs or removals that are currently applicable.
 
@@ -22,13 +22,13 @@ For a pkginfo item with the name "Firefox" that has no "icon_name" defined, `man
 
 If for some reason you wish to store your icons under an alternative URL, you can set Munki's **IconURL** to your desired base URL. This follows the pattern of ManifestURL, CatalogURL and PackageURL as alternate base URLs.
 
-## Making icons
+#### Making icons
 
-### iconimporter
+##### iconimporter
 
-There is a rough tool available to assist with the process of generating product icons for an existing repo. It is not available in any of the Munki tools packages, but can be found in the [Git repo](https://code.google.com/p/munki/source/checkout) in the Munki2 branch at `code/client/iconimporter`.
+There is a rough tool available to assist with the process of generating product icons for an existing repo. It is not available in any of the Munki tools packages, but can be found in the [Git repo](https://github.com/munki/munki) in the Munki2 branch at `code/client/iconimporter`.
 
-Direct link: https://munki.googlecode.com/git-history/Munki2/code/client/iconimporter
+Direct link: https://github.com/munki/munki/blob/Munki2/code/client/iconimporter
 (If you download this tool separately, you must copy it into /usr/local/munki in order for it to work)
 
     ./iconimporter /path/to/repo_root
@@ -41,7 +41,7 @@ Some packages will contain multiple application icons. In this case, `iconimport
 
 There are almost certainly rough edges here. This probably won't always be a standalone tool. But it should be useful while testing to get a large number of product icons into your repo.
 
-### munkiimport
+#### munkiimport
 
 `munkiimport` will now offer to attempt to extract an icon for items that don't already have an icon in the repo:
 
@@ -66,6 +66,6 @@ There are almost certainly rough edges here. This probably won't always be a sta
     Rebuild catalogs? [y/n] y
     Rebuilding catalogs at /Users/Shared/munki_repo...
 
-## Behind the scenes
+#### Behind the scenes
 
 `managedsoftwareupdate` downloads any available product icons into the Munki data directory (typically `/Library/Managed Installs`) inside an `icons` subdirectory. On launch, Managed Software Center.app creates a symlink to that directory in its html directory: `~/Library/Caches/com.googlecode.munki.ManagedSoftwareCenter/html/icons`
