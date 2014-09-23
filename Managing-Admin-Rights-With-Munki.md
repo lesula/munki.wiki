@@ -1,6 +1,6 @@
-# How to manage local administrative rights for users and groups with Munki.
+_How to manage local administrative rights for users and groups with Munki._
 
-# Introduction
+### Introduction
 
 There is a simple way to manage users and groups who need local admin rights on specific client machines or groups of client machines using Munki.
 
@@ -9,7 +9,7 @@ Benefits of managing local admin rights using this method:
 - Faster: Add and remove users and groups to and from the local admin group on machines in an automated-fashion.
 - Secure: Ability to track and audit who has admin rights on machines, and remove those rights if necessary.
 
-# Details
+### Details
 
 We are going to create a script that will do a few things. It will either add a user or a group to the local admin group on a machine. The script will then create an uninstall script and place it on the target system. This script can then be called by Munki to remove the user's or group's admin rights from the machine. The script will also create a file that Munki will use to check if the package is installed.
 
