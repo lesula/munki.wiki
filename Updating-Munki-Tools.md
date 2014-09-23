@@ -1,6 +1,10 @@
-## Options for updating munki tools on client machines
+_Options for updating munki tools on client machines_
 
-## Details
+### tl;dr:
+
+Use AutoPkg and run the munkitools.munki or munkitools2.munki recipes.
+
+### Details
 
 The munki tools are distributed as a metapackage. This enables several things for the Munki admin:
 
@@ -121,9 +125,9 @@ You can create pkginfo items for munki-core, munki-admin, munki-app, munki-launc
 
 If a managed_installs in a manifest specified only "munki-app", munki-app, munki-core, and munki-launchd would be installed. For future updates, as long as munki-launchd hasn't changed, the updates would happen as unattended installs.  If a future update included an updated munki-launchd, the unattended_install would be invalidated, and a reboot would be needed, meaning the update would either wait until all users were logged out, or for a user to initiate the update via Managed Software Update.
 
-### Easiest approach
+#### Easier approach
 
-In my opinion, the easiest approach is to use "Show Contents" to dig into the munki-tools metapackage, and then import each sub package separately:
+An easier approach is to use "Show Contents" to dig into the munki-tools metapackage, and then import each sub package separately:
 
 This might look like:
 
@@ -136,4 +140,24 @@ This might look like:
 
 You'll still need either use requires/update_for relationships to ensure all the sub packages are installed, or perhaps just all all of these packages as individual managed_installs items to an included_manifest.
 
-This technique should allow for quicker and more seamless updates to munki tools for your client machines, as in many cases you can update the munki tools with no user action required.
+#### Easiest approach
+
+The easiest approach is to use AutoPkg: https://github.com/atuopkg/autopkg
+
+Once you've installed the Munkitools recipes you can simply do
+
+```
+autopkg run munkitools.munki
+```
+
+to import the Munki (1) tools, or
+
+```
+autopkg run munkitools2.munki
+```
+
+to import the Munki 2 tools into your Munki repo.
+
+### Conclusion
+
+These techniques should allow for quicker and more seamless updates to Munki tools for your client machines, as in many cases you can update the Munki tools with no user action required.
