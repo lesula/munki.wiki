@@ -2,9 +2,11 @@
 
 Building a Munki 2 Installer Package
 
+Milestone releases of the Munki tools are made available here: https://github.com/munki/munki/releases
+
 Automated builds of the Munki 2 installer packages are available at http://munkibuilds.org. These are not official builds, but are made available by a friendly third party.
 
-### Details
+### Building it yourself
 
 You can also build a Munki installer package yourself.
 
