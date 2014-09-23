@@ -1,6 +1,6 @@
-# Documentation for makecatalogs tool
+_Documentation for makecatalogs tool_
 
-# Details
+### Details
 
 Usage: `/usr/local/munki/makecatalogs [[/path/to/repo](options])`
 
