@@ -6,7 +6,7 @@ This optional functionality provides Munki admins a way to get notified of clien
 
 Currently the only "broken" case that is if /usr/bin/python does not contain the Apple provided Objective-C Python bindings.  This could happen if the user of the machine installs a non-Apple provided version of Python over the top of /usr/bin/python.
 
-This functionality is new as of munkitools 0.7.0.865.  As seen in this revision, managedsoftwareupdate simply tries to import an ObjC-backed Python module and calls the "report_broken_client" script if it fails to import: http://code.google.com/p/munki/source/detail?r=865
+managedsoftwareupdate simply tries to import an ObjC-backed Python module and calls the "report_broken_client" script if it fails to import.
 
 At the point of this error, it's unknown what the managedsoftware runtype was, so the script is simply passed "custom".
 
