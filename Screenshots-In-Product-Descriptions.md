@@ -1,11 +1,11 @@
-# Including images/graphics/screenshots in Product descriptions
+_Including images/graphics/screenshots in Product descriptions_
 
-# Introduction
+### Introduction
 
 Since you can include a subset of HTML in product descriptions, you can include IMG tags.
 Together with a web server (like, say, your Munki server...) you can add images like screenshots to your product descriptions.
 
-# Details
+### Details
 
 To add image content to a product description:
 
