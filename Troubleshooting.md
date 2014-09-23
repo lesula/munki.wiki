@@ -1,4 +1,4 @@
-### Troubleshooting tips
+_Troubleshooting tips_
 
 ### Introduction
 
