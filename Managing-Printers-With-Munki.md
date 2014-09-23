@@ -1,6 +1,6 @@
-## How to add, remove, and manage printers with Munki.
+_How to add, remove, and manage printers with Munki._
 
-# Introduction
+### Introduction
 
 It is possible to add, remove and manage printers using Munki.
 
@@ -8,7 +8,7 @@ You might be asking: Why add and remove printers using Munki? Why not just use M
 
 You can use MCX to manage printer lists but the functionality is limited. One major issue with managing printer lists with MCX is if you add a printer to an MCX client's printer list, and the driver file for that the printer isn't installed on the client system, the printer will be added using the Generic Printer Driver. Even if the printer driver file is installed later the printer continues to use the Generic Printer Driver.
 
-# Details
+### Details
 
 *Note: I am using The Luggage to build the packages to install the printers. You can use whatever packager you prefer, but I think using The Luggage makes things easier and cleaner.
 
@@ -240,13 +240,13 @@ Remember that if you change the 'printername' variable in the script with the in
 
 Also remember that Munki determines whether a printer package is installed based on the information set in your Makefile you built the package with. If you change the TITLE or REVERSE_DOMAIN and build a package with the intention of modifying an existing install it won't work! Just iterate the PACKAGE_VERSION from 1.0 to 1.1 or 1.1 to 1.2, etc.
 
-# Alternate Method Using nopkg
+### Alternate Method Using nopkg
 
 As of Munki 0.8.3.1634, there is now a "nopkg" type for package-free installation.  This allows us to run scripts directly in Munki without having to create packages to install.  We can use this "nopkg" type to run all of our printer installs from Munki pkginfos, which allows for easy editing in the future.
 
 There are some pros and cons to this approach, but here's the method.
 
-## Concepts Behind Installing Printers Using nopkg
+#### Concepts Behind Installing Printers Using nopkg
 
 The basic install script above works great for installing the printers. Normally, when installing packages with Munki, we check receipts or installs arrays to determine whether an install/update is necessary.  Payload-free packages don't leave receipts, so we'd use an installs array.  With nopkg, we can't use receipts because nothing is being installed, so we have to have the logic take place in an installcheck_script instead.
 
@@ -260,11 +260,11 @@ The postinstall_script contains the same check that the installcheck_script does
 
 In order to check to make sure our printer settings are explicitly configured the way we want to, I'm actually leaving behind a special receipt file that lists a version number.  The pros and cons of this will be discussed after the method.
 
-### Uninstalling
+##### Uninstalling
 
 We can use the uninstall_script to remove the printer from the pkginfo directly, rather than creating a separate script file as in the above example.  This offers a tiny bit more flexibility and doesn't leave files behind.
 
-## Installing Printers Using nopkg
+#### Installing Printers Using nopkg
 
 1) Create your installcheck_script file locally:
 
@@ -568,7 +568,7 @@ The important parts to change:
 5) Throw your pkginfo into your Munki repo and makecatalogs.  Add it to a manifest, and test it out!
 
 
-## Pros & Cons to the nopkg Approach
+#### Pros & Cons to the nopkg Approach
 
 The advantage to using the nopkg method is that all of your logic is being done in the pkginfo directly.  To make any changes to the process simply involves editing the pkginfo.  You don't have to rebuild packages when you make these changes.
 
