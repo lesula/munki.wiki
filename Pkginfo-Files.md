@@ -84,7 +84,7 @@ Here's an example pkginfo file:
 
 Let's tear it apart:
 
-## Basic keys
+#### Basic keys
 
 ```xml
 <dict>
@@ -100,7 +100,7 @@ Let's tear it apart:
 
 *name*, *version*, and *description* should be easy to understand.  *display_name* is an optional key, used to provide a "pretty" display name in the ManagedSoftwareUpdate app.
 
-## installs array
+##### installs array
 
 ```xml
 <key>installs</key>
@@ -134,7 +134,7 @@ Let's tear it apart:
 
 The (optional) *installs* key is interesting.  This must be created by the administrator.  It is a list of dictionaries; each dictionary item describes something that is installed by the installation package.  Currently supported items:
 
-### installs array item: application
+##### installs array item: application
 
 ```xml
 <dict>
@@ -157,7 +157,7 @@ First, installcheck looks for the application at the specified path. If it doesn
 
 If (optional) *minimum_update_version* is supplied, only installed versions of the app of version # >= *minimum_update_version* will be matched.
 
-### installs array item: bundle
+##### installs array item: bundle
 
 ```xml
 <dict>
@@ -176,32 +176,32 @@ A more generic bundle comparison, this time found by path.  If the *bundle* is f
 
 Once again, if (optional) *minimum_update_version* is supplied, only installed versions of the bundle of version # >= *minimum_update_version* will be matched.
 
-### installs array item: plist
+##### installs array item: plist
 
 ```xml
-        <dict>
-    	    <key>type</key>
-    	    <string>plist</string>
-    	    <key>path</key>
-    	    <string>/Applications/Server/Server Admin.app/Contents/Info.plist</string>
-    	    <key>CFBundleShortVersionString</key>
-    	    <string>10.5.3</string>
-        </dict>
+<dict>
+    <key>type</key>
+    <string>plist</string>
+    <key>path</key>
+    <string>/Applications/Server/Server Admin.app/Contents/Info.plist</string>
+    <key>CFBundleShortVersionString</key>
+    <string>10.5.3</string>
+</dict>
 ```
 
 A generic *plist* comparison which might be useful for Info.plists or version.plists in odd locations.
 
-### installs array item: file
+##### installs array item: file
 
 ```xml
-        <dict>
-    	    <key>type</key>
-    	    <string>file</string>
-    	    <key>path</key>
-    	    <string>/var/db/b.receiptdb</string>
-    	    <key>md5checksum</key>
-    	    <string>375bb4dca4624474019338a5c1246f82</string>
-        </dict>
+<dict>
+    <key>type</key>
+    <string>file</string>
+    <key>path</key>
+    <string>/var/db/b.receiptdb</string>
+    <key>md5checksum</key>
+    <string>375bb4dca4624474019338a5c1246f82</string>
+</dict>
 ```
 
 The attribute *path* is checked for existence.  If the key *md5checksum* exists, the checksum of the *file* on disk is compared with the provided checksum.
@@ -210,26 +210,26 @@ The easiest way to create the *installs* item keys is using the [makepkginfo](ma
 
 `makepkginfo /path/to/TextWrangler.pkg.dmg -f /Applications/TextWrangler.app`
 
-## receipts array
+#### receipts array
 
 Back to the original catalogitem:
 
 ```xml
-    	<key>receipts</key>
-    	<array>
-    		<dict>
-    			<key>packageid</key>
-    			<string>com.apple.pkg.ServerAdminTools</string>
-    			<key>version</key>
-    			<string>10.5.3.0</string>
-    		</dict>
-    		<dict>
-    			<key>packageid</key>
-    			<string>com.apple.pkg.ServerSetup</string>
-    			<key>version</key>
-    			<string>10.5.3.0</string>
-    		</dict>
-    	</array>
+<key>receipts</key>
+<array>
+    <dict>
+        <key>packageid</key>
+        <string>com.apple.pkg.ServerAdminTools</string>
+        <key>version</key>
+        <string>10.5.3.0</string>
+    </dict>
+    <dict>
+        <key>packageid</key>
+        <string>com.apple.pkg.ServerSetup</string>
+        <key>version</key>
+        <string>10.5.3.0</string>
+    </dict>
+</array>
 ```
 
 **receipts** is a list of packageids installed by the installer item.  The tool does its best to figure out what packageids are in a given installer item.
@@ -241,8 +241,8 @@ Back to the original catalogitem:
 Returning to the catalogitem:
 
 ```xml
-        <key>minimum_os_version</key>
-        <string>10.5.0</string>
+    <key>minimum_os_version</key>
+    <string>10.5.0</string>
 ```
 
 When managedsoftwareupdate is looking for valid items to install, it checks the OS version of the current machine against this key. installitems that require a later OS version than the OS on the current machine are skipped.  Note this can cause errors in the log if a manifest refers to "MyGreatApp" for a machine, but all the pkginfo items for various versions of "MyGreatApp" require a later version of the OS than the current machine.  managedsoftwareinstall will complain that it cannot find info for MyGreatApp.
@@ -250,37 +250,37 @@ When managedsoftwareupdate is looking for valid items to install, it checks the 
 **maximum_os_version** can also be specified, using the same format as **minimum_os_version**.
 
 ```xml
-        <key>installer_item_location</key>
-        <string>apps/ServerAdminToold1055.dmg</string>
+    <key>installer_item_location</key>
+    <string>apps/ServerAdminToold1055.dmg</string>
 ```
 
 This is the relative path to the installer item on the repo webserver.
 
 ```xml
-    	<key>uninstallable</key>
-    	<true/>
-    	<key>uninstall_method</key>
-    	<string>removepackages</string>
-    </dict>
-    </plist>
+    <key>uninstallable</key>
+    <true/>
+    <key>uninstall_method</key>
+    <string>removepackages</string>
+</dict>
+</plist>
 ```
 
 These optional keys determine if ManagedInstaller can attempt to uninstall this item.  The two supported **uninstall_methods** are **removepackages** and a full path to an executable script that does the uninstall, for example from the catalogitem for XcodeTools:
 
 ```xml
-    	<key>uninstallable</key>
-    	<true/>
-    	<key>uninstall_method</key>
-    	<string>/Developer/Library/uninstall-devtools</string>
+    <key>uninstallable</key>
+    <true/>
+    <key>uninstall_method</key>
+    <string>/Developer/Library/uninstall-devtools</string>
 ```
 
-# Additional keys not shown in the example
+### Additional keys not shown in the example
 
-## Optional dependencies/relationship keys
+#### Optional dependencies/relationship keys
 
 There are two kinds of dependency/relationship keys, which define how various install items are related to each other.
 
-### requires
+#### requires
 
 **requires** are prerequisites: package B requires package A be installed first.
 if package B is removed, package A is unaffected.
@@ -288,10 +288,10 @@ if package B is removed, package A is unaffected.
 The **requires** key has an array as its value, as a given item could require multiple items to be installed first.
 
 ```xml
-    <key>requires</key>
-        <array>
-              <string>XcodeTools</string>
-        </array>
+<key>requires</key>
+<array>
+    <string>XcodeTools</string>
+</array>
 ```
 
 With **requires**, if you remove an item A that is required by an item B, both A and B will be removed, since presumably B will be broken without A. An example:  let's say you have a Photoshop plugin. It requires that Photoshop be installed in order to operate, so it specifies Photoshop in its **requires** attribute. Later you remove Photoshop, managedsoftwareupdate sees that there is a plugin installed that requires Photoshop, so it removes the plugin as well.
@@ -299,10 +299,10 @@ With **requires**, if you remove an item A that is required by an item B, both A
 No checking is done for circular dependencies - so don't make any.
 
 ```xml
-    <key>requires</key>
-        <array>
-              <string>XcodeTools</string>
-        </array>
+<key>requires</key>
+<array>
+    <string>XcodeTools</string>
+</array>
 ```
 
 If the above dependencies key was included in the pkginfo for ServerAdminTools, it would ensure that XcodeTools was installed before installing ServerAdminTools.  On removal, if you tried to remove XcodeTools, ServerAdminTools would also be removed.
@@ -317,15 +317,15 @@ This provides a mechanism for munki to automatically discover new updates for it
 Some examples:
 
 ```xml
-    	<key>name</key>
-    	<string>PhotoshopCameraRaw</string>
-    	<key>version</key>
-    	<string>5.5.0.0.0</string>
-    	<key>update_for</key>
-    	<array>
-    	  <string>PhotoshopCS4</string>
-    	  <string>AdobeCS4DesignStandard</string>
-    	</array>
+    <key>name</key>
+    <string>PhotoshopCameraRaw</string>
+    <key>version</key>
+    <string>5.5.0.0.0</string>
+    <key>update_for</key>
+    <array>
+    	 <string>PhotoshopCS4</string>
+    	 <string>AdobeCS4DesignStandard</string>
+    </array>
 ```
 
 and
