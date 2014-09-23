@@ -15,6 +15,12 @@ But some software may have to be repackaged in order to be installed by munki. S
 
 #### Tools
 
+**AutoPkg**
+
+https://github.com/autopkg/autopkg
+
+AutoPkg is an automation tool that runs recipes to automate the tasks of finding, downloading and preparing software for mass deployment. Some of the available recipes do repackaging of some problematic software; if you need to repackage, consider first looking for an AutoPkg recipe that does it for you.
+
 **PackageMaker**
 
 http://support.apple.com/kb/DL1071
