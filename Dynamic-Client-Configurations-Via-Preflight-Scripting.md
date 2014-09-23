@@ -1,6 +1,6 @@
 _How to future-proof your Munki configurations by using a preflight script to download the newest configuration information from your repository._
 
-**NOTE:** This is a user-contributed solution and is not directly part of Munki. It may not work in your environment, or with future OS releases or future releases of Munki.
+>**NOTE:** This is a user-contributed solution and is not directly part of Munki. It may not work in your environment, or with future OS releases or future releases of Munki.
 
 Configuring a Munki client for the first time isn't difficult. Mostly it's just copying a single `ManagedInstalls.plist` into the `/Library/Preferences` folder. This, however, kind of paints you into a corner.
 
@@ -10,41 +10,41 @@ If we think about the informational problems involved for a moment, we can see t
 
 The following script abuses that fact:
 
-## preflight
+#### preflight
 
 ```python
-    import sys
-    import os
-    from munkilib import updatecheck
-    from munkilib import FoundationPlist
-    
-    #Dynamic Config Munki Preflight Script by John Rozewicki
-    #2010-12-08
-    #
-    #Script merges config from Munki repo into local config if newer.
-    
-    RepoURL = "http://YOUR_REPO_ROOT_URL_HERE"
-    ConfigName = "ManagedInstalls.plist"
-    ServerConfigName = "ManagedMunkiServer.plist"
-    ConfigDir = "/Library/Preferences"
-    ConfigPath = os.path.join(ConfigDir, ConfigName)
-    ServerConfigURL = os.path.join(RepoURL, ServerConfigName)
-    ServerConfigPath = os.path.join(ConfigDir, ServerConfigName)
-    
-    def MergePlists(FromPlist, ToPlist):
-    	FromPlistData = FoundationPlist.readPlist(FromPlist)
-    	ToPlistData = FoundationPlist.readPlist(ToPlist)
-    	for item in FromPlistData:
-    		ToPlistData[item] = FromPlistData[item]
-    	FoundationPlist.writePlist(ToPlistData, ToPlist)
-    
-    if (sys.argv[1] != "logoutinstall") and (sys.argv[1] != "installwithnologout"):
-    	os.system("touch /Users/Shared/.com.googlecode.munki.checkandinstallatstartup")
-    	print "Checking for new %s" % (ServerConfigName)
-    	if updatecheck.getResourceIfChangedAtomically(
-                ServerConfigURL, ServerConfigPath):
-    		print "     Merging new server settings into configuration."
-    		MergePlists(ServerConfigPath, ConfigPath)
+import sys
+import os
+from munkilib import updatecheck
+from munkilib import FoundationPlist
+
+#Dynamic Config Munki Preflight Script by John Rozewicki
+#2010-12-08
+#
+#Script merges config from Munki repo into local config if newer.
+
+RepoURL = "http://YOUR_REPO_ROOT_URL_HERE"
+ConfigName = "ManagedInstalls.plist"
+ServerConfigName = "ManagedMunkiServer.plist"
+ConfigDir = "/Library/Preferences"
+ConfigPath = os.path.join(ConfigDir, ConfigName)
+ServerConfigURL = os.path.join(RepoURL, ServerConfigName)
+ServerConfigPath = os.path.join(ConfigDir, ServerConfigName)
+
+def MergePlists(FromPlist, ToPlist):
+    FromPlistData = FoundationPlist.readPlist(FromPlist)
+    ToPlistData = FoundationPlist.readPlist(ToPlist)
+    for item in FromPlistData:
+        ToPlistData[item] = FromPlistData[item]
+    FoundationPlist.writePlist(ToPlistData, ToPlist)
+
+if (sys.argv[1] != "logoutinstall") and (sys.argv[1] != "installwithnologout"):
+    os.system("touch /Users/Shared/.com.googlecode.munki.checkandinstallatstartup")
+    print "Checking for new %s" % (ServerConfigName)
+    if updatecheck.getResourceIfChangedAtomically(
+            ServerConfigURL, ServerConfigPath):
+        print "     Merging new server settings into configuration."
+        MergePlists(ServerConfigPath, ConfigPath)
 ```
 
 This script looks to the munki repository for a file called `ManagedMunkiServer.plist`. This file is a version of the configuration that contains all non-unique configuration items such as the URL of our Server, the time between notifications, whether a user can cancel updates or not, etc. If the file on the server is newer than the version on the disk then it downloads it. It then opens this file, and overwrites the elements of  `ManagedInstalls.plist` with the elements from the newly downloaded `ManagedMunkiServer.plist`.
