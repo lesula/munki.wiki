@@ -1,11 +1,11 @@
 _Documentation on munki:// links_
 
-# Introduction
+### Introduction
 
 Using munki:// links
 
 
-# Details
+### Details
 
 Managed Software Center supports a custom protocol: munki://
 
@@ -33,7 +33,7 @@ Opens the application to the Updates view:
 http://wiki.munki.googlecode.com/git/images/updates_view.png
 
 
-`munki://detail-Firefox`
+[munki://detail-Firefox](munki://detail-Firefox)
 
 Displays the detail page for Firefox:
 
