@@ -20,7 +20,7 @@ Microsoft used a non-integer value for some integer-only keys, which the built-i
     <integer>071201</integer>
     ```
 
-    I dragged the "Office Installer" from the disk image to !TextMate, and used "Find in Project" to change all of the files at once.
+    I dragged the "Office Installer" from the disk image to TextMate, and used "Find in Project" to change all of the files at once.
 
 #### Create pkginfo file
 
@@ -75,7 +75,7 @@ Microsoft used a non-integer value for some integer-only keys, which the built-i
 1. Set the "name" keys to "Office2008_update"
 1. Add the "installs" key from above to each pkginfo file and set the "CFBundleShortVersionString" key to the correct version (12.2.0, 12.2.3, 12.2.4, etc.)
 1. Add the same "update_for" key from above to each pkginfo file
-1. Add a "requires" key for to each pkginfo file, but set it to list the previous update.  (12.2.0 requires "!Office2008_Update-12.1.0.0.0", 12.2.3 requires "!Office2008_Update-12.2.0.0.0", etc.  That way, Munki will know what order to install the updates.)
+1. Add a "requires" key for to each pkginfo file, but set it to list the previous update.  (12.2.0 requires "Office2008_Update-12.1.0.0.0", 12.2.3 requires "Office2008_Update-12.2.0.0.0", etc.  That way, Munki will know what order to install the updates.)
 
 Once everything is working, Munki will be able to install a fully patched version of Microsoft Office.  For a new install, it will first run the original Office 2008 installer, followed by each update, in the order defined by the "require" keys.
 
