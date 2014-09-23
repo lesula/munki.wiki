@@ -33,10 +33,10 @@ Opens the application to the Updates view:
 http://wiki.munki.googlecode.com/git/images/updates_view.png
 
 
-[munki://detail-Firefox](munki://detail-Firefox)
+`munki://detail-Firefox`
 
 Displays the detail page for Firefox:
 
 http://wiki.munki.googlecode.com/git/images/screen_shots_in_descriptions.png
 
-(Google Code's wiki doesn't allow these munki:// protocol links to be clickable; copy them and paste them into your browser's URL field)
+(This wiki doesn't allow these munki:// protocol links to be clickable; copy them and paste them into your browser's URL field)
