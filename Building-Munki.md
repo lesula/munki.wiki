@@ -1,13 +1,17 @@
-# Introduction
+_Notes on building Munki packages_
+
+### Introduction
+
+>Note: These docs are for building the Munki (1) tools. For Munki 2, see [[Building Munki2 Pkgs]].
 
 Munki releases are made available via Apple packages here:
-http://code.google.com/p/munki/downloads/list
+https://github.com/munki/munki/releases
 
 These packages are built and released only for major development milestones. If you want to be on the cutting edge, or want to test a new feature before the official release, you may need to build your Munki tools from source.
 
-# Details
+### Details
 
-### Requirements
+#### Requirements
 
 **A Leopard or Snow Leopard machine.** See the next requirement.
 
@@ -17,7 +21,7 @@ Currently, to successfully build the Munki tools from source, you must be using 
 **Git**<br>
 While not absolutely, strictly necessary to build the Munki tools, in order to follow this document you must also install Git. Git is a distributed revision control system. It is not installed by default on Leopard or Snow Leopard. You can find installation packages here: http://code.google.com/p/git-osx-installer/downloads/list
 
-### Building Munki
+#### Building Munki
 
 So now a bit of the chicken-and-the-egg problem. You need the Munki build script available here:
 
@@ -31,7 +35,7 @@ This uses curl to download the latest make_munki_mpkg_from_git.sh script, and pi
 
 When it's done, in the current directory, you'll have a Git clone of the current Munki code (munki-git) and a metapackage of the tools.
 
-### That's still too much work!
+#### That's still too much work!
 
 Timothy Sutton has set up an autobuild server for Munki, available here:
 
