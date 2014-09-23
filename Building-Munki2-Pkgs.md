@@ -1,19 +1,19 @@
-# Introduction
+### Introduction
 
 Building a Munki 2 Installer Package
 
 Automated builds of the Munki 2 installer packages are available at http://munkibuilds.org. These are not official builds, but are made available by a friendly third party.
 
-# Details
+### Details
 
 You can also build a Munki installer package yourself.
 
-### Requirements
+#### Requirements
 
 - Xcode 5, which then requires either OS X Mountain Lion or OS X Mavericks.
 - git (installing Xcode 5 on Mavericks should make this available; on Mountain Lion you may need to also install the Xcode Command Line Tools)
 
-### Procedure
+#### Procedure
 
 In a directory you can write to, run:
 
