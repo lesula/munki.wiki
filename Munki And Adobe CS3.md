@@ -1,6 +1,6 @@
-# Notes on installing/removing Adobe CS3 apps with munki
+_Notes on installing/removing Adobe CS3 apps with Munki_
 
-# Details
+### Details
 
 As of the 0.4.7 release of the munki tools, munki now supports installation and removal of Adobe CS3 applications using disk image copies of the CS3 install media and prepared according to Adobe's documentation here:
 
@@ -38,4 +38,4 @@ These can be generated either when creating the original pkginfo, or later, like
 
 munki can then check for the existence of the "installs" items to tell if the item has been installed.
 
-See [MunkiAndAdobeCS4] for related info.
+See [[Munki And Adobe CS4]] for related info.
