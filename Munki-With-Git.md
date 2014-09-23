@@ -1,6 +1,6 @@
-# Munki repository with Git version control
+_Munki repository with Git version control_
 
-# Introduction
+### Introduction
 
 This document is not intended as a git tutorial (you can find plenty of them online) but as a guide to setting up a version controlled munki repository with larger organizations in mind. Managing a munki repository with git version control provides some advantages over the traditional way of editing files in place. Just to name a few:
 - You can go back in time
@@ -12,7 +12,7 @@ This document is not intended as a git tutorial (you can find plenty of them onl
 One thing that I'd like to point out before even starting: Version control is not an alternative for backups. And backing up is not an alternative for version control. Use both.
 
 
-## Requirements
+#### Requirements
 
 - Mac OS X admin computer(s) with munkitools and git installed
 - Web server that hosts the munki repository and has git installed
@@ -24,11 +24,11 @@ Suggested additions:
 In the following examples we are using a single Red Hat Enterprise Linux server for serving both the munki repository and the central git repository. Munki is served over HTTP and write access to git repositories is only done over SSH connections.
 
 
-## Installing git
+#### Installing git
 
 OS X doesn't include git by default. To fix this, there are two easy methods:
 
-1. Just open Terminal.app and run ```git```. You will get prompted to install the command line developer tools if they are not installed.
+1. If you are running 10.9 or later, just open Terminal.app and run `git`. You will get prompted to install the command line developer tools if they are not installed.
 1. Download a pre-built installer package from the [Git website](http://git-scm.com/downloads)
  
 After installing, configure your environment by telling git a bit about yourself (these are used in commits):
@@ -38,7 +38,7 @@ git config --global user.email john.doe@company.com
 git config --global user.name "John Doe"
 ```
 
-# Setting things up
+### Setting things up
 
 First of all, decide where to host git repositories. This can be a directory on the munki server itself or a directory on a completely different server. In this document we are using the following:
 
@@ -46,7 +46,7 @@ First of all, decide where to host git repositories. This can be a directory on 
 - Central git repository: ```munki:/var/git-repos/munki-test.git/```
 - Munki virtual host: ```munki:/var/www/virtual.hosts/munki/```
 
-## Central git repository
+#### Central git repository
 
 Create a new empty shared git repository with the following commands:
 
@@ -76,7 +76,7 @@ drwxrwsr-x 4 root your_admin_group 4096 Jan 13 12:49 refs
 ```
 
 
-## Munki virtual host
+#### Munki virtual host
 
 Next we're going to prepare some things for a second repository under /var/www/virtual.hosts/munki/repo/. This will be the munki repository that clients access with HTTP/HTTPS. We're choosing not to include the pkgs directory in git version control because of it's possibly large size. That means that you have to use some other means to copy the .dmg/.pkg files to your server (munki-import, rsync, scp or something else). Everything except the packages are kept under version control. The actual exclusion with .gitignore file is done on next step during the initial import.
 
@@ -90,7 +90,7 @@ chown root:your_admin_group pkgs/
 chmod g+w pkgs/
 ```
 
-## Adding content
+#### Adding content
 
 Now, on your local admin mac, either create a new munki repository or go to an existing one and make an initial import with git.
 
@@ -153,7 +153,7 @@ Now, on your local admin mac, either create a new munki repository or go to an e
    git clone /var/git-repos/munki-test.git repo
    ```
 
-## Providing access to other administrators
+#### Providing access to other administrators
 
 When you have a working central git repository, other administrators can simply do a git clone operation to get everything up and running.
 
@@ -161,7 +161,7 @@ When you have a working central git repository, other administrators can simply 
 git clone user@munki:/var/git-repos/munki-test.git
 ```
 
-# Everyday workflow
+### Everyday workflow
 
 When everything is set up correctly, working with munki+git should be something like this:
 
@@ -212,9 +212,9 @@ When everything is set up correctly, working with munki+git should be something 
    git pull
    ```
 
-# Tips & Tricks
+### Tips & Tricks
 
-## Email notifications
+#### Email notifications
 
 You can configure your central git repository to send email notifications whenever someone makes a commit. This is usually a must-have when working with multiple administrators. The default git install includes a post-receive hook for this but you have to enable and configure it. Note that these changes are made on server side (your central git repository).
 
@@ -252,7 +252,7 @@ git config --add hooks.envelopesender sender@example.com
 Now, if all went well. You should get an email every time someone does a "git push" from their local machines to the central repository.
 
 
-## Hiding the .git directory from clients
+#### Hiding the .git directory from clients
 
 Because of git's distributed model, every git repository always includes the whole history. This is usually a good thing but if you don't want this to be freely readable by your clients over HTTP, you can deny access to it by using standard directory overrides in either .htaccess files or your main httpd.conf.
 
@@ -268,7 +268,7 @@ Add something like this:
 Now, if someone tries to access http://munki/repo/.git/, all they get is "403 Forbidden".
 
 
-## Links
+#### Links
 
 - [Git home page](http://git-scm.com/)
 - [Git Community Book](http://book.git-scm.com/index.html)
