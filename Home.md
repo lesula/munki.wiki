@@ -1,4 +1,4 @@
-#Getting started with Munki#
+##Getting started with Munki
 
 ### Introduction
 
@@ -60,7 +60,7 @@ Managed Software Update.app: Located at /Applications/Utilities/Managed Software
 
 This app is used to notify the user that there are updates to be installed, and ask them to log out to have them installed, or notify them that they will be installed at next logout. It also provides visual progress feedback during installs, even over the loginwindow.
 
-Users can also run this app to trigger a check for available updates; if there are no available updates (in !InstallInfo.plist) when it is launched, it will run a check and return the results.
+Users can also run this app to trigger a check for available updates; if there are no available updates (in InstallInfo.plist) when it is launched, it will run a check and return the results.
 
 
 #### Demonstration setup of Munki server and client
