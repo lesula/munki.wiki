@@ -1,11 +1,11 @@
 _Using munki with a LogoutHook_
 
-# Introduction
+### Introduction
 
 When Munki logs a user out to install software, it first returns to the loginwindow, pauses for a few moments, then initiates its installation via a LaunchAgent. It is possible to initiate the Munki installation via a LogoutHook instead, in order to execute the installation right at logout rather than right after logging out. This causes Munki to behave similarly to Apple Software Update (as of 10.5) when installing packages that require a restart.
 
 
-# Details
+### Details
 
 No configuration changes to Munki are required. Executing an installation via a LogoutHook harmlessly preempts Munki's own com.googlecode.munki.managedsoftwareupdate-loginwindow.plist LaunchAgent.
 
