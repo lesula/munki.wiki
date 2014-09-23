@@ -2,9 +2,7 @@
 
 The purpose of this list is so that when installing Adobe CS5 products using munki, one can determine which updates are needed to bring a fresh install fully up to date.  This list is ordered by Product and also by Update.  This allows for easier creation of update_for keys in your pkginfo files.
 
-See http://code.google.com/p/munki/source/browse/#svn%2Ftrunk%2Fpkginfo%20examples%2FAdobe%2FCS5%2Fupdates for specific examples.
-
-Also see http://blogs.adobe.com/csupdates/ for the latest news on Creative Suite Updates.
+See http://blogs.adobe.com/csupdates/ for the latest news on Creative Suite Updates.
 
 ### By Product
 
