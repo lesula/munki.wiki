@@ -1,18 +1,18 @@
 _How to restrict access to your munki repository using HTTP Basic Authentication_
 
-# Introduction
+### Introduction
 
 If you're using munki to distribute licensed software, you'll want to restrict access to the repository. It's possible to use client certificates (as described in [but HTTP Basic Authentication is much easier to set up.
 
 
-# Details
+### Details
 
 [http://en.wikipedia.org/wiki/Basic_access_authentication HTTP Basic Authentication](UsingMunkiWithSSLClientCertificates]),) ([RFC2617](http://tools.ietf.org/html/rfc2617)) is a very simple authentication scheme that simply sends a username and a password (separated by a colon and base64 encoded) in the headers of each HTTP request. If it's used over unencrypted HTTP it's insecure (as it's trivial to sniff the password on the network), but in combination with HTTPS and a signed server certificate it's reasonably secure.
 
 
-## Restricting Access to the Repository
+#### Restricting Access to the Repository
 
-### Using Mac OS X Server 10.6
+#### Using Mac OS X Server 10.6
 
 I will assume that you already have a repository set up that clients can connect to - if not, refer to the [10.6 Web Technologies Administration guide](http://images.apple.com/server/macosx/docs/Web_Tech_Admin_v10.6.pdf). I strongly recommend that you use SSL for your munki repository, with a signed server certificate. If you don't have one, refer to the [10.6 Getting Started guide](http://images.apple.com/server/macosx/docs/Getting_Started_v10.6.pdf).
 
@@ -30,31 +30,31 @@ You then have to create a [.htaccess](http://httpd.apache.org/docs/2.2/howto/hta
 1. Launch Terminal.app and cd to your repo_root.
 1. Create a user that will be used to access the repository using htpasswd (here `munki` is used as an example):
 
-```bash
-        $ htpasswd -c .htpasswd munki
-        New password: 
-        Re-type new password: 
-        Adding password for user munki
-```
+    ```bash
+    $ htpasswd -c .htpasswd munki
+    New password: 
+    Re-type new password: 
+    Adding password for user munki
+    ```
 
 1. You can add more users to the `.htpasswd` file using `htpasswd .htpasswd ANOTHERUSER` if you don't want to use the same username and password for all clients.
 1. Using vi, emacs, pico or nano, create a new file called `.htaccess` (including the leading dot, making the file hidden).
 1. Enable basic authentication with:
 
-```
-        AuthType Basic
-        AuthName "Munki Repository"
-        AuthUserFile /path/to/your/munki/repo_root/.htpasswd
-        Require valid-user
-```
+    ```
+    AuthType Basic
+    AuthName "Munki Repository"
+    AuthUserFile /path/to/your/munki/repo_root/.htpasswd
+    Require valid-user
+    ```
 
 1. While you're at it, you might want to restrict access based on IP address as well:
 
-```
-        Order Deny,Allow
-        Deny from all
-        Allow from 192.168.0.0/16
-```
+    ```
+    Order Deny,Allow
+    Deny from all
+    Allow from 192.168.0.0/16
+    ```
 
 1. Save the file and exit.
 
@@ -66,18 +66,18 @@ I will assume that you already have a repository set up that clients can connect
 1. In the terminal, cd to your munki repo_root.
 1. Create a user that will be used to access the repository using htpasswd (here `munki` is used as an example):
 
-```bash
-        $ htpasswd -c .htpasswd munki
-        New password: 
-        Re-type new password: 
-        Adding password for user munki
-```
+    ```bash
+    $ htpasswd -c .htpasswd munki
+    New password: 
+    Re-type new password: 
+    Adding password for user munki
+    ```
 
 1. You can add more users to the `.htpasswd` file using `htpasswd .htpasswd ANOTHERUSER` if you don't want to use the same username and password for all clients.
 1. Open the Apache configuration file (typically `/etc/apache2/httpd.conf`) in a text editor (as root or using [sudo](http://en.wikipedia.org/wiki/Sudo)).
-  1. Find the `<Directory>` section for your munki repository, and after the existing configuration directives add:
+1. Find the `<Directory>` section for your munki repository, and after the existing configuration directives add:
 
-```xml
+    ```xml
       <Directory "/path/to/your/web/root">
           Options All +MultiViews -ExecCGI -Indexes -Includes  # Just an example
           AllowOverride None                                   # Just an example
@@ -86,65 +86,65 @@ I will assume that you already have a repository set up that clients can connect
           AuthUserFile /path/to/your/munki/repo_root/.htpasswd
           Require valid-user
       </Directory>
-```
+    ```
 
 1. While you're at it, you might want to restrict access based on IP address as well:
 
-```
-        Order Deny,Allow
-        Deny from all
-        Allow from 192.168.0.0/16
-```
+    ```
+    Order Deny,Allow
+    Deny from all
+    Allow from 192.168.0.0/16
+    ```
 
 1. Save the file and exit.
  
 
-### Verify the Configuration
+#### Verify the Configuration
 
 1. Verify that you get an authentication prompt if you try to view a catalog file in a web browser (e.g. `https://your.munki.server:8043/repo_root/catalogs/testing`).
 1. Verify that you can authenticate as the user you created in step #2.
 1. Verify that if you run `/usr/local/munki/managedsoftwareupdate --checkonly` on a client you get an error message saying that it can't access its manifest.
 
 
-## Configuring the Clients to Use a Password
+### Configuring the Clients to Use a Password
 
 [HTTP Basic Authentication](http://en.wikipedia.org/wiki/Basic_access_authentication) consists of an extra `Authorization` header, which we can add to the [munki configuration file](configuration) in the `AdditionalHttpHeaders` array. But first we have to [base64](http://en.wikipedia.org/wiki/Base64) encode the username and password:
 
 ```bash
-        $ python -c 'import base64; print "Authorization: Basic %s" % base64.b64encode("USERNAME:PASSWORD")'
-        Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ=
+$ python -c 'import base64; print "Authorization: Basic %s" % base64.b64encode("USERNAME:PASSWORD")'
+Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ=
 ```
 
 Substitute the username and password you created in the .htpasswd file in your repository. Add this line to [ManagedInstalls.plist](configuration):
 
 ```xml
-        <key>AdditionalHttpHeaders</key>
-        <array>
-          <string>Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ=</string>
-        </array>
+<key>AdditionalHttpHeaders</key>
+<array>
+    <string>Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ=</string>
+</array>
 ```
 
 Or if you prefer you can set it with `defaults` (e.g. to push it to your existing clients with ARD):
 
 ```bash
-        $ defaults write /Library/Preferences/ManagedInstalls AdditionalHttpHeaders -array "Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ="
+$ defaults write /Library/Preferences/ManagedInstalls AdditionalHttpHeaders -array "Authorization: Basic VVNFUk5BTUU6UEFTU1dPUkQ="
 ```
 
 If you have multiple `AdditionalHttpHeaders` use -array-add, otherwise the whole array will be overwritten by the defaults command.
 
-### Protecting the Password From Local Users
+#### Protecting the Password From Local Users
 
 As all users on a machine can read /Library/Preferences/!ManagedInstalls.plist, they'll be able to read the password and access the repository. If you're using munki [SVN rev 776](http://code.google.com/p/munki/source/detail?r=776) or newer you can put the `AdditionalHttpHeaders` in `/private/var/root/Library/Preferences/ManagedInstalls.plist` instead, which is only readable by administrators.
 
 
-### Verify the Configuration
+#### Verify the Configuration
 
 1. Verify that if you run `/usr/local/munki/managedsoftwareupdate --checkonly` on a client with the Authorization header configured that it successfully downloads the manifest and checks for updates.
 
 
-# References
+### References
 
-- [configuration]
+- [Munki's preferences](Preferences)
 - http://en.wikipedia.org/wiki/Basic_access_authentication
 - http://en.wikipedia.org/wiki/Base64
 - http://tools.ietf.org/html/rfc2617

@@ -129,7 +129,7 @@ Here's an example of a customized sidebar_template.html showing some of the poss
 
 The customized sidebar would look like this:
 
-http://wiki.munki.googlecode.com/git/images/customized_sidebar.png
+![](https://github.com/munki/munki/wiki/images/customized_sidebar.png)
 
 ### footer_template.html example
 

@@ -1,6 +1,8 @@
-# Deploying Xcode with Munki
+### Deploying Xcode with Munki
 
-# Xcode 4.5
+### Xcode 4.3 and later
+
+#### Xcode 4.5
 
 There are two extra installers that need to be installed after installing Xcode 4.5.2: Xcode.app/Contents/Resources/Packages/MobileDevice.pkg and Xcode.app/Contents/Resources/Packages/MobileDeviceDevelopment.pkg
 
@@ -39,9 +41,7 @@ And postuninstall_script to revert the changes:
     exit 0
 ```
 
-# Xcode 4.3 and later
-
-## Xcode 4.3/4.3.1/4.3.2 for Lion
+#### Xcode 4.3/4.3.1/4.3.2 for Lion
 
 Xcode is now distributed as a self-contained Xcode.app via the Mac App Store (MAS) as well as Apple's Developer Center.  The applications are identical, though the MAS version will take a very long time to import to a DMG using munkiimport as it contains a high number of files and is very large.  The version from Apple's Developer Center is already a DMG, so it is recommended to use.  This does require a developer account to access, but the free Safari developer program does provide access to Xcode. http://developer.apple.com/downloads
 
@@ -51,11 +51,11 @@ You may also want to download and import the Command Line tools and Auxiliary To
 
 In order to properly remove the Command Line Xcode tools, you should be using version 0.8.2 of the Munki tools when importing the Command Line Xcode tools package.
 
-# Pre-Xcode 4.3
+### Pre-Xcode 4.3
 
 The receipts left on disk after installing versions of Xcode prior to 4.3 do not match the receipt info declared within the Xcode metapackage distribution file, so you will need to add an "installs" key to prevent Munki from attempting to reinstall Xcode repeatedly. You may also want to add minimum_os_version and/or maximum_os_version keys to prevent attempted installs on the wrong OS versions. Some examples:
 
-### Xcode 4.2.1 for Lion
+#### Xcode 4.2.1 for Lion
 
 ```xml
     	<key>installs</key>
@@ -77,7 +77,7 @@ The receipts left on disk after installing versions of Xcode prior to 4.3 do not
     	<string>10.7.2</string>
 ```
 
-### Xcode 4.2 for Snow Leopard
+#### Xcode 4.2 for Snow Leopard
 
 ```xml
     	<key>installs</key>
@@ -101,7 +101,7 @@ The receipts left on disk after installing versions of Xcode prior to 4.3 do not
     	<string>10.6.8</string>
 ```
 
-### Xcode 3.2.6
+#### Xcode 3.2.6
 
 ```xml
     	<key>installs</key>
@@ -125,7 +125,7 @@ The receipts left on disk after installing versions of Xcode prior to 4.3 do not
     	<string>10.6.6</string>
 ```    
 
-## Uninstalling Xcode
+### Uninstalling Xcode
 
 Since the package receipt info for Xcode is not useful, it can't be used for uninstalls, either. Fortunately, Apple has provided an uninstall script that Munki can use:
 
@@ -134,7 +134,7 @@ Since the package receipt info for Xcode is not useful, it can't be used for uni
     	<string>/Developer/Library/uninstall-devtools</string>
 ```
 
-## More XCode 4 for Lion notes
+### More XCode 4 for Lion notes
 
 Now that Xcode 4 is a free download from the Mac App Store, I wanted to be able to use munki to distribute it (as an optional install) to Lion machines. Here's what I did:
 

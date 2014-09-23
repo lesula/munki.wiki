@@ -1,14 +1,14 @@
 _Tips on securing a Munki data repository_
 
-# USING MUNKI WITH SSL CLIENT CERTIFICATES
+### USING MUNKI WITH SSL CLIENT CERTIFICATES
 
-## INTRODUCTION
+#### INTRODUCTION
 
 By default, Munki uses standard HTTP requests for transporting files, but like most web based transport, it can be secured using by HTTPS to encrypt communications with the web server. However, HTTPS only secures the contents of the data on the wire as it passes from host to host -- it does not have the facility to control which hosts or users can access a site.
 
 If the data you choose to store in the Munki repo is considered sensitive or privileged, you will require a means of controlling exposure. To regulate access, Munki provides support for SSL Client Certificates to ensure only authorized clients utilize the Munki data.
 
-## REQUIREMENTS
+#### REQUIREMENTS
 
 This document assumes that you have already provisioned a web server for Munki, and are familiar with the basic tenets of Public Key Infrastructure and Apache HTTP Services. In addition, you should already have a web server with properly registered DNS for the host.
 
@@ -22,7 +22,7 @@ Once you have downloaded the materials, unpack them, you can put them anywhere y
 
 Disclaimer: The scripts provided in the materials folder are only intended to exemplify the basic operations required to secure and maintain a Munki+Apache repo. They should in no way be considered exhaustive or authoritative. If you to use these scripts in a production environment, you do so at your own risk.
 
-## CONTENTS
+#### CONTENTS
 
 - Securing Apache
   - Certificates
@@ -37,7 +37,7 @@ Disclaimer: The scripts provided in the materials folder are only intended to ex
 - Configuring Munki to use SSL Certificates
 - Troubleshooting
 
-## Securing Apache
+#### Securing Apache
 
 To configure a secure Munki HTTPS repository, we will need to do two things: establish a Certificate Authority and create a Secure Virtual Host configuration for Apache to serve.
 
@@ -45,7 +45,7 @@ If you have not already done so, login to your server host and download the [dem
 
 NOTE: The certificates we are going to be generating are 1024 bits long. This is the lowest common denominator approach, instituted to avoid compatibility issues with Apache and like components.
 
-### Certificates
+##### Certificates
 
 To setup the CA and other actions, we will use a series of scripts. These scripts use simple calls to the `/usr/bin/openssl` utility to batch configure many of the tedious operations required to perform these tasks. Those that have used `openssl` utility before know that it is largely interactive, and requires one to answer a great number of questions during execution.
 		
@@ -161,7 +161,7 @@ Note: **DO NOT** revoke our previously created client cert unless you are willin
 	
 -----------
 	
-### Installing the CA
+#### Installing the CA
 
 Once configured, your CA is ready to install, but where do you put it? Well, you can place it wherever you like as long the location is:
 
@@ -180,7 +180,7 @@ For the purposes of this demo, securely relocate the unpacked materials to the s
 
 CHECK: When you are done, the `/private/etc/munki` directory should contain: `bin`, `clients`, `config`, `demoCA`, and `server`.
 	
-### Creating a Secure Virtual Host
+#### Creating a Secure Virtual Host
 
 If you haven't noticed already, `/private/etc/munki/config` contains a boilerplate secure virtual host configuration for Apache: `munki.conf`. Also contained in the `config` directory is a separate archive: `munki-site.zip` -- this is the sample Munki repo that we will be using for the demo.
 
@@ -222,7 +222,7 @@ If all went well, you should be prompted to supply a certificate. Don't worry ab
 	
 If you do not achieve the expected results, or something went wrong, try running through the setup again or consult the Troubleshooting section at the end for this document for possible causes.
 
-## Configuring Client to use SSL Certificates
+### Configuring Client to use SSL Certificates
 
 The labour of setting up your secure web site is about to pay off. Configuring a Munki client to use certificate-based authentication couldn't be easier...
 
@@ -257,7 +257,7 @@ With the Munki preferences file configured and the certificate/key combo file se
 1. `sudo /usr/local/munki/managedsoftwareupdate -v -v -v --checkonly`
   - Expected result? Your Munki client should be able to download its manifest from the secure repo.
 
-## Troubleshooting
+### Troubleshooting
 
 This documentation is only meant to provide a jumping off point for setting up an Apache/SSL config -- it is not exhaustive. Since it was written, much of the munki code has changed. The addition of curl now provides support for a fully implemented SSL setup and it works very well. I think the wiki page still provides a good overview of what is involved in getting the setup you are looking for (ie. The creation of a CA, Certs, etc.) but it cannot be expected to work out-of-thebox in every environment. The key to getting a functional secure setup is understanding the mechanics of an Apache/SSL configuration and being able to troubleshoot it.
  
@@ -314,7 +314,7 @@ Hope this helps,
 
 ### = Under Construction =
 
-## References
+### References
 
 http://www.modssl.org/docs/2.8/ssl_howto.html#auth-simple
 

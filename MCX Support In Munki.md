@@ -1,11 +1,11 @@
 _Details on using MCX to configure munki clients._
 
-# Introduction
+### Introduction
 
 Version 0.7.0 of the munki tools adds support for MCX management of the munki configuration. You may now use Apple's Managed Preferences to manage the munki configuration on munki clients.
 
 
-# Details
+### Details
 
 Since munki preferences are not user-level preferences, it probably makes the most sense to manage these at the Computer or ComputerGroup level.
 

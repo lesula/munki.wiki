@@ -1,11 +1,11 @@
 _Information about munki preflight and postflight scripts_
 
-# Introduction
+### Introduction
 
 managedsoftwareupdate supports optional preflight and postflight scripts. A preflight script is executed before managedsoftwareupdate does the bulk of its work. A non-zero exit code causes managedsoftwareupdate to abort its run. A postflight script is executed just before managedsoftwareupdate exits. It's a good place to analyze the logs and report errors to a central location.
 
 
-# Details
+### Details
 
 Both the preflight and postflight scripts must reside in the same directory as managedsoftwareupdate.
 
@@ -38,92 +38,92 @@ Here are two examples uses of preflight scripting with their own documentation o
 Here's an example of a script that emails warnings or errors to an administrator:
 
 ```python
-    #!/usr/bin/python
-    # encoding: utf-8
-    """
-    managedsoftwareupdate postflight
+#!/usr/bin/python
+# encoding: utf-8
+"""
+managedsoftwareupdate postflight
     
-    Created by Greg Neagle on 2010-06-02.
-    """
+Created by Greg Neagle on 2010-06-02.
+"""
     
-    import sys
-    import os
+import sys
+import os
     
-    import smtplib
-    from email.MIMEMultipart import MIMEMultipart
-    from email.MIMEBase import MIMEBase
-    from email.MIMEText import MIMEText
-    from email.Utils import formatdate
-    from email import Encoders
-    import plistlib
+import smtplib
+from email.MIMEMultipart import MIMEMultipart
+from email.MIMEBase import MIMEBase
+from email.MIMEText import MIMEText
+from email.Utils import formatdate
+from email import Encoders
+import plistlib
     
-    # Change the following as needed
-    mail_from = "root@myorg.org"
-    mail_to = ["admin@myorg.org"]
-    smtpserver = "smtp.myorg.org"
-    managed_installs_dir = "/Library/Managed Installs"
+# Change the following as needed
+mail_from = "root@myorg.org"
+mail_to = ["admin@myorg.org"]
+smtpserver = "smtp.myorg.org"
+managed_installs_dir = "/Library/Managed Installs"
     
-    def send_mail(send_from, send_to, 
-                 subject, text, files=[], 
-                 server="localhost"):
-     assert type(send_to)==list
-     assert type(files)==list
+def send_mail(send_from, send_to, 
+              subject, text, files=[], 
+              server="localhost"):
+    assert type(send_to)==list
+    assert type(files)==list
     
-     msg = MIMEMultipart()
-     msg['From'] = send_from
-     msg['To'] = ", ".join(send_to)
-     msg['Date'] = formatdate(localtime=True)
-     msg['Subject'] = subject
+    msg = MIMEMultipart()
+    msg['From'] = send_from
+    msg['To'] = ", ".join(send_to)
+    msg['Date'] = formatdate(localtime=True)
+    msg['Subject'] = subject
     
-     msg.attach( MIMEText(text) )
+    msg.attach( MIMEText(text) )
     
-     for f in files:
-       part = MIMEBase('application', "octet-stream")
-       part.set_payload( open(f,"rb").read() )
-       Encoders.encode_base64(part)
-       part.add_header('Content-Disposition', 
-                       'attachment; filename="%s"' % os.path.basename(f))
-       msg.attach(part)
+    for f in files:
+        part = MIMEBase('application', "octet-stream")
+        part.set_payload( open(f,"rb").read() )
+        Encoders.encode_base64(part)
+        part.add_header('Content-Disposition', 
+                        'attachment; filename="%s"' % os.path.basename(f))
+        msg.attach(part)
     
-     smtp = smtplib.SMTP(server)
-     smtp.sendmail(send_from, send_to, msg.as_string())
-     smtp.close()
-    
-    
-    def main():    
-       report = os.path.join(managed_installs_dir, "ManagedInstallReport.plist")
-       if os.path.exists(report):
-           pl = plistlib.readPlist(report)
-           errors = pl.get("Errors","")
-           warnings = pl.get("Warnings","")
-           if not (errors or warnings):
-               return
-    
-           subject = ""
-           body = "The following issues were reported:\n\n"
-           if errors:
-               subject = "[Managed Installs errors] on %s" % os.uname()[1]
-               body = body + "Errors:\n%s\n\n" % "\n".join(errors)
-           if warnings:
-               if not subject:
-                   subject = "[Managed Installs warnings] on %s" % os.uname()[1]
-               body = body + "Warnings:\n%s\n\n" % "\n".join(warnings)
-    
-           body = body + "A full report is attached.\n"
-           attachments = [report]
-           primary_manifest = os.path.join(managed_installs_dir, 
-                                           "manifests/client_manifest.plist")
-           if os.path.exists(primary_manifest):
-               attachments.append(primary_manifest)
-    
-           send_mail(mail_from, 
-                     mail_to, 
-                     subject, 
-                     body, 
-                     attachments,
-                     smtpserver)
+    smtp = smtplib.SMTP(server)
+    smtp.sendmail(send_from, send_to, msg.as_string())
+    smtp.close()
     
     
-    if __name__ == '__main__':
-    	main()
+def main():    
+    report = os.path.join(managed_installs_dir, "ManagedInstallReport.plist")
+    if os.path.exists(report):
+        pl = plistlib.readPlist(report)
+        errors = pl.get("Errors","")
+        warnings = pl.get("Warnings","")
+        if not (errors or warnings):
+            return
+    
+        subject = ""
+        body = "The following issues were reported:\n\n"
+        if errors:
+            subject = "[Managed Installs errors] on %s" % os.uname()[1]
+            body = body + "Errors:\n%s\n\n" % "\n".join(errors)
+        if warnings:
+            if not subject:
+                subject = "[Managed Installs warnings] on %s" % os.uname()[1]
+            body = body + "Warnings:\n%s\n\n" % "\n".join(warnings)
+    
+        body = body + "A full report is attached.\n"
+        attachments = [report]
+        primary_manifest = os.path.join(managed_installs_dir, 
+                                        "manifests/client_manifest.plist")
+        if os.path.exists(primary_manifest):
+            attachments.append(primary_manifest)
+    
+        send_mail(mail_from, 
+                  mail_to, 
+                  subject, 
+                  body, 
+                  attachments,
+                  smtpserver)
+    
+    
+if __name__ == '__main__':
+    main()
 ```

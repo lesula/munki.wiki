@@ -1,16 +1,16 @@
-# Details
+### Details
 
-## 2.0.0 Build 2212 release notes - 17 Sep 2014
+#### 2.0.0 Build 2212 release notes - 17 Sep 2014
 
 Official 2.0 release of the Munki tools.
 
 - All-new user interface: Managed Software Center. Supports OS X 10.6+. No support for 10.5.
 
-## 1.0.0 Build 1864 release notes - 10 Jan 2014
+#### 1.0.0 Build 1864 release notes - 10 Jan 2014
 
 Official 1.0.0 release of the Munki tools. No code changes from previous release.
 
-## 0.9.2 Build 1863 release notes - 17 Dec 2013
+#### 0.9.2 Build 1863 release notes - 17 Dec 2013
 
 - Logging changes
 
@@ -20,13 +20,13 @@ Official 1.0.0 release of the Munki tools. No code changes from previous release
 
 See https://code.google.com/p/munki/source/list for more details on recent changes.
 
-## 0.9.2 Build 1856 release notes - 26 Nov 2013
+#### 0.9.2 Build 1856 release notes - 26 Nov 2013
 
 **This is a Release Candidate for version 0.9.2 of the Munki tools.**
 
 - bugfix for download speed status messages
 
-## 0.9.2 Build 1855 release notes - 25 Nov 2013
+#### 0.9.2 Build 1855 release notes - 25 Nov 2013
 
 **This is a Release Candidate for version 0.9.2 of the Munki tools.**
 
@@ -45,13 +45,13 @@ to function.
 files. It stores the metadata under the `*metadata` key. makecatalogs now strips
 any key starting with `"*"` from pkginfo before adding the pkginfo to a catalog.
 
-## 0.9.2 Build 1846 release notes - 22 Oct 2013
+#### 0.9.2 Build 1846 release notes - 22 Oct 2013
 
 **This is a testing build -- please test throughly before widespread deployment**
 
 - Fix for a bug in the new firmware update warning code.
 
-## 0.9.2 Build 1842 release notes - 14 Oct 2013
+#### 0.9.2 Build 1842 release notes - 14 Oct 2013
 
 **This is a testing build -- please test throughly before widespread deployment**
 
@@ -73,7 +73,7 @@ any key starting with `"*"` from pkginfo before adding the pkginfo to a catalog.
 
 - Many other bug fixes,
 
-## 0.9.0 Build 1803 release notes - 20 June 2013
+#### 0.9.0 Build 1803 release notes - 20 June 2013
 
 - Addresses an issue with the 10.8.4 update which would cause managedsoftwareupdate to hang for a very long time after installing the update.
 
@@ -85,7 +85,7 @@ any key starting with `"*"` from pkginfo before adding the pkginfo to a catalog.
 
 - Many bug fixes.
 
-## 0.8.4 Build 1770 release notes - 02 April 2013
+#### 0.8.4 Build 1770 release notes - 02 April 2013
 
 Changes since the 0.8.3.1679.0 release:
 
@@ -116,13 +116,13 @@ See http://code.google.com/p/munki/wiki/PkginfoForAppleSoftwareUpdates for more 
 
 See http://code.google.com/p/munki/source/list for detailed change log.
 
-## 0.8.3 Build 1679 release notes - 30 Nov 2012
+#### 0.8.3 Build 1679 release notes - 30 Nov 2012
 
 Official release of the 0.8.3 version of Munki tools.
 
 - Support for new "installable_condition" in pkginfo. See [here](http://code.google.com/p/munki/wiki/PkginfoFiles#installable_condition) for more info.
 
-## 0.8.3 Build 1664 release notes - 08 Nov 2012
+#### 0.8.3 Build 1664 release notes - 08 Nov 2012
 
 Preview release for version 0.8.3 of the Munki tools.
 
@@ -144,7 +144,7 @@ Some included changes since the 0.8.3.1634.0 release:
 
 - Other bug fixes. 
 
-## 0.8.3 Build 1634 release notes - 27 Aug 2012
+#### 0.8.3 Build 1634 release notes - 27 Aug 2012
 
 This is a development release -- though it is believed stable, do not use in a production capacity without testing.
 
@@ -204,7 +204,7 @@ Thanks to Nate Walck.
 - Finnish localization. Thanks to Hannes Juutilainen.
 
 
-## 0.8.3 Build 1564 release notes - 04 June 2012
+#### 0.8.3 Build 1564 release notes - 04 June 2012
 
 This is a preview release for Munki 0.8.3. Do not use in a production environment without testing first!
 
@@ -239,11 +239,11 @@ Thanks to Nate Walck.
 
 - Miscellaneous bug fixes.
 
-## 0.8.2 Build 1475 Release notes - 20 April 2012
+#### 0.8.2 Build 1475 Release notes - 20 April 2012
 
 This is the official release for munki tools 0.8.2.
 
-### Known issues in this release
+##### Known issues in this release
 
 - munkiimport will fail to rebuild catalogs if the makecatalogs tool is not in the same directory as munkiimport.
 
@@ -251,13 +251,13 @@ This is the official release for munki tools 0.8.2.
 
 - A corrupt LaunchServices database may cause managedsoftwareupdate to throw a FileNotFound exception and exit.
 
-## Change log
+##### Change log
 
 - Fix for installing Apple updates that would cause failures to not be reported as such.
 
 - Managed Software Update.app: slow down a busy loop that could consume too much CPU when displaying a restart alert.
 
-## 0.8.2 Build 1473 Release notes - 12 April 2012
+#### 0.8.2 Build 1473 Release notes - 12 April 2012
 
 This is a release candidate for munki tools 0.8.2. Please test in your environment before wide deployment.
 
@@ -270,7 +270,7 @@ This is a release candidate for munki tools 0.8.2. Please test in your environme
 - installer.py: Output a deprecation warning if install_type 'appdmg' is encountered while installing; display an error instead of just logging if we encounter an install_type we don't know how to handle.
 
 
-## 0.8.2 Build 1468 Release notes - 03 April 2012
+#### 0.8.2 Build 1468 Release notes - 03 April 2012
 
 This is a release candidate for munki tools 0.8.2. Please test in your environment before wide deployment.
 
@@ -281,7 +281,7 @@ This is a release candidate for munki tools 0.8.2. Please test in your environme
 - make sure all Exceptions are converted to strings before sending to munkicommon.display_error() (Fix for "object has no attribute 'rstrip'" errors)
 
 
-## 0.8.2 Build 1466 Release notes - 22 March 2012
+#### 0.8.2 Build 1466 Release notes - 22 March 2012
 
 Note: this is a preview of the 0.8.2 release. Please use in a testing capacity only.
 
@@ -290,7 +290,7 @@ Changes in this release:
 - Bug fix: Fix a call to updatecheck.lookForUpdatesForVersion() with the wrong number of parameters.
 
 
-## 0.8.2 Build 1465  Release notes - 20 March 2012
+#### 0.8.2 Build 1465  Release notes - 20 March 2012
 
 Note: this is a preview of the 0.8.2 release. Please use in a testing capacity only.
 
@@ -315,7 +315,7 @@ Changes in this release:
 - Managed Software Update.app: changes encoding of update descriptions so they will display properly in an unreleased version of Mac OS X.
 
 
-## 0.8.2 Build 1430 Release notes - 15 February 2012
+#### 0.8.2 Build 1430 Release notes - 15 February 2012
 
 Note: this is a **preview** of the 0.8.2 release. Please use in a testing capacity only.
 
@@ -323,7 +323,7 @@ Changes in this release:
 
 - When caching the Apple software update catalog, we now follow redirects for compatibility with Lion's Software Update Service when using a "unified" catalog URL.
 
-## 0.8.2 Build 1425 Release notes - 13 February 2012
+#### 0.8.2 Build 1425 Release notes - 13 February 2012
 
 Note: this is a **preview** of the 0.8.2 release. Please use in a testing capacity only.
 
@@ -345,13 +345,13 @@ Changes in this release:
 
 - Other miscellaneous tweaks and bug fixes.
 
-## 0.8.1 Build 1363 Release notes - 02 February 2012
+#### 0.8.1 Build 1363 Release notes - 02 February 2012
 
 This release adds support for conditional_items in manifests.
 
 See http://code.google.com/p/munki/wiki/ConditionalItems for more information.
 
-## 0.8.0 Build 1351 Release notes - 08 November 2011
+#### 0.8.0 Build 1351 Release notes - 08 November 2011
 
 Some of the new features available in this release:
 
@@ -363,7 +363,7 @@ Some of the new features available in this release:
 
 - And, of course, lots of miscellaneous bug fixes and tweaks. See http://code.google.com/p/munki/source/list for recent changes.
 
-## 0.7.1 Build 1173 Release notes - 11 May 2011
+#### 0.7.1 Build 1173 Release notes - 11 May 2011
 
 Some of the new features available in this release:
 
@@ -376,7 +376,7 @@ Some of the new features available in this release:
 - And, as always, lots of miscellaneous bug fixes and tweaks.
 
 
-## 0.7.0 Build 1047 Release notes - 02 March 2011
+#### 0.7.0 Build 1047 Release notes - 02 March 2011
 
 Some of the new features available in this release:
 
@@ -422,7 +422,7 @@ http://code.google.com/p/munki/wiki/PkginfoFiles#Forced_Installs_and_Uninstalls
 - Lots of miscellaneous bug fixes and tweaks.
 
 
-## 0.6.0 Build 759 Release notes - 27 Sep 2010
+#### 0.6.0 Build 759 Release notes - 27 Sep 2010
 
 - New copy_from_dmg installer type. Supports copying items from a disk image to arbitrary locations on the startup disk. Additionally, supports applying a custom user, group and mode to copied items. See [http://code.google.com/p/munki/wiki/CopyFromDMG CopyFromDMG](MSULogging]) for details. copy_from_dmg can replace appdmg installer types. You can tell makepkginfo to create a pkginfo item using the legacy appdmg installer type by using the --appdmg flag.
 
@@ -451,17 +451,17 @@ One could use this to obtain a cookie in a preflight script and update ManagedIn
 - http://code.google.com/p/munki/issues/detail?id=22
 - http://code.google.com/p/munki/issues/detail?id=23
 
-## 0.5.2 Build 572 Relase notes -16 Jul 2010
+#### 0.5.2 Build 572 Relase notes -16 Jul 2010
 
 - Support for Adobe CS5 installers and updaters.  This support is still subject to the underlying issues with the Adobe installers. See [MunkiAndAdobeCS5](http://code.google.com/p/munki/wiki/MunkiAndAdobeCS5)
 
 - Support for preflight and postflight scripts.  See PreflightAndPostflightScripts
 
-## 0.5.1 Build 533 Release notes -14 May 2010
+#### 0.5.1 Build 533 Release notes -14 May 2010
 
 Fixed version number returned by managedsoftwareupdate -V
 
-## 0.5.1 Build 532 Release notes -13 May 2010
+#### 0.5.1 Build 532 Release notes -13 May 2010
 
 - Managed Software Update.app 2.0.2:
 - Now bounces icon in the Dock if it's in the background and has updates to install.
@@ -476,7 +476,7 @@ Fixed version number returned by managedsoftwareupdate -V
 - Support for using a client certificate CN as the client identifier (defaults write /Library/Preferences/ManagedInstalls UseClientCertificateCNAsClientIdentifier -bool YES)
 
 
-## 0.5.0 Release notes - 08 March 2010
+#### 0.5.0 Release notes - 08 March 2010
 
 - Managed Software Update.app rewritten in Cocoa-Python (PyObjC), replacing the AppleScript Studio application.
 - Managed Software Update.app now launched via a LaunchAgent to follow Apple recommendations on not calling LaunchServices from a daemon context.
@@ -502,13 +502,13 @@ Fixed version number returned by managedsoftwareupdate -V
 
 - Fix for retrieving main manifest from an https:// URL. Thanks to patrick.mcneal.
 
-## 0.4.9 Release notes - Jan 06 2010
+#### 0.4.9 Release notes - Jan 06 2010
 
 - Support for Adobe Acrobat Pro 9 updater disk images.
 - MunkiStatus now launched indirectly via a LaunchAgent to follow Apple recommendations on not calling LaunchServices from a daemon context.
 - Various fixes for Adobe edge cases.
 
-## 0.4.8 Release notes - Dec 04 2009
+#### 0.4.8 Release notes - Dec 04 2009
 
 - Managed Software Update.app has moved to /Applications/Utilities/.
 
@@ -559,11 +559,11 @@ Fixed version number returned by managedsoftwareupdate -V
 - Lots of bug fixes and UI tweaks.
 
 
-## 0.4.7 Release notes
+#### 0.4.7 Release notes
 
 0.4.7 was an internal release only, and was not made available publicly.
 
-## 0.4.6 Release notes - Nov 02 2009
+#### 0.4.6 Release notes - Nov 02 2009
 
 - /usr/local/munki/managedsoftwareupdate -V now prints the release version number.
 - Changes to the dependancy model:
@@ -587,11 +587,11 @@ Whenever munki processes a managed_installs item or removals item, it looks in t
 
 With this addition, the 'modifies' key becomes redundant; you can express the same relationship (and more complex relationships) using the 'update_for' and 'requires' keys. See the example pkginfo items in the Source code repo for more examples.
 
-## 0.4.5 notes
+#### 0.4.5 notes
 
 0.4.5 was an internal release only, and was not made available publicly.
 
-## 0.4.4 Release notes - Oct 22 2009
+#### 0.4.4 Release notes - Oct 22 2009
 
 - Support for Adobe CS4 Deployment Toolkit "packages" encapsulated into disk images.
 - Support for Adobe CS4 Update installer dmgs.
@@ -635,11 +635,11 @@ An admin could now copy and paste the 'installs' info into a pkginfo file for Mi
 
 Note that since the non-Apple installer items types now supported by munki do not have package receipts, it is vital they have entries under the 'installs' key in order for munki to be able to determine whether or not they're already installed.
 
-## 0.4.3 Release notes
+#### 0.4.3 Release notes
 
 There was no public 0.4.3 release.
 
-## 0.4.2 Release notes - Oct 14 2009
+#### 0.4.2 Release notes - Oct 14 2009
 
 The 0.4.2 release of the munki tools features experimental support for handling Apple Software Updates.
 

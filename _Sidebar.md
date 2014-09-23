@@ -19,7 +19,6 @@
 
 ### Manifests
 - [[Manifests]]
-- [[Munki Optional Installs]]
 - [[Conditional Items]]
 
 ### Catalogs
@@ -51,7 +50,7 @@
 - [[License Seat Tracking]]
 
 ### Munki 2
-- [[Munki2 Introduction]]
+- [Introduction](Munki2 Introduction)
 - [[Munki Links]]
 - [[Product Icons|Product icons]]
 - [[Screenshots In Product Descriptions|Screenshots in Product Descriptions]]

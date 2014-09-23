@@ -1,8 +1,8 @@
-# Introduction
+### Introduction
 
 Munki has support for a boolean 'autoremove' key, to specify items that should be automatically removed if they are not listed in 'managed_installs' in the client's manifest (or included manifests).
 
-# Details
+### Details
 
 An example:
 
@@ -13,9 +13,9 @@ An example:
     <string>FinalCutPro7</string>
 ```
 
-This means that if !FinalCutPro7 is not listed in the "managed_installs" for a given client, it will be automatically removed. Think of it as a virtual entry in the "removals" list.
+This means that if FinalCutPro7 is not listed in the "managed_installs" for a given client, it will be automatically removed. Think of it as a virtual entry in the "removals" list.
 
-### Issues:
+#### Issues:
 
 - If you added this key to every package, the installcheck phase might take a very long time as it checked the installation status of everything in your repo. So you probably want to add this only to items in which you need to tightly control the installed base - like items with limited numbers of available license seats.
 

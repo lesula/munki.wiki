@@ -1,19 +1,19 @@
-# Documentation for manifestutil
+_Documentation for manifestutil_
 
-# Introduction
+### Introduction
 
 `/usr/local/munki/manifestutil` can help you create and edit client manifests. It supports a variety of options, but its biggest strength is when run with no options. It then runs as an interactive shell with tab-completion for the subcommands, options, and even package names, catalog names, and section names:
 
-# Details
+### Details
 
-### Configuration
+#### Configuration
 
 `manifestutil` shares configuration information with `munkiimport`, so if you've configured `munkiimport` you should not need to configure `manifestutil` in order to use it. If you haven't configured either `munkiimport` or `manifestutil`:
 
-<code language="txt">
+```bash
 % /usr/local/munki/manifestutil --configure
 Path to munki repo (example: /Volumes/repo) [Repo fileshare URL (example: afp://munki.pretendco.com/repo) [afp://munki/repo](/Volumes/repo]:):
-</code>
+```
 
 You need to provide the local path to the munki repo, and if the repo lives on a file share that must be mounted locally, the URL for that share (afp or smb).
 
