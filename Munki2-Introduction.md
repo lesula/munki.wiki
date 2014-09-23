@@ -1,6 +1,6 @@
 _Introduction to Munki 2_
 
-# Introduction
+### Introduction
 
 Munki 2 is a major upgrade to Munki.
 
