@@ -14,4 +14,4 @@ In the future there may be more failure cases, in which case the script may be p
 
 #### report_broken_clients script
 
-Much like PreflightAndPostflightScripts, this script must be executable and only writable by root:wheel otherwise it will not be executed.  Also, it can be written in any language supported by the OS X system it's executed on.
+Much like preflight and postflight scripts, this script must be executable and only writable by root:wheel otherwise it will not be executed.  Also, it can be written in any language supported by the OS X system it's executed on.
