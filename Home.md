@@ -1,31 +1,31 @@
 #Getting started with Munki#
 
-# Introduction
+### Introduction
 
 Simple getting started info.
 
 
-# Details
+### Details
 
 See [[Demonstration Setup]] for a walk-through of setting up a functional Munki client and server on a single machine; no separate web server needed. This is a quick and easy way to get started with Munki, and is a recommended starting point for people new to Munki.
 
-## Requirements:
+#### Requirements:
 
-### Python
+##### Python
 
 The Munki client and admin tools requires Python 2.5 or higher with Objective-C Python bindings, which is included by default in Mac OS X. Munki is supported on Leopard through Mavericks. The upcoming Munki 2 will drop support for Leopard. 
 
 To see how to report cases where Python dependencies are broken, see [[Report Broken Client]].
 
-### Web server
+##### Web server
 
 A basic Munki server is simply a web server. You do not need the munki tools installed on the server.  You can set up a Munki server on any platform that supports a web server. You can use OS X client, OS X Server, Linux, Windows or even a NAS appliance as a Munki server.  You are simply setting up a filesystem on a web server for clients to access.
 
-### A machine to administer your Munki server (Mac OS X 10.5+)
+##### A machine to administer your Munki server (Mac OS X 10.5+)
 
 This machine will use the Munki admin tools to create pkginfo files, catalogs and manifests.  This machine must be running Mac OS X and it needs the munkitools.mpkg installed.  You can also use your Munki server for this (if the server is running Mac OS X or Mac OS X Server) but it's not required.  Installing the munki tools prompts a reboot so maybe your server isn't the best choice depending what other services it hosts. Common choices for an admin machine: The Mac you do your day to day work on, a spare Mac, your Munki server (if it's running OS X).
 
-### User / Client Machines (Mac OS X 10.5+)
+##### User / Client Machines (Mac OS X 10.5+)
 
 These are your users machines that you want to install updates and packages on via Munki. munkitools.mpkg must be installed on all client machines. munkitools.mpkg contains 4 sub packages: app, core, launchd and admin.  The admin package is not required for your clients, but it's much simpler to just install the whole package.
 
@@ -36,7 +36,7 @@ The installer package installs the munki command-line tools in `/usr/local/munki
 
 Then follow the walkthrough here: [[Demonstration Setup]] to setup a demo Munki server and client.
 
-## Key tools
+#### Key tools
 
 **Admin tools:**
 
@@ -63,10 +63,10 @@ This app is used to notify the user that there are updates to be installed, and 
 Users can also run this app to trigger a check for available updates; if there are no available updates (in !InstallInfo.plist) when it is launched, it will run a check and return the results.
 
 
-## Demonstration setup of Munki server and client
+#### Demonstration setup of Munki server and client
 
 See [[Demonstration Setup]] for a walkthrough of setting up a demo Munki server and client.
 
-## Where to go for more info and help
+#### Where to go for more info and help
 
 If, after working through the [[Demonstration Setup]], and reading the documentation here, and checking out the !MacTech "Introduction to Munki" articles ([Part 1](http://www.mactech.com/articles/mactech/Vol.26/26.10/2610MacEnterprise-ManagingSoftwareInstallswithMunki/index.html) [Part 2](http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html) [Part 3](http://www.mactech.com/articles/mactech/Vol.26/26.12/2612MacEnterprise-ManagingSoftwareInstallswithMunki-Part3/index.html) [Part 4](http://www.mactech.com/articles/mactech/Vol.27/27.01/2701MacEnterprise-ManagingSoftwareInstallswithMunki-Part4/index.html)) you are still perplexed and need some help, post a a question on the [munki-dev Google Group](http://groups.google.com/group/munki-dev).
