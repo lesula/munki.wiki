@@ -34,40 +34,40 @@ In this scenario, a new version of a software package is added to the "testing" 
 The underlying idea here is that most of the Mac OS X client machines in a given computing environment are configured to use the production catalog only. Here is a simplified example of a production client machine manifest:
 
 ```xml
-    <key>catalogs</key>
-    <array>
-            <string>production</string>
-    </array>
+<key>catalogs</key>
+<array>
+    <string>production</string>
+</array>
 ```
 
 In another example, a group of test machines are configured to also search the testing catalog:
 
 ```xml
-    <key>catalogs</key>
-    <array>
-            <string>testing</string>
-            <string>production</string>
-    </array>
+<key>catalogs</key>
+<array>
+    <string>testing</string>
+    <string>production</string>
+</array>
 ```
 
 Finally, a much smaller group (maybe just a single systems administrator) have a development catalog entry in their manifest as well. Take special note of the order of the catalog key entries, as this is important. Earlier catalog entries will take priority over later entries. Be careful not to reverse the order of these catalog entries or there will be unexpected results such as development and testing Mac client machines not installing the newest versions of software available.
 
 ```xml
-    <key>catalogs</key>
-    <array>
-            <string>development</string>
-            <string>testing</string>
-            <string>production</string>
-    </array>
+<key>catalogs</key>
+<array>
+    <string>development</string>
+    <string>testing</string>
+    <string>production</string>
+</array>
 ```
 
 Continuing on with this example, let's say the "in production", supported version of Firefox is 3.6.3. This version is in the production catalog, so all client machines that have an entry in their manifest like this:
 
 ```xml
-    <key>managed_installs</key>
-    <array>
-            <string>Firefox</string>
-    </array>
+<key>managed_installs</key>
+<array>
+    <string>Firefox</string>
+</array>
 ```
 
 and are looking only at the production catalog will get Firefox 3.6.3. Mozilla then releases Firefox 3.7.  The Mac OS X systems administrator doesn't want every production client machine to get the new version right away; the update should first go to a subset of test machines and users. So the sysadmin makes a pkginfo file and assigns it only to the testing catalog, and then runs the "makecatalogs" script to update the catalog.
