@@ -1,17 +1,17 @@
-# Info on managedsoftwareupdate tool
+_Info on managedsoftwareupdate tool_
 
-# Introduction
+### Introduction
 
-**managedsoftwareupdate** is the main client tool on Munki. It runs automatically approximately every hour, or in response to events from Managed Software Update.app, but can also be manually invoked.
+`managedsoftwareupdate` is the main client tool for Munki. It runs automatically approximately every hour, or in response to events from Managed Software Center.app, but can also be manually invoked.
 
 
-# Details
+### Details
 
 Usage: `/usr/local/munki/managedsoftwareupdate [options]`
 
 This is the main client tool. It functions in a similar manner to Apple's `softwareupdate` command-line tool.
 
-### Options
+#### Options
 
 | short | the&nbsp;long&nbsp;command&nbsp;&nbsp;&nbsp;| description |
 --- | ----------- | :--- |
@@ -30,43 +30,41 @@ This is the main client tool. It functions in a similar manner to Apple's `softw
 | | --munkipkgsonly | When checking for updates, check only for Munki packages, skip Apple SUS. |
 | -V | --version | Print the version of the munki tools and exit. |
 
-### Commonly used options
+#### Commonly used options
 
-    --installonly
-    --version
+  * `--installonly` Causes `managedsoftwareupdate` to install items it has previously downloaded
+  * `--version` Returns `managedsoftwareupdate`'s version information
 
-### Operation overview
+#### Operation overview
 
 Client asks for a main manifest.  It's retrieved.  Main manifest contains some metadata and a list of managed installs. On the client, it's named client_manifest.plist, though on the server it may have any name.
 `managedsoftwareupdate` requests a manifest via one of three values:
 
 1) if you pass --id=arbitrarystring at the command line, it uses 'arbitrarystring' as the request:
 
-http://webserver/repo/manifests/**arbitrarystring**
-
+> http://webserver/repo/manifests/**arbitrarystring**
 
 2) If no --id option is passed, it looks for a ClientIdentifier value in /Library/Preferences/ManagedInstalls.plist and uses that.
 
-
 3) If no ClientIdentifier is available, it uses the fully-qualified hostname of the machine:
 
-http://webserver/repo/manifests/**hostname.mycompany.com**
+> http://webserver/repo/manifests/**hostname.mycompany.com**
 
 If that fails, it tries the short hostname:
 
-http://webserver/repo/manifests/**hostname**
+> http://webserver/repo/manifests/**hostname**
 
 If that fails, it tries the machine serial number:
 
-http://webserver/repo/manifests/**AABBCCDDEEFF**
+> http://webserver/repo/manifests/**AABBCCDDEEFF**
 
 If that fails, it tries to retrieve a manifest named "site_default":
 
-http://webserver/repo/manifests/**site_default**
+> http://webserver/repo/manifests/**site_default**
 
 Note that if the ManifestURL takes the form of a CGI invocation (http://webserver/cgi-bin/getmanifest?), the final URLs look like:
 
-http://webserver/cgi-bin/getmanifest?arbitrarystring
+> http://webserver/cgi-bin/getmanifest?arbitrarystring
 
 The CGI approach opens the possibility for pattern matching and more logic in the client-to-catalog mapping. You can do server-side logic to dynamically return the appropriate manifest for a given client.
 
@@ -81,4 +79,4 @@ For items that are not installed, or have an older version, we download installe
 (any items previously staged that have no corresponding catalog item are removed from the staging folder - this covers the case where an item is erroneously added to a manifest and then removed before it is actually installed)
 Using the dependency info and the catalog items, we build a list of items to be installed and their order. (InstallInfo.plist)
 
-Unless the --auto option is passed, after checking for and downloading updates, managedsoftwareupdate will quit. You'll need to run it a second time with --installonly to get it to install the updates.  This is a safety measure to make it less likely you'll accidently install something that requires a restart underneath a logged-in user.
+Unless the `--auto` option is passed, after checking for and downloading updates, `managedsoftwareupdate` will quit. You'll need to run it a second time with `--installonly` to get it to install the updates.  This is a safety measure to make it less likely you'll accidently install something that requires a restart underneath a logged-in user.
