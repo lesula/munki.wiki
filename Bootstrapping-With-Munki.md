@@ -1,11 +1,11 @@
-# Introduction
+### Introduction
 
 Many Mac administrators have adapted a modular approach to imaging using tools like InstaDMG or Apple's System Image Utility. The "modules" of the modular approach are Apple packages, and these tools build installation images using these packages.
 
 If you are using Munki, you might consider making your images very "thin" and using Munki to bootstrap a machine's configuration.
 
 
-# Details
+### Details
 
 The concept here is simple. Instead of a lengthy process of building an installation image from a great number of packages, you build a "thin" image that consists of the OS, perhaps an admin account, and the munki tools. You restore the image to the target machine, and upon reboot, the munki tools take over and complete the configuration of the machine by installing all the rest of the software your organization needs, including the majority of your configuration packages.
 
