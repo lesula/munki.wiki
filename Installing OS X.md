@@ -1,13 +1,13 @@
 _Packaging the OS X Lion, Mountain Lion or Mavericks installer for use with Munki_
 
-# Introduction
+### Introduction
 
 It is possible to package up the Mac OS X Lion or OS X Mountain Lion or Mavericks installers in order to install (or more accurately, upgrade to) Lion, Mountain Lion or Mavericks using Munki. Once you've packaged the OS X installer in this way, you may use Munki to install Lion, Mountain Lion or Mavericks in the same way you install, say, Microsoft Office.
 
 
-# Details
+### Details
 
-### Getting Started
+#### Getting Started
 
 You'll need some tools to package up the Lion, Mountain Lion or Mavericks installer.
 
@@ -18,13 +18,13 @@ https://github.com/munki/createOSXinstallPkg/archive/master.zip
 Or you may clone the Git repo:
 
 ```bash
-    git clone https://github.com/munki/createOSXinstallPkg.git
+git clone https://github.com/munki/createOSXinstallPkg.git
 ```
 
 The toolset includes:
 
-        createOSXinstallPkg
-        Resources/installosxpkg_postflight
+    createOSXinstallPkg
+    Resources/installosxpkg_postflight
 
 You may put the toolset anywhere you'd like, but keep the Resources folder and its contents in the same directory as `createOSXinstallPkg`.
 
@@ -33,39 +33,38 @@ You'll also need an installation source for OS X: a copy of the "Install Mac OS 
 Finally, and most importantly, you'll need the rights to install OS X on the machines you manage. Just because this tool allows you to create an OS X installation package does _not_ mean it is legal for your organization to install it on all your Macs.
 
 
-### How to use it
+#### How to use it
 
-------------------
 You must run createOSXinstallPkg with root privileges.
 
 ```bash
-    sudo ./createOSXinstallPkg --source /path/to/Install\ OS\ X\ Mountain\ Lion.app
+sudo ./createOSXinstallPkg --source /path/to/Install\ OS\ X\ Mountain\ Lion.app
 ```
 
 This creates an installation package in the current directory named InstallOSX_[version]_[build].pkg, where "version" and "build" are the version and build numbers of the OS X version that will be installed.
 
 ```bash
-    sudo ./createOSXinstallPkg --source /path/to/Install\ OS\ X\ Mountain\ Lion.app --output /path/to/some/directory/
+sudo ./createOSXinstallPkg --source /path/to/Install\ OS\ X\ Mountain\ Lion.app --output /path/to/some/directory/
 
-    sudo ./createOSXinstallPkg --source /path/to/Install\ OS\ X\ Mountain\ Lion.app --output /path/to/output.pkg
+sudo ./createOSXinstallPkg --source /path/to/Install\ OS\ X\ Mountain\ Lion.app --output /path/to/output.pkg
 ```
 
 Adding the --output option allows you to specify an alternate location and/or name for the output package.
 
 ```bash
-    sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --pkg /path/to/LocalAdmin.pkg --pkg /path/to/DisableSetupAssistant.pkg
+sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --pkg /path/to/LocalAdmin.pkg --pkg /path/to/DisableSetupAssistant.pkg
 ```
 
 The ``--pkg`` option allows you to add one or more packages to be installed after the OS is installed. You may specify multiple packages. They will be installed in the order given at the command line.
 
 ```bash
-    sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --identifier 'com.example.installosx.pkg'
+sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --identifier 'com.example.installosx.pkg'
 ```
 
 The ``--identifier`` option allows you to change the package identifier, which is by default ``com.googlecode.munki.installlion.pkg`` or ``com.googlecode.munki.installmountainlion.pkg``
 
 ```bash
-    sudo ./createOSXinstallPkg --plist /path/to/xml.plist
+sudo ./createOSXinstallPkg --plist /path/to/xml.plist
 ```
 
 Options to createOSXinstallPkg can be stored in a plist file. This allows you to save the "ingredients" and "recipe" for a package for future reuse.
@@ -73,33 +72,31 @@ Options to createOSXinstallPkg can be stored in a plist file. This allows you to
 Example plist:
 
 ```xml
-	<?xml version="1.0" encoding="UTF-8"?>
-	<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN"  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-	<plist version="1.0">
-	<dict>
-	    <key>Source</key>
-	    <string>/Volumes/Data/Applications/Install OS X Mountain Lion.app</string>
-	    <key>Output</key>
-	    <string>/Volumes/Data/OSX_Install_Packages</string>
-	    <key>Packages</key>
-	    <array>
-	        <string>/Volumes/Data/Packages/LocalAdminAcct.pkg</string>
-	        <string>/Volumes/Data/Packages/DisableSetupAssistant.pkg</string>
-	        <string>/Volumes/Data/Packages/munkitools-0.8.3.1610.0.mpkg</string>
-	        <string>/Volumes/Data/Packages/munki_kickstart.pkg</string>
-	    </array>
-	    <key>Identifier</key>
-	    <string>com.example.installmountainlion.pkg</string>
-	</dict>
-	</plist>
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN"  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Source</key>
+    <string>/Volumes/Data/Applications/Install OS X Mountain Lion.app</string>
+    <key>Output</key>
+    <string>/Volumes/Data/OSX_Install_Packages</string>
+    <key>Packages</key>
+    <array>
+        <string>/Volumes/Data/Packages/LocalAdminAcct.pkg</string>
+        <string>/Volumes/Data/Packages/DisableSetupAssistant.pkg</string>
+        <string>/Volumes/Data/Packages/munkitools-0.8.3.1610.0.mpkg</string>
+        <string>/Volumes/Data/Packages/munki_kickstart.pkg</string>
+    </array>
+    <key>Identifier</key>
+    <string>com.example.installmountainlion.pkg</string>
+</dict>
+</plist>
 ```
 
 If an option is specified in the plist and also explicitly at the command-line, the command-line "wins". (Note this means also that since multiple packages can be specified, that packages in a plist and packages at the command-line are not merged; the packages given at the command-line are the only packages used.)
 
+#### How it works
 
-### How it works
-
-------------------
 The package generated by `createOSXinstallPkg` is a 'payload-free' package -- that is, it does not install anything from the traditional Archive.pax.gz payload found in most packages. Instead, the real work is done as a package postflight script located at `[PACKAGE](version]_[build].pkg`,)/Contents/Resources/postflight`.
 
 The postflight script performs the same actions that the GUI "Install Mac OS X Lion", "Install OS X Mountain Lion", or "Install OS X Mavericks" application does when you choose to install OS X.
@@ -124,9 +121,8 @@ The next step would be to reboot, but the postflight script does not do this; it
 Upon reboot, the machine boots and runs the OS X Installer just as if you had run the "Install Mac OS X Lion", "Install OS X Mountain Lion", or "Install OS X Mavericks" application manually. It creates or updates a "Recovery HD" partition and installs OS X on the target volume, displaying the OS X Installer GUI. When installation is complete, the machine reboots a second time, this time booting from the new OS X installation.
 
 
-### Preinstall checks
+#### Preinstall checks
 
------------------------
 A "Distribution" file, located at ``[PACKAGE]/Contents/distribution.dist`` controls the InstallCheck and VolumeCheck logic.
 
 `createOSXinstallPkg` copies InstallCheck and VolumeCheck logic from the OSInstall.mpkg found in the Install.app or InstallESD.dmg. This means that the resulting package will use the same logic as Apple when deciding if a machine/volume is a valid install destination. (One exception -- `createOSXinstallPkg` disables the check for command-line installs; without disabling this check you would not be able to install Lion, Mountain Lion, or Mavericks using Munki, Apple Remote Desktop or any other mechanism that uses the command-line `/usr/sbin/installer`.)
@@ -134,15 +130,13 @@ A "Distribution" file, located at ``[PACKAGE]/Contents/distribution.dist`` contr
 The `distribution.dist` declares the install size is 8388608 KB (8 `*` 1024 `*` 1024 KB, or 8GB), which should prevent attempted installation on volumes with less than 8GB free space. You can edit this number if you'd like.
 
 
-### Customizing the install
+#### Customizing the install
 
------------------------------
 *Installer choice changes*
 
 You'll find a `MacOSXInstaller.choiceChanges` file at `[PACKAGE]/Contents/Resources/Mac OS X Install Data/MacOSXInstaller.choiceChanges`
 
 See `man installer` for more info on ChoiceChangesXML files.
-
 
 **Additional packages**
 
@@ -151,11 +145,10 @@ The most likely customization you will want to do is to add additional packages 
 Additional packages are added to the InstallOSX.pkg by using the `--pkg` option to `createOSXinstallPkg`:
 
 ```bash
-    sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --pkg /path/to/LocalAdmin.pkg --pkg /path/to/DisableSetupAssistant.pkg
+sudo ./createOSXinstallPkg --source /path/to/Install\ Mac\ OS\ X\ Lion.app --pkg /path/to/LocalAdmin.pkg --pkg /path/to/DisableSetupAssistant.pkg
 ```
 
 You can specify multiple packages. They will be installed in the order given.
-
 
 **Notes on additional packages**
 
@@ -169,7 +162,6 @@ An additional limitation: the InstallESD.dmg volume has a limited amount of free
 
 The best approach for additional packages is to add only what is necessary to boot the machine and connect it to your software deployment system -- Munki, Casper, Absolute Manage, etc, and let the software deployment system take over and install everything else once the machine is booted into a full OS.
 
-
 **Note on installing OS X on FileVault-encrypted volumes**
 
 Installing Lion or Mountain Lion requires a reboot after the install is set up, but before the actual OS X Installer runs. When installing to a FileVault-encrypted volume, after the initial reboot, the pre-boot unlock screen appears. Someone will have to manually unlock the FileVault-encrypted volume before the actual OS X installation can occur.
@@ -177,7 +169,6 @@ Installing Lion or Mountain Lion requires a reboot after the install is set up, 
 
 ### pkginfo notes
 
---------------------------
 The receipt left behind by a `createOSXinstallPkg`-generated package may not be useful if you also want to detect that the OS has been upgraded/installed by other means.
 
 (In other words: if you were to add an "InstallMountainLion" package to the managed_installs for a certain machine, but that machine already had Mountain Lion, installed some other way, Munki would fail to find the receipt and attempt to install Mountain Lion anyway.)
@@ -189,41 +180,41 @@ Here is what I've been using successfully:
 **Lion:**
 
 ```xml    
-    	<key>receipts</key>
-    	<array>
-    		<dict>
-    			<key>packageid</key>
-    			<string>com.apple.pkg.BaseSystemBinaries</string>
-    			<key>version</key>
-    			<string>10.7.0.1.1.1306847324</string>
-    		</dict>
-    	</array>
+<key>receipts</key>
+<array>
+    <dict>
+        <key>packageid</key>
+    	<string>com.apple.pkg.BaseSystemBinaries</string>
+    	<key>version</key>
+    	<string>10.7.0.1.1.1306847324</string>
+    </dict>
+</array>
 ```
 
 **Mountain Lion:**
 
 ```xml    
-    	<key>receipts</key>
-    	<array>
-    		<dict>
-    			<key>packageid</key>
-    			<string>com.apple.pkg.BaseSystemBinaries</string>
-    			<key>version</key>
-    			<string>10.8.0.1.1.1306847324</string>
-    		</dict>
-    	</array>
+<key>receipts</key>
+<array>
+    <dict>
+        <key>packageid</key>
+        <string>com.apple.pkg.BaseSystemBinaries</string>
+        <key>version</key>
+        <string>10.8.0.1.1.1306847324</string>
+    </dict>
+</array>
 ```
 
 **Mavericks:**
 
 ```xml    
-	<key>receipts</key> 
-	<array>
-		<dict>
-			<key>packageid</key> 
-			<string>com.apple.pkg.BaseSystemBinaries?</string>
-			<key>version</key>
-			<string>10.9.0.1.1.1306847324</string>
-		</dict>
-	</array>
+<key>receipts</key> 
+<array>
+    <dict>
+        <key>packageid</key> 
+        <string>com.apple.pkg.BaseSystemBinaries?</string>
+        <key>version</key>
+        <string>10.9.0.1.1.1306847324</string>
+    </dict>
+</array>
 ```
