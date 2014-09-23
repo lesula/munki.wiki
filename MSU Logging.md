@@ -1,6 +1,6 @@
-# Logging user actions in Managed Software Update GUI.
+_Logging user actions in Managed Software Update GUI_
 
-# Introduction
+### Introduction
 
 One can enable exact logging of user actions in the Managed Software Update (MSU) GUI app. This can help to verify that various events within the GUI are occuring, e.g. 
 
@@ -11,13 +11,13 @@ One can enable exact logging of user actions in the Managed Software Update (MSU
 
 With MSU logging the Munki admin can determine these facts.
 
-# Enable Logging
+### Enable Logging
 
 By default logs are disabled. To enable MSU logging, set the key MSULogEnabled to True in [ManagedInstalls.plist](configuration) on Munki clients:
 
   {{{defaults write /Library/Preferences/ManagedInstalls MSULogEnabled -bool TRUE}}}
 
-# Log Location and Format
+### Log Location and Format
 
 Logs are written to the directory:
 
@@ -34,7 +34,7 @@ e.g.
 
 Note that log files are opened, written to, and closed upon each single log event write, even during one MSU application instance. Therefore external third party tools to roll or process logs should not have much problem with dangling open files, etc.
 
-# Log Event Properties
+### Log Event Properties
 
 Each log event has 4-5 properties:
 - Timestamp at which the item was written
@@ -46,7 +46,7 @@ Each log event has 4-5 properties:
 The following table describes source/event pairs in more detail:
 
 <table>
-  <tr><td>**source**</td><td>**event**</td><td>**desc**</td><td>**Description**</td></tr>
+  <tr><th>source</th><th>event</th><th>desc</th><th>Description</th></tr>
   <tr><td>MSU</td><td>launched</td><td></td><td>MSU launched and presented the initial GUI window to interact with the user.</td></tr>
   <tr><td>MSU</td><td>exit_munkistatus</td><td></td><td>This MSU instance launched only to present a status window, and now it is exiting.</td></tr>
   <tr><td>MSU</td><td>exit_installwithnologout</td><td></td><td>MSU is now exiting after being told to install without logout.</td></tr>
@@ -64,7 +64,7 @@ The following table describes source/event pairs in more detail:
   <tr><td>user</td><td>view_optional_software</td><td></td><td>User clicked the View Optional Software button.</td></tr>
 </table>
 
-# Log Growth Behavior
+### Log Growth Behavior
 
 Once logs are enabled, the logs will be written to at any point where the MSU GUI generates an event. It is up to the Munki admin to process these logs in some way, and also to roll them away and/or clean them up. 
 
