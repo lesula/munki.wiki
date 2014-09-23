@@ -1,8 +1,8 @@
-# Introduction
+### Introduction
 
 munki requires all bundle-style packages to be encapsulated in a disk image. This has the effect of converting a bundle-style package, which is actually a special type of folder containing additional folders and files, into a single compressed file. This makes uploading and downloading such a package from a web server much more convenient and compatible with a wider range of web servers. This document explains how to "wrap" a bundle-style package into a disk image.
 
-# Summary
+### Summary
 
 `munkiimport` will wrap bundle-style packages and metapackages and applications in disk images for you. You generally need not do anything other than:
 
@@ -10,13 +10,13 @@ munki requires all bundle-style packages to be encapsulated in a disk image. Thi
 
 Read on for more detail.
 
-# Details
+### Details
 
-### What is a bundle package?
+#### What is a bundle package?
 
 Since the release of Mac OS X 10.5 (Leopard), there have been two major formats for Apple Installer packages. Leopard introduced a new "flat" style of package, where the package is a single file. But prior to Leopard, all packages were "bundle-style" packages, consisting of a directory of files and folders. This style of package still works in Leopard and Snow Leopard, and is required for use with Tiger and earlier OSes, so it is still the most common style of package to be found.
 
-### Identifying a bundle package
+#### Identifying a bundle package
 
 **How can you tell if a given package is a "bundle-style" package?**
 
@@ -28,10 +28,10 @@ Since the release of Mac OS X 10.5 (Leopard), there have been two major formats 
 
 - Then wrap it in a disk image anyway. Bundle-style packages must be wrapped in a disk image file. Flat packages are not required to be encapsulated in a disk image, but will work fine if they are in a disk image.
 
-### Wrapping it up
+#### Wrapping it up
+
+- `/usr/local/munki/munkiimport` will automatically convert items to diskimages as needed. This is the recommended method to create disk images for use with Munki.
 
 - From the Finder: drag the package onto the Disk Utility application located in /Applications/Utilities. Disk Utility will launch and prompt you for a location and name to save the disk image. Be certain to create a read-only disk image, or you will get checksum hash errors when Munki tries to download your disk image.
 
 - From the command-line: `sudo hdiutil create -srcfolder /path/to/some.pkg /path/to/some.dmg` -- I recommend running this with `sudo` to avoid permissions issues.
-
-- `/usr/local/munki/munkiimport` will automatically convert items to diskimages as needed. This is the recommended method to create disk images for use with Munki.
