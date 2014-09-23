@@ -1,6 +1,32 @@
 ### Deploying Xcode with Munki
 
-### Xcode 4.3 and later
+#### Xcode 6
+
+_No documentation available yet._
+
+#### Xcode 5
+
+I recommend you get a Mac Developer membership and use the version of Xcode available on the Developer site; this avoids having to deal with the App Store challenges. If you use the App Store version, see [[App Store Apps]] for some advice.
+
+I've had good success with using `munkiimport` to import the Xcode 5 disk image, and then adding the following postinstall_script to the pkginfo:
+
+```xml
+	<key>postinstall_script</key>
+	<string>#!/bin/sh
+# make sure all users on this machine are members of the _developer group
+/usr/sbin/dseditgroup -o edit -a everyone -t group _developer
+# enable developer mode
+/usr/sbin/DevToolsSecurity -enable
+# accept Xcode license
+/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -license accept
+# install embedded packages
+for PKG in `/bin/ls /Applications/Xcode.app/Contents/Resources/Packages/*.pkg` ; do
+    /usr/sbin/installer -pkg "$PKG" -target /
+done
+    </string>
+```
+
+Depending on your exact needs, you may need to modify this script and/or perform additional tasks.
 
 #### Xcode 4.5
 
@@ -51,7 +77,7 @@ You may also want to download and import the Command Line tools and Auxiliary To
 
 In order to properly remove the Command Line Xcode tools, you should be using version 0.8.2 of the Munki tools when importing the Command Line Xcode tools package.
 
-### Pre-Xcode 4.3
+#### Pre-Xcode 4.3
 
 The receipts left on disk after installing versions of Xcode prior to 4.3 do not match the receipt info declared within the Xcode metapackage distribution file, so you will need to add an "installs" key to prevent Munki from attempting to reinstall Xcode repeatedly. You may also want to add minimum_os_version and/or maximum_os_version keys to prevent attempted installs on the wrong OS versions. Some examples:
 
@@ -125,7 +151,7 @@ The receipts left on disk after installing versions of Xcode prior to 4.3 do not
     	<string>10.6.6</string>
 ```    
 
-### Uninstalling Xcode
+### Uninstalling Xcode (pre-App Store versions of Xcode)
 
 Since the package receipt info for Xcode is not useful, it can't be used for uninstalls, either. Fortunately, Apple has provided an uninstall script that Munki can use:
 
@@ -134,7 +160,7 @@ Since the package receipt info for Xcode is not useful, it can't be used for uni
     	<string>/Developer/Library/uninstall-devtools</string>
 ```
 
-### More XCode 4 for Lion notes
+#### More XCode 4 for Lion notes
 
 Now that Xcode 4 is a free download from the Mac App Store, I wanted to be able to use munki to distribute it (as an optional install) to Lion machines. Here's what I did:
 
@@ -142,7 +168,7 @@ Now that Xcode 4 is a free download from the Mac App Store, I wanted to be able 
 1. Control-clicked the "Install Xcode.app" and chose "Show Package Contents".
 1. Navigated to the Resources directory, in which I found an Xcode.mpkg and a Packages subdirectory.
 1. Copied the Xcode.mpkg and a Packages subdirectory to a new directory named Xcode4.2.1.
-1. Used !DiskUtility to make a disk image of the Xcode4.2.1 directory. (Be sure when making a disk image that you choose to make a read-only or compressed disk image. Read-write disk images will cause "Hash value integrity check" errors unless Munki's !PackageVerificationMode is set to 'none' or the installer_item_hash is removed from the pkginfo (neither change is recommended).
+1. Used DiskUtility to make a disk image of the Xcode4.2.1 directory. (Be sure when making a disk image that you choose to make a read-only or compressed disk image. Read-write disk images will cause "Hash value integrity check" errors unless Munki's PackageVerificationMode is set to 'none' or the installer_item_hash is removed from the pkginfo (neither change is recommended).
 1. Used munkiimport to import it into my munki repo.
 1. Changed minimum_os_version to `<string>10.7.2</string>`.
 1. Added an "installs" item for /Developer/Applications/Xcode.app as described above.
