@@ -1,10 +1,5 @@
 _Documentation on munki:// links_
 
-### Introduction
-
-Using munki:// links
-
-
 ### Details
 
 Managed Software Center supports a custom protocol: munki://
