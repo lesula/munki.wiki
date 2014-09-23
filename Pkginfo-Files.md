@@ -1,6 +1,6 @@
 _Details on the format of pkginfo files_
 
-## Introduction
+### Introduction
 
 Much (most?) of the stuff munki can do is because of the package metadata made available through the catalogs, which are in turn made from data in pkginfo files.  Pkginfo files can be generated with the tool, though they are more commonly created as a side-effect of running [[munkiimport|munkiimport]]. 
 
@@ -11,98 +11,23 @@ Though some of the information in a pkginfo file can be gleaned from the package
 See [[Supported Pkginfo Keys]] for an exhaustive list of valid pkginfo keys.
 
 
-## Details
+### Details
 
 Here's an example pkginfo file:
 
 ```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
-    <dict>
-    	<key>name</key>
-    	<string>ServerAdministrationSoftware</string>
-    	<key>version</key>
-    	<string>10.5.5</string>
-    	<key>description</key>
-    	<string>Administration tools for OS X Server</string>
-    	<key>display_name</key>
-    	<string>Server Administration Software</string>
-    	<key>installs</key>
-    	<array>
-    		<dict>
-    			<key>type</key>
-    			<string>application</string>
-    			<key>path</key>
-    			<string>/Applications/Server/Server Admin.app</string>
-    			<key>CFBundleIdentifier</key>
-    			<string>com.apple.ServerAdmin</string>
-    			<key>CFBundleName</key>
-    			<string>Server Admin</string>
-    			<key>CFBundleShortVersionString</key>
-    			<string>10.5.3</string>
-    		</dict>
-    		<dict>
-    			<key>type</key>
-    			<string>application</string>
-    			<key>path</key>
-    			<string>/Applications/Server/Workgroup Manager.app</string>
-    			<key>CFBundleIdentifier</key>
-    			<string>com.apple.WorkgroupManager</string>
-    			<key>CFBundleName</key>
-    			<string>Workgroup Manager</string>
-    			<key>CFBundleShortVersionString</key>
-    			<string>10.5.5</string>
-    		</dict>
-    	</array>
-    	<key>receipts</key>
-    	<array>
-    		<dict>
-    			<key>packageid</key>
-    			<string>com.apple.pkg.ServerAdminTools</string>
-    			<key>version</key>
-    			<string>10.5.3.0</string>
-    		</dict>
-    		<dict>
-    			<key>packageid</key>
-    			<string>com.apple.pkg.ServerSetup</string>
-    			<key>version</key>
-    			<string>10.5.3.0</string>
-    		</dict>
-    	</array>
-    	<key>minimum_os_version</key>
-    	<string>10.5.0</string>
-    	<key>installer_item_location</key>
-    	<string>apps/ServerAdminToold1055.dmg</string>
-    	<key>uninstallable</key>
-    	<true/>
-    	<key>uninstall_method</key>
-    	<string>removepackages</string>
-    </dict>
-    </plist>
-```
-
-Let's tear it apart:
-
-## Basic keys
-
-```xml
-    <dict>
-    	<key>name</key>
-    	<string>ServerAdministrationSoftware</string>
-    	<key>version</key>
-    	<string>10.5.5</string>
-    	<key>description</key>
-    	<string>Administration tools for OS X Server</string>
-    	<key>display_name</key>
-    	<string>Server Administration Software</string>
-```
-
-*name*, *version*, and *description* should be easy to understand.  *display_name* is an optional key, used to provide a "pretty" display name in the ManagedSoftwareUpdate app.
-
-## installs array
-
-```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>name</key>
+    <string>ServerAdministrationSoftware</string>
+    <key>version</key>
+    <string>10.5.5</string>
+    <key>description</key>
+    <string>Administration tools for OS X Server</string>
+    <key>display_name</key>
+    <string>Server Administration Software</string>
     <key>installs</key>
     <array>
         <dict>
@@ -118,18 +43,93 @@ Let's tear it apart:
             <string>10.5.3</string>
         </dict>
         <dict>
-             <key>type</key>
-             <string>application</string>
-             <key>path</key>
-             <string>/Applications/Server/Workgroup Manager.app</string>
-             <key>CFBundleIdentifier</key>
-             <string>com.apple.WorkgroupManager</string>
-             <key>CFBundleName</key>
-             <string>Workgroup Manager</string>
-             <key>CFBundleShortVersionString</key>
-             <string>10.5.5</string>
-         </dict>
+            <key>type</key>
+            <string>application</string>
+            <key>path</key>
+            <string>/Applications/Server/Workgroup Manager.app</string>
+            <key>CFBundleIdentifier</key>
+            <string>com.apple.WorkgroupManager</string>
+            <key>CFBundleName</key>
+            <string>Workgroup Manager</string>
+            <key>CFBundleShortVersionString</key>
+            <string>10.5.5</string>
+        </dict>
     </array>
+    <key>receipts</key>
+    <array>
+        <dict>
+            <key>packageid</key>
+            <string>com.apple.pkg.ServerAdminTools</string>
+            <key>version</key>
+            <string>10.5.3.0</string>
+        </dict>
+        <dict>
+            <key>packageid</key>
+            <string>com.apple.pkg.ServerSetup</string>
+            <key>version</key>
+            <string>10.5.3.0</string>
+        </dict>
+    </array>
+    <key>minimum_os_version</key>
+    <string>10.5.0</string>
+    <key>installer_item_location</key>
+    <string>apps/ServerAdminToold1055.dmg</string>
+    <key>uninstallable</key>
+    <true/>
+    <key>uninstall_method</key>
+    <string>removepackages</string>
+</dict>
+</plist>
+```
+
+Let's tear it apart:
+
+## Basic keys
+
+```xml
+<dict>
+    <key>name</key>
+    <string>ServerAdministrationSoftware</string>
+    <key>version</key>
+    <string>10.5.5</string>
+    <key>description</key>
+    <string>Administration tools for OS X Server</string>
+    <key>display_name</key>
+    <string>Server Administration Software</string>
+```
+
+*name*, *version*, and *description* should be easy to understand.  *display_name* is an optional key, used to provide a "pretty" display name in the ManagedSoftwareUpdate app.
+
+## installs array
+
+```xml
+<key>installs</key>
+<array>
+    <dict>
+        <key>type</key>
+        <string>application</string>
+        <key>path</key>
+        <string>/Applications/Server/Server Admin.app</string>
+        <key>CFBundleIdentifier</key>
+        <string>com.apple.ServerAdmin</string>
+        <key>CFBundleName</key>
+        <string>Server Admin</string>
+        <key>CFBundleShortVersionString</key>
+        <string>10.5.3</string>
+    </dict>
+    <dict>
+         <key>type</key>
+         <string>application</string>
+         <key>path</key>
+         <string>/Applications/Server/Workgroup Manager.app</string>
+         <key>CFBundleIdentifier</key>
+         <string>com.apple.WorkgroupManager</string>
+         <key>CFBundleName</key>
+         <string>Workgroup Manager</string>
+         <key>CFBundleShortVersionString</key>
+         <string>10.5.5</string>
+     </dict>
+</array>
 ```
 
 The (optional) *installs* key is interesting.  This must be created by the administrator.  It is a list of dictionaries; each dictionary item describes something that is installed by the installation package.  Currently supported items:
@@ -137,20 +137,20 @@ The (optional) *installs* key is interesting.  This must be created by the admin
 ### installs array item: application
 
 ```xml
-        <dict>
-            <key>type</key>
-            <string>application</string>
-            <key>path</key>
-            <string>/Applications/Server/Workgroup Manager.app</string>
-            <key>CFBundleName</key>
-            <string>Workgroup Manager</string>
-            <key>CFBundleIdentifier</key>
-            <string>com.apple.WorkgroupManager</string>
-            <key>CFBundleShortVersionString</key>
-            <string>10.5.5</string>
-            <key>minimum_update_version</key>
-            <string>1.0</string>
-        </dict>
+<dict>
+    <key>type</key>
+    <string>application</string>
+    <key>path</key>
+    <string>/Applications/Server/Workgroup Manager.app</string>
+    <key>CFBundleName</key>
+    <string>Workgroup Manager</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.apple.WorkgroupManager</string>
+    <key>CFBundleShortVersionString</key>
+    <string>10.5.5</string>
+    <key>minimum_update_version</key>
+    <string>1.0</string>
+</dict>
 ```
 
 First, installcheck looks for the application at the specified path. If it doesn't find it there, system_profiler is used to look for an application matching the CFBundleName or CFBundleIdentifier. Once found, the application's version is compared to CFBundleShortVersionString.  All of these values can be found in an application's Contents/Info.plist.  
@@ -160,16 +160,16 @@ If (optional) *minimum_update_version* is supplied, only installed versions of t
 ### installs array item: bundle
 
 ```xml
-        <dict>
-            <key>type</key>
-    	    <string>bundle</string>
-    	    <key>path</key>
-    	    <string>/Applications/Server/Server Assistant.app/Contents/Plug-ins/BackupServer.bundle</string>
-    	    <key>CFBundleShortVersionString</key>
-    	    <string>10.5.1</string>
-            <key>minimum_update_version</key>
-            <string>1.0</string>
-        </dict>
+<dict>
+    <key>type</key>
+    <string>bundle</string>
+    <key>path</key>
+    <string>/Applications/Server/Server Assistant.app/Contents/Plug-ins/BackupServer.bundle</string>
+    <key>CFBundleShortVersionString</key>
+    <string>10.5.1</string>
+    <key>minimum_update_version</key>
+    <string>1.0</string>
+</dict>
 ```
 
 A more generic bundle comparison, this time found by path.  If the *bundle* is found at the given path, the CFBundleShortVersionString is compared with the CFBundleShortVersionString in *bundle's* Contents/Info.plist.
