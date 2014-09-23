@@ -1,8 +1,8 @@
-# Introduction
+### Introduction
 
 An overview of deploying Mac App Store applications using Munki.
 
-# Details
+### Details
 
 This is technical advice, not legal advice. Make sure you are complying with vendor agreements and have purchased the appropriate number of licenses for the software you wish to deploy.
 
@@ -30,4 +30,4 @@ http://www.apple.com/education/it/vpp/
 
 
 **Q: How do I know if an application does App Store receipt validation?**<br>
-**A:** I don't know how to tell in advance. You'll know when you try to deploy it and it asked for authorization and refuses to run on deployed machines!
+**A:** I don't know how to tell in advance. You'll know when you try to deploy it and it asks for authorization and refuses to run on deployed machines!
