@@ -1,8 +1,18 @@
-##Munki and Office 2011 updates
+_Munki and Office 2011 updates_
+
+### Introduction
 
 Like Office 2008, Office 2011 must be updated by installing additional update packages, some of which require previous updates to be installed. See MunkiAndOffice2008 to understand how to use update_for and requires to cause the correct updates to be installed in the correct order. The concepts are the same for Office 2011.
 
-###Office 2011 14.1.2 and 14.1.3 Updates
+### Current Recommendation
+
+Use [AutoPkg](http://autopkg.github.io/autopkg/).
+
+The MSOffice2011Updates.munki recipe finds the latest Office 2011 update, downloads it, extracts the embedded package, and imports it into your Munki repo.
+
+### Additional notes
+
+####Office 2011 14.1.2 and 14.1.3 Updates
 
 Office 2011 updates typically work with little modification as downloaded from Microsoft.  Unfortunately, the Office 14.1.2 update brought a new issue where it will hang while trying to install at the login window. This same issue affects the Office 2011 14.1.3 update as well; the workaround is the same.
 
@@ -55,11 +65,11 @@ The corresponding package in the 14.1.4 update has a new preflight script:
     /usr/bin/su "${USERNAME}" -c "\"${QUIT_APPS_PATH}\" $MODE"
 ```
 
-Some brief testing shows that the modified !QuitApps binary, when run as root with a COMMAND_LINE_INSTALLATION parameter, causes open web browsers and Office apps to be quit without warning. This makes the installation of the update more effective, but isn't great user experience if you are doing this while a GUI user is logged in.
+Some brief testing shows that the modified QuitApps binary, when run as root with a COMMAND_LINE_INSTALLATION parameter, causes open web browsers and Office apps to be quit without warning. This makes the installation of the update more effective, but isn't great user experience if you are doing this while a GUI user is logged in.
 
 Therefore, if you deploy this update with Munki, I'd recommend either marking it as requiring a logout, or adding a blocking_applications key with a list of all the applications that !QuitApps might quit.
 
-"What are those apps?" you might ask. !QuitApps.app/Contents/Resources/MSApplicationSignatures.plist seems to contain that list:
+"What are those apps?" you might ask. QuitApps.app/Contents/Resources/MSApplicationSignatures.plist seems to contain that list:
 
 ```xml
     <string>Alerts Daemon</string>
@@ -119,7 +129,7 @@ Therefore, if you deploy this update with Munki, I'd recommend either marking it
     <string>Microsoft SkyDrive Setup</string>
 ```
 
-It's a bad idea to put applications that have no UI into the blocking_applications list, since users have no way to quit them directly; besides, !QuitApps will quit them if needed. So I'd suggest pruning this list to something like:
+It's a bad idea to put applications that have no UI into the blocking_applications list, since users have no way to quit them directly; besides, QuitApps will quit them if needed. So I'd suggest pruning this list to something like:
 
 ```xml
     <string>MSN Messenger</string>
