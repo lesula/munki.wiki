@@ -1,11 +1,9 @@
-# How to upgrade to Munki 2
-
-# Introduction
+### Introduction
 
 Upgrading to Munki 2 is easy. You don't have to make any changes on your server if you don't want to.
 Later, if you add Munki 2-specific data to your Munki server, any clients running Munki 1 will simply ignore the extra data. Munki (1) and Munki 2 clients can co-exist and use the same server.
 
-# Details
+### Details
 
 - Start by upgrading a few clients with the Munki 2 tools. See here https://munkibuilds.org for the latest versions.
 - Munki (1) can install the Munki 2 tools. Just import them as you would previous versions of Munki.
