@@ -1,10 +1,10 @@
 _Notes on using munki with the Adobe CS4 apps_
 
-# Introduction
+### Introduction
 
 Notes and examples on how to use munki to install Adobe CS4 apps without repackaging into Apple installer format.
 
-# Details
+### Details
 
 Using munki with Adobe installer packages requires release 0.4.3 or later of the munki tools.
 
@@ -12,7 +12,7 @@ This is not meant to be a tutorial on the Adobe CS4 Deployment Toolkit; see Adob
 
 Note that an Adobe deployment 'package' is really closer to an Installer ChoiceChangesXML file, or an !InstallShield "answer file", in that it tells the installer what to do in an unattended install. You still need to provide the actual installation payloads. Adobe suggests hosting these on an AFP server, or pre-copying them to the target machine. But for use with munki, you'll want to wrap up the deployment package/packages and the installation payloads into a single disk image.
 
-## Installing and Uninstalling Adobe CS4 apps
+#### Installing and Uninstalling Adobe CS4 apps
 
 - Use the CS4 Deployment Toolkit to create your deployment 'package':
   - Output is:
@@ -63,7 +63,7 @@ Note that an Adobe deployment 'package' is really closer to an Installer ChoiceC
   - munki needs these "installs" items since Adobe "packages" don't leave receipts like standard Apple packages.
 - Treat like any other packages managed with munki.
 
-## Deploying CS4 updates
+#### Deploying CS4 updates
 
 - Download the update from Adobe's web site.  This should be a DMG containing a Setup.app that does the actual update install.
 - Upload the DMG to your munki server.
@@ -73,7 +73,7 @@ Note that an Adobe deployment 'package' is really closer to an Installer ChoiceC
   - You'll almost certainly need to add "update_for" items as well so munki knows what items can be updated with this updater.
 - Treat like any other packages managed with munki.
 
-## Other resources
+#### Other resources
 
 Get the CS4 Deployment Toolkit and related documentation here:
 
