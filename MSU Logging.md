@@ -15,22 +15,24 @@ With MSU logging the Munki admin can determine these facts.
 
 By default logs are disabled. To enable MSU logging, set the key MSULogEnabled to True in [ManagedInstalls.plist](configuration) on Munki clients:
 
-  {{{defaults write /Library/Preferences/ManagedInstalls MSULogEnabled -bool TRUE}}}
+```
+defaults write /Library/Preferences/ManagedInstalls MSULogEnabled -bool TRUE
+```
 
 ### Log Location and Format
 
 Logs are written to the directory:
 
- {{{/Users/Shared/.com.googlecode.munki.ManagedSoftwareUpdate.logs/}}}
+`/Users/Shared/.com.googlecode.munki.ManagedSoftwareUpdate.logs/`
 
 Multiple log files may exist in this directory. Each user who runs MSU will have 1 or more log files written.  By default the log filename will be "*username*.log", however if permissions problems occur additional log files will be written with random suffixes. This is done to avoid potential security problems due to the global writable nature of /Users/Shared/.
 
 The log file consists of one text representation of a log event after another, separated by newlines.
 
-  {{{float_timestamp INFO username : @@source:event@@ description}}}
+  `float_timestamp INFO username : @@source:event@@ description`
 
 e.g.
-  {{{1300743459.788060 INFO user : @@MSU:appleupdates@@}}}
+  `1300743459.788060 INFO user : @@MSU:appleupdates@@`
 
 Note that log files are opened, written to, and closed upon each single log event write, even during one MSU application instance. Therefore external third party tools to roll or process logs should not have much problem with dangling open files, etc.
 
