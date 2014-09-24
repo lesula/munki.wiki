@@ -142,7 +142,7 @@ You'll still need either use requires/update_for relationships to ensure all the
 
 #### Easiest approach
 
-The easiest approach is to use AutoPkg: https://github.com/atuopkg/autopkg
+The easiest approach is to use AutoPkg: https://github.com/autopkg/autopkg
 
 Once you've installed the Munkitools recipes you can simply do
 
