@@ -55,7 +55,7 @@ See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-
 **A**: Most likely the disk image containing Foo-1.0 is a read/write disk image. Possible solutions:
 - Convert the disk image to read-only and reimport the item.
 - Recreate the disk image as read-only and reimport the item.
-- Configure Munki to not verify package checksums (not recommended). See the PackageVerificationMode key in https://github.com/munki/munki/wiki/Configuration.
+- Configure Munki to not verify package checksums (not recommended). See the PackageVerificationMode key in https://github.com/munki/munki/wiki/Preferences.
 
 ##### Q: I keep seeing warnings like _WARNING: Could not process item Office2011_update-14.4.2 for update. No pkginfo found in catalogs: production_, yet there is definitely an item named "Office2011_update-14.4.2" in the production catalog. What is happening?
 
