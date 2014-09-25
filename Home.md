@@ -13,13 +13,13 @@ See [[Demonstration Setup]] for a walk-through of setting up a functional Munki 
 
 ##### Python
 
-The Munki client and admin tools requires Python 2.5 or higher with Objective-C Python bindings, which is included by default in Mac OS X. Munki is supported on Leopard through Mavericks. The upcoming Munki 2 will drop support for Leopard. 
+Munki requires Python 2.5 or higher with Objective-C Python bindings, which is included by default in Mac OS X. Munki 1.x is supported on Leopard through Mavericks. Munki 2 drops support for Leopard, and is expected to support OS X 10.10 Yosemite.
 
 To see how to report cases where Python dependencies are broken, see [[Report Broken Client]].
 
 ##### Web server
 
-A basic Munki server is simply a web server. You do not need the munki tools installed on the server.  You can set up a Munki server on any platform that supports a web server. You can use OS X client, OS X Server, Linux, Windows or even a NAS appliance as a Munki server.  You are simply setting up a filesystem on a web server for clients to access.
+A basic Munki server is simply a web server. You do not need the Munki tools installed on the server.  You can set up a Munki server on any platform that supports a web server. You can use OS X client, OS X Server, Linux, Windows or even a NAS appliance as a Munki server.  You are simply setting up a filesystem on a web server for clients to access.
 
 ##### A machine to administer your Munki server (Mac OS X 10.5+)
 
