@@ -229,7 +229,7 @@ The labour of setting up your secure web site is about to pay off. Configuring a
 - Configuration
 	
 1. Install the Munki Package
-  - You can download the latest Munki Mac OS X installer package [here](http://code.google.com/p/munki/downloads/list).
+  - You can download the latest Munki Mac OS X installer package [here](https://github.com/munki/munki/releases/latest).
 1. Install the Client Certificate
   1. You will need to transport a copy of the client certificate `munki_client.pem` from the server's CA store to the intended client. Do this in any manner you see fit, (`scp` is a good choice) but place it on the Desktop for easy access.
   1. `sudo mkdir /Library/Managed\ Installs/certs`
