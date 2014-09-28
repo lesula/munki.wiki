@@ -27,7 +27,7 @@ You can leave off the installer item, and just pass "-f" items to build a list o
 
 The generated plist is printed to STDOUT.
 
-Usage: `makepkginfo [[-f /path/to/item/it/installs ...](/path/to/package_or_dmg])`
+Usage: `makepkginfo [/path/to/package_or_dmg] [-f /path/to/item/it/installs ...]`
 
 A simple example:
 
