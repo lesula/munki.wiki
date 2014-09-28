@@ -5,6 +5,16 @@
 * [Frequently Asked Questions](FAQ)
 * [[Current Release Notes]]
 
+### Munki 2
+- [Introduction](Munki2 Introduction)
+- [[Munki Links]]
+- [[Product Icons|Product icons]]
+- [[Screenshots In Product Descriptions|Screenshots in Product Descriptions]]
+- [[Client Customization|Client customization]]
+- [[Custom Help Content|Custom Help content]]
+- [Building Munki 2](Building Munki2 Pkgs)
+- [Upgrading to Munki 2](Upgrading To Munki2)
+
 ### Tools
 - [[makepkginfo]]
 - [[munkiimport]]
@@ -48,16 +58,6 @@
 - [[Munki With Git]]
 - [[Bootstrapping With Munki]]
 - [[License Seat Tracking]]
-
-### Munki 2
-- [Introduction](Munki2 Introduction)
-- [[Munki Links]]
-- [[Product Icons|Product icons]]
-- [[Screenshots In Product Descriptions|Screenshots in Product Descriptions]]
-- [[Client Customization|Client customization]]
-- [[Custom Help Content|Custom Help content]]
-- [Building Munki 2](Building Munki2 Pkgs)
-- [Upgrading to Munki 2](Upgrading To Munki2)
 
 ### Related tasks
 - [[Repackaging]]
