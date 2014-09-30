@@ -6,7 +6,9 @@ Munki 2 is a major upgrade to Munki.
 
 It features a new, customizable, App Store-like user interface, replacing Managed Software Update.
 
-It also, sadly, drops support for Mac OS X 10.5 (Leopard).
+Optional installs are now front-and-center. Instead of being buried in hard-to-notice list, they are now the first thing your users see when launching Managed Software Center. Take user empowerment and self-service to the next level by making more items available for self-install.
+
+Munki 2 drops support for Mac OS X 10.5 (Leopard).
 
 Code is currently available in the Munki2 branch: https://github.com/munki/munki/tree/Munki2
 
