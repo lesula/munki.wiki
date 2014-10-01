@@ -134,7 +134,6 @@ primary_ip_address: 192.168.1.128
 NOTE: Information gathered is ONLY for the primary interface'''
     
 from SystemConfiguration import *    # from pyObjC
-import socket
 import collections
 import os
 import plistlib
