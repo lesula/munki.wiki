@@ -79,6 +79,8 @@ managed_installs contains a list of items you would like to ensure are installed
     </array>
 ```
 
+The names here (and for managed_uninstalls, managed_updates and optional_installs) correspond to the values for the "name" key of a pkginfo item. They are case-sensitive.
+
 #### managed_uninstalls
 
 You may include a "managed_uninstalls" key:
