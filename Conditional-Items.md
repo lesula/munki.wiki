@@ -166,7 +166,7 @@ def getNetworkInfo():
     
     pattern = SCDynamicStoreKeyCreateNetworkGlobalEntity(None,
                                                          kSCDynamicStoreDomainState,
-                                                         kSCEntNetIPv4);
+                                                         kSCEntNetIPv4)
     patterns = CFArrayCreate(None, (pattern, ), 1, kCFTypeArrayCallBacks)
     valueDict = SCDynamicStoreCopyMultiple(ds, None, patterns)
         
