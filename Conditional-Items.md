@@ -134,7 +134,6 @@ primary_ip_address: 192.168.1.128
 NOTE: Information gathered is ONLY for the primary interface'''
     
 from SystemConfiguration import *    # from pyObjC
-import collections
 import os
 import plistlib
     
@@ -170,9 +169,7 @@ def getNetworkInfo():
                                                          kSCEntNetIPv4);
     patterns = CFArrayCreate(None, (pattern, ), 1, kCFTypeArrayCallBacks)
     valueDict = SCDynamicStoreCopyMultiple(ds, None, patterns)
-    
-    ipv4info = collections.namedtuple('ipv4info', 'ifname ip router service')
-    
+        
     for serviceDict in valueDict.values():
         ifname = serviceDict[u'PrimaryInterface']
         NETWORK_INFO['interface'] = serviceDict[u'PrimaryInterface']
