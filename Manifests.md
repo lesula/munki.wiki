@@ -42,7 +42,7 @@ Manifests support references to other manifests (nested manifests):
     	</array>
     	<key>included_manifests</key>
     	<array>
-    		<string>leopard_standard_apps</string>
+    		<string>standard_apps</string>
     	</array>
     	<key>managed_installs</key>
     	<array>
@@ -51,7 +51,7 @@ Manifests support references to other manifests (nested manifests):
     </dict>
 ```
 
-Where there is a manifest leopard_standard_apps that contains some standard apps for your users:
+Where there is a manifest "standard_apps" that contains some, well, standard apps for your users:
 
 ```xml
     <dict>
