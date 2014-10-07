@@ -4,7 +4,7 @@ Building a Munki 2 Installer Package
 
 Milestone releases of the Munki tools are made available here: https://github.com/munki/munki/releases
 
-Automated builds of the Munki 2 installer packages are available at http://munkibuilds.org. These are not official builds, but are made available by a friendly third party.
+Automated builds of the Munki 2 installer packages are available at https://munkibuilds.org. These are not official builds, but are made available by a friendly third party.
 
 ### Building it yourself
 
@@ -19,15 +19,11 @@ You can also build a Munki installer package yourself.
 
 In a directory you can write to, run:
 
-`git clone https://code.google.com/p/munki/`
+`git clone https://github.com/munki/munki`
 
 This will create a new "munki' directory containing the latest git repo. Change into the directory:
 
 `cd munki`
-
-Check out the Munki2 branch:
-
-`git checkout -b Munki2 origin/Munki2`
 
 Run the build script:
 
