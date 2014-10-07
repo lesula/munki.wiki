@@ -1,6 +1,4 @@
-# Installing munki on a standalone machine.
-
-**NOTE: These instructions are no longer current and are considered deprecated. This document remains for historical reasons only. For instructions on setting up a demonstration Munki server and client, see DemonstrationSetup**
+**NOTE: These instructions are no longer current and are considered deprecated. This document remains for historical reasons only. For instructions on setting up a demonstration Munki server and client, see [[DemonstrationSetup|Demonstration-Setup]]**
 
 These instructions describe how to install and configure Munki to work on a single machine (tested with Mac OS X 10.6.2 Client). For demonstration purposes, we'll be deploying Firefox. This is useful for testing, but is not recommended for production use.
 
