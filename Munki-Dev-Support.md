@@ -1,4 +1,4 @@
-# List of People that provide support on the munki-dev mailing list.
+_List of People that provide support on the munki-dev mailing list._
 
 ## Munki-Dev Helpers
 
