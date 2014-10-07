@@ -1,4 +1,4 @@
-# This page is a list of talking points for discussion surrounding the Munki Road Map
+_This page is a list of talking points for discussion surrounding the Munki Road Map_
 
 # Purpose
 
@@ -13,7 +13,7 @@ The purpose of this page is to itemize ideas and suggestions that were made on t
 - Metadata support for Apple Updates - in progress Feb 2013 Heig Gregorian
 - munkiimport improvements
 - Copy keys from previous version of package if present in new pkginfo_keys_to_copy key
-- Improved munki-dev support (As in, not all Greg) - See MunkiDevSupport
+- Improved munki-dev support (As in, not all Greg) - See [[MunkiDevSupport|Munki-Dev-Support]]
 - MunkiWebAdmin Improvements
 - MWA with Django REST framework
 - MWA with MSU integration? Server-side client manifests?
