@@ -16,7 +16,7 @@ The key 'catalogs' defines which catalogs to search for the given items. The cat
 ```xml
     <dict>
     	<key>catalogs</key>
-            <array>
+        <array>
     	    <string>testing</string>
     	    <string>production</string>
     	</array>
@@ -36,7 +36,7 @@ Manifests support references to other manifests (nested manifests):
 ```xml
     <dict>
     	<key>catalogs</key>
-            <array>
+        <array>
     	    <string>testing</string>
     	    <string>production</string>
     	</array>
@@ -138,6 +138,7 @@ For managed_installs, managed_uninstalls and optional_installs, items are typica
         <string>MicrosoftOffice2008</string>
     	<string>Firefox-3.0.9</string>
     	<string>Thunderbird</string>
+    </array>
 ```
 
 In the above example, the catalog(s) will be searched for the latest version of MicrosoftOffice2008, version 3.0.9 of Firefox, and the latest version of Thunderbird. 
