@@ -34,6 +34,8 @@ This is a list of all the supported keys for pkginfo files.  See [[Pkginfo Files
 | uninstallcheck_script | string           | If present, this script is executed to determine if an item needs to be uninstalled. A return code of 0 means uninstall is needed; any other return code causes uninstall to be skipped.||
 | postinstall_script    | string           | A script to be executed after a successful install.|    |
 | postuninstall_script  | string           | A script to be executed after a successful uninstall.|  |
+| preinstall_alert      | dictionary       | An alert dialog to be shown to the user before an attempted install. see [Pkginfo-Files](https://github.com/munki/munki/wiki/Pkginfo-Files)|   |
+| preuninstall_alert    | dictionary       | An alert dialog to be shown to the user before an attempted uninstall. see [Pkginfo-Files](https://github.com/munki/munki/wiki/Pkginfo-Files)| |
 | preinstall_script     | string           | A script to be executed before an attempted install.|   |
 | preuninstall_script   | string           | A script to be executed before an attempted uninstall.| |
 | requires              | array of strings | A list of other Munki-managed packages that are required to be installed before this item can be installed. See PkginfoFiles#requires ||
