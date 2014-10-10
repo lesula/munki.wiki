@@ -10,7 +10,7 @@ By specifying additional metadata, admins can allow an Apple Software Update to 
 
 Read more about Munki's support for installing Apple software updates [here](Apple Software Updates With Munki).
 
-This additional metadata does not and can not influence what updates are offered by Apple Software Update -- it can only provide additional information for Munki to use when displaying and installing available updates.
+**This additional metadata does not and can not influence what updates are offered by Apple Software Update -- it can only provide additional information for Munki to use when displaying and installing available updates.**
 
 Pkginfo items created for this purpose (providing additional Apple software update metadata) **should never be added to any manifest.** Think instead of the list of available Apple software updates as a dynamically generated manifest. If an update is offered by Apple Software Update (and therefore in this virtual Apple update manifest), Munki will check for an apple_update_metadata item with the same name as the update's ProductKey.
 
