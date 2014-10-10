@@ -1,11 +1,11 @@
 ### Introduction
 
-Munki can be configured to managed Apple Software Updates instead of the regular Software Update application, with the benefit that users don't need to be administrators to install updates.
+Munki can be configured to install available Apple Software Updates, with the benefit that users don't need to be administrators to install updates.
 
 
 ### Details
 
-To manage Apple Software Updates with Munki, set InstallAppleSoftwareUpdates to True in [[/Library/Preferences/ManagedInstalls.plist|Preferences]]:
+To install Apple Software Updates with Munki, set InstallAppleSoftwareUpdates to True in [[/Library/Preferences/ManagedInstalls.plist|Preferences]]:
 
 ```xml
 <key>InstallAppleSoftwareUpdates</key>
@@ -33,13 +33,11 @@ defaults write /Library/Preferences/ManagedInstalls SoftwareUpdateServerURL "htt
 
 #### Apple update behavior notes
 
-Before release 0.8.4.1713.0 of the Munki tools, Apple Software Updates were only checked if there were no available Munki updates. If there were Munki packages to install or remove, they would be handled first. A given update session handled only updates from the Munki server or from an Apple Software Update server, not both.
-
-Build 0.8.4.1713.0 changes the above behavior. Munki updates and Apple Software updates can appear and be installed in the same Munki session. To prevent possible conflicts, if any item to be installed or removed from the Munki server is an Apple item, Apple updates will not be processed in the same session.
+Munki updates and Apple Software updates can appear and be installed in the same Munki session. To prevent possible conflicts, if any item to be installed or removed from the Munki server is an Apple item, Apple updates will not be processed in the same session. An item from the Munki server is identified as an Apple item if it has a pkg receipt identifier starting with "com.apple" or if the pkginfo for the item has an "apple_item" key set to true.
 
 #### Apple Update Metadata
 
-Build 0.8.4.1749.0 adds support for admin-provided additional metadata for Apple updates, which allows admins to better control the timing and conditions of Apple updates.  Adding metadata information for an Apple update cannot cause Munki to offer (or not offer) any update Apple Software Update will not offer. It can only change *how* the update, if available from Apple Software Update, is installed. It can allow Munki to install an Apple update in an unattended manner; it can require a logout or restart even if the update normally would not require these, or it can be force installed after a certain date.
+Munki supports admin-provided additional metadata for Apple updates, which allows admins to better control the timing and conditions of Apple updates.  **Adding metadata information for an Apple update cannot cause Munki to offer (or not offer) any update Apple Software Update will not offer.** It can only change *how* the update, if available from Apple Software Update, is installed. It can allow Munki to install an Apple update in an unattended manner; it can require a logout or restart even if the update normally would not require these, or it can be force installed after a certain date. Again, if Software Update is not offering the item to the client, Apple Update Metadata cannot force it to do so.
 
 More info on Apple Update Metadata is [[Pkginfo For Apple Software Updates|Pkginfo-For-Apple-Software-Updates]].
 
