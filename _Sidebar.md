@@ -1,4 +1,5 @@
-### [Introduction](Home)
+### Introduction
+* [Getting Started](Home)
 * [[Discussion Group]]
 * [[Demonstration Setup]]
 * [[Glossary]]
