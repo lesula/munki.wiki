@@ -440,8 +440,6 @@ You may embed uninstall scripts directly into the pkginfo item:
 
 ### preinstall_script/postinstall_script
 
-As of [http://code.google.com/p/munki/source/detail?r=1061 SVN r1061](makepkginfo]):
-
 pkginfo items can now optionally contain a **preinstall_script** and/or a **postinstall_script**. These are embedded shell scripts that are similar to the optional embedded **uninstall_script**.
 
 These are executed as root. Assume nothing about the environment, including command paths.
@@ -450,8 +448,6 @@ Failure of the **preinstall_script** will abort the installation attempt.
 Failure of the **postinstall_script** will log errors, but the install will be considered complete.
 
 ### preuninstall_script/postuninstall_script
-
-As of [SVN r1194](http://code.google.com/p/munki/source/detail?r=1194):
 
 pkginfo items can now optionally contain a **preuninstall_script** and/or a **postuninstall_script**. These are embedded shell scripts that are similar to the optional embedded **uninstall_script**.
 
@@ -536,8 +532,6 @@ Below is an example of the unattended pkginfo keys, where the install would not 
 **Note**: [SVN r1098](http://code.google.com/p/munki/source/detail?r=1098) renamed {{{forced_install/forced_uninstall}}} to {{{unattended_install/unattended_uninstall}}} respectively. Munki clients of version 0.7.0 and before should use the {{{forced_(un)install}}} naming, and clients 0.7.1 and later should use the {{{unattended_(un)install}}} naming.  During migration from 0.7.0 to 0.7.1, you may want to include both forced and unattended keys in your pkginfo files to ensure desired aggressiveness on old and new clients alike. 
 
 ### Force Install After Date
-
-This feature is available as of [SVN r1270](http://code.google.com/p/munki/source/detail?r=1270)
 
 Using an additional key in the pkginfo file, admins can designate installs/updates to forcefully logout and/or restart a machine in order to install a package requiring such.  Given that this feature has the potential to forcefully restart a machine while a user is performing work or has unsaved work open, it should be used wisely and and admins should provide sufficient notice to their users. We recommend setting force datetimes at least 2 weeks in the future.
 
