@@ -17,24 +17,34 @@ You can also build a Munki installer package yourself.
 
 Xcode 6 can instead be used (on OS X Mavericks or OS X Yosemite), but you must obtain the 10.8 SDK from an Xcode 5 application bundle and copy it into the Xcode 6 application bundle. With an Xcode 5 DMG mounted at `/Volumes/Xcode`, you can copy it into an Xcode 6 already installed in `/Applications`:
 
-`sudo cp -R /Volumes/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/`
+```sh
+sudo cp -R /Volumes/Xcode/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.8.sdk /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/
+```
 
 #### Procedure
 
 In a directory you can write to, run:
 
-`git clone https://github.com/munki/munki`
+```sh
+git clone https://github.com/munki/munki
+```
 
 This will create a new "munki' directory containing the latest git repo. Change into the directory:
 
-`cd munki`
+```sh
+cd munki
+```
 
 Run the build script:
 
-`./code/tools/make_munki_mpkg.sh`
+```sh
+./code/tools/make_munki_mpkg.sh
+```
 
 Provide your password when requested (certain steps require `sudo`).
 
 If the script runs successfully, it will tell you where to find the Installer package:
 
-`Distribution package created at /Users/Shared/munki/munkitools-2.0.0.2088.pkg.`
+```sh
+Distribution package created at /Users/Shared/munki/munkitools-2.0.0.2088.pkg.
+```
