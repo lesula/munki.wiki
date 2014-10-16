@@ -71,6 +71,7 @@
 
 ### More
 - [[Troubleshooting]]
+- [[Known Issues and Workarounds]]
 - [[Building Munki|Building Munki]]
 - [[Removing Munki|Removing Munki]]
 - [[More Links And Tools|More Links and Tools]]
