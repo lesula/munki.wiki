@@ -462,6 +462,8 @@ As of [17a8cdc85...](https://github.com/munki/munki/commit/17a8cdc85302d026063c1
 
 pkginfo files can now optionally contain preinstall_alert and preuninstall_alert keys. This allows an admin to prompt the user with a message from which the user can confirm or cancel after they click **Install** or **Remove** on an optional install. Confirming will continue the install/uninstall action, cancelling will cancel the install/uninstall action. The default action on the alert is **Cancel**
 
+These are intended for use with Optional Installs -- if a user clicks Install on an optional item, if a preinstall_alert is present it will be displayed. If they attempt to remove the optional item and a postinstall_alert is present, it will be displayed.
+
 Uses for this would be where a software package has extra detail a user needs to be aware of before installing, e.g.
 * performing an OS upgrade or package install that may take some time
 * software that has a brief condition of use (provided, but unsupported).
