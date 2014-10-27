@@ -2,7 +2,7 @@ _How to restrict access to your munki repository using HTTP Basic Authentication
 
 ### Introduction
 
-If you're using munki to distribute licensed software, you'll want to restrict access to the repository. It's possible to use client certificates (as described in [but HTTP Basic Authentication is much easier to set up.
+If you're using munki to distribute licensed software, you'll want to restrict access to the repository. It's possible to use client certificates (as described in [https://github.com/munki/munki/wiki/Using%20Munki%20With%20SSL%20Client%20Certificates], but HTTP Basic Authentication is much easier to set up.
 
 
 ### Details
