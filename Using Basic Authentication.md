@@ -7,7 +7,7 @@ If you're using munki to distribute licensed software, you'll want to restrict a
 
 ### Details
 
-[http://en.wikipedia.org/wiki/Basic_access_authentication HTTP Basic Authentication](UsingMunkiWithSSLClientCertificates]),) ([RFC2617](http://tools.ietf.org/html/rfc2617)) is a very simple authentication scheme that simply sends a username and a password (separated by a colon and base64 encoded) in the headers of each HTTP request. If it's used over unencrypted HTTP it's insecure (as it's trivial to sniff the password on the network), but in combination with HTTPS and a signed server certificate it's reasonably secure.
+http://en.wikipedia.org/wiki/Basic_access_authentication HTTP Basic Authentication ([RFC2617](http://tools.ietf.org/html/rfc2617)) is a very simple authentication scheme that simply sends a username and a password (separated by a colon and base64 encoded) in the headers of each HTTP request. If it's used over unencrypted HTTP it's insecure (as it's trivial to sniff the password on the network), but in combination with HTTPS and a signed server certificate it's reasonably secure.
 
 
 #### Restricting Access to the Repository
