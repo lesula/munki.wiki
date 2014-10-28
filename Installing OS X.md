@@ -1,15 +1,15 @@
-_Packaging the OS X Lion, Mountain Lion or Mavericks installer for use with Munki_
+_Packaging the OS X Lion, Mountain Lion, Mavericks or Yosemite installer for use with Munki_
 
 ### Introduction
 
-It is possible to package up the Mac OS X Lion or OS X Mountain Lion or Mavericks installers in order to install (or more accurately, upgrade to) Lion, Mountain Lion or Mavericks using Munki. Once you've packaged the OS X installer in this way, you may use Munki to install Lion, Mountain Lion or Mavericks in the same way you install, say, Microsoft Office.
+It is possible to package up OS X installers in order to install (or more accurately, upgrade to) Lion, Mountain Lion, Mavericks or Yosemite using Munki. Once you've packaged the OS X installer in this way, you may use Munki to install Lion, Mountain Lion, Mavericks or Yosemite  in the same way you install, say, Microsoft Office.
 
 
 ### Details
 
 #### Getting Started
 
-You'll need some tools to package up the Lion, Mountain Lion or Mavericks installer.
+You'll need some tools to package up the OS X installer.
 
 You can download a zip archive here:
 
@@ -28,7 +28,7 @@ The receipt left behind by a `createOSXinstallPkg`-generated package may not be 
 
 (In other words: if you were to add an "InstallMountainLion" package to the managed_installs for a certain machine, but that machine already had Mountain Lion, installed some other way, Munki would fail to find the receipt and attempt to install Mountain Lion anyway.)
 
-So instead we should look for receipts that will be there no matter how Lion or Mountain Lion are installed.
+So instead we should look for receipts that will be there no matter how OS X is installed.
 
 Here is what I've been using successfully:
 
