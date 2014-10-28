@@ -67,7 +67,7 @@ Here is what I've been using successfully:
 <array>
     <dict>
         <key>packageid</key> 
-        <string>com.apple.pkg.BaseSystemBinaries?</string>
+        <string>com.apple.pkg.BaseSystemBinaries</string>
         <key>version</key>
         <string>10.9.0.1.1.1306847324</string>
     </dict>
