@@ -73,3 +73,16 @@ Here is what I've been using successfully:
     </dict>
 </array>
 ```
+
+**Yosemite:**
+
+```xml
+<key>receipts</key>
+<array>
+    <dict>
+        <key>packageid</key>
+        <string>com.apple.pkg.BaseSystemBinaries</string>
+        <key>version</key>
+        <string>10.10.0.1.1.1412852630</string>
+    </dict>
+</array>```
