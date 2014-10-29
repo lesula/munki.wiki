@@ -10,7 +10,7 @@ The new Managed Software Center application displays "icons" (or more accurately
 
 Product artwork is typically stored in a new "icons" directory in your Munki repo. The preferred format is PNG. The preferred resolution is 300x300.
 
->*Note:  Some web servers are configured to redirect requests for items in a top-level "icons" directory to some other directory. Configure your web server appropriately, or use the IconURL preference in Munki's preferences to direct the client to use a different URL. See [here](https://code.google.com/p/munki/wiki/configuration#Supported_ManagedInstalls_Keys) for more information on Munki's preferences. See your web server's documentation for configuration information for your web server.*
+>**Note**:  Some web servers are configured to redirect requests for items in a top-level "icons" directory to some other directory. Configure your web server appropriately, or use the IconURL preference in Munki's preferences to direct the client to use a different URL. See [here](https://code.google.com/p/munki/wiki/configuration#Supported_ManagedInstalls_Keys) for more information on Munki's preferences. See your web server's documentation for configuration information for your web server.*
 
 `managedsoftwareupdate` attempts to download product artwork for all optional items and any managed_installs or removals that are currently applicable.
 
