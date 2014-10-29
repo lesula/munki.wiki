@@ -54,7 +54,7 @@ Here's a sample /Library/Preferences/ManagedInstalls.plist:
 | UseClientCertificateCNAsClientIdentifier | boolean | false | If true, use the CN of the client certificate as the Client Identifier.Used in combination with the UseClientCertificate key.|
 | SoftwareRepoCAPath | string | (empty) | Path to the directory that stores your CA certificate(s). See the curl man page for more details on this parameter.|
 | SoftwareRepoCACertificate | string | /Library/Managed Installs/certs/ca.pem | Absolute path to your CA Certificate.|
-| ClientCertificatePath | string | /Library/Managed Installs/certs/[munki.pem|client.pem|cert.pem] | Absolute path to a client certificate. There are 3 defaults for this key. Concatenated cert/key PEM file accepted.|
+| ClientCertificatePath | string | /Library/Managed Installs/certs/[munki.pem\|client.pem\|cert.pem] | Absolute path to a client certificate. There are 3 defaults for this key. Concatenated cert/key PEM file accepted.|
 | ClientKeyPath | string | (empty) | Absolute path to a client private key.|
 | AdditionalHttpHeaders | array | (empty) | This key provides the ability to specify custom HTTP headers to be sent with all curl() HTTP requests. AdditionalHttpHeaders must be an array of strings with valid HTTP header format.|
 | PackageVerificationMode | string | hash | Controls how munki verifies the integrity of downloaded packages. Possible values are: *none*: No integrity check is performed. *hash*: Integrity check is performed if package info contains checksum information. *hash_strict*: Integrity check is performed, and fails if package info does not contain checksum information.|
