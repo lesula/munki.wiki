@@ -10,12 +10,12 @@ Optional installs are now front-and-center. Instead of being buried in a hard-to
 
 Munki 2 drops support for Mac OS X 10.5 (Leopard).
 
-Code is currently available in the Munki2 branch: https://github.com/munki/munki/tree/Munki2
+Code is now available in the Munki branch: https://github.com/munki/munki/
 
 The current release is available here:
-https://github.com/munki/munki/releases/tag/v2.0.0.2212
+https://github.com/munki/munki/releases/
 
-Tim Sutton has made pre-built packages available here: https://munkibuilds.org
+Tim Sutton has made pre-built packages of the development versions available here: https://munkibuilds.org
 
 ![](https://github.com/munki/munki/wiki/images/managed_software_center.png)
 
