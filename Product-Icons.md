@@ -28,7 +28,7 @@ If for some reason you wish to store your icons under an alternative URL, you ca
 
 There is a rough tool available to assist with the process of generating product icons for an existing repo. It is not available in any of the Munki tools packages, but can be found in the [Git repo](https://github.com/munki/munki) in the Munki2 branch at `code/client/iconimporter`.
 
-Direct link: https://github.com/munki/munki/blob/Munki2/code/client/iconimporter
+Direct link: https://github.com/munki/munki/blob/master/code/client/iconimporter
 (If you download this tool separately, you must copy it into /usr/local/munki in order for it to work)
 
     ./iconimporter /path/to/repo_root
