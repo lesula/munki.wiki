@@ -39,7 +39,7 @@ This creates a symlink inside `/Library/WebServer/Documents/` that points to our
 
 If you are running Lion or earlier, turn on Web Sharing in the Sharing preferences pane. 
 
-If you are running Mountain Lion (and not Mountain Lion Server), you can turn on Apache 2 like so:
+If you are running Mountain Lion or later (and not OS X Server), you can turn on Apache 2 like so:
 
 ```bash
 sudo apachectl start
@@ -52,9 +52,9 @@ sudo apachectl start
 sudo apachectl stop
 ```
 
-Now that Apache is running, you can test your work so far. Using your favorite web browser, navigate to `http://localhost/munki_repo`. If you’ve done things correctly to this point, you should see a directory listing, showing the catalogs, manifests, pkgsinfo, and pkgs directories. If you don't see a directory listing, and you are using a web server other than OS X client's Web Sharing, see the following note.
+Now that Apache is running, you can test your work so far. If you are using Mavericks or earlier, you can use your favorite web browser and navigate to `http://localhost/munki_repo`. If you’ve done things correctly to this point, you should see a directory listing, showing the catalogs, manifests, pkgsinfo, and pkgs directories. If you don't see a directory listing, and you are using a web server other than OS X client's Web Sharing, see the following note.
 
-  NOTE: For this demonstration, we're taking advantage of the fact that on OS X Client, Apache 2 serves directory listings by default to make it easier to see what is going on. More commonly, Apache is configured to NOT list directory contents. In production use, you will almost certainly want to disable directory listings, as they'd allow people to easily discover the contents of your pkgs directory and perhaps then "help themselves" to software they are not entitled to. Munki does not require directory listings to operate.
+  NOTE: For this demonstration, we're taking advantage of the fact that on OS X Mavericks and earlier, Apache 2 serves directory listings by default to make it easier to see what is going on. More commonly, and specifically in OS X Server and in Yosemite, Apache is configured to NOT list directory contents. In production use, you will almost certainly want to disable directory listings, as they'd allow people to easily discover the contents of your pkgs directory and perhaps then "help themselves" to software they are not entitled to. Munki does not require directory listings to operate.
 
 #### Populating the repo
 
@@ -98,29 +98,39 @@ bash-3.2$ /usr/local/munki/munkiimport ~/Downloads/Firefox\ 10.0.dmg
       Item name [Firefox]: 
    Display name []: Mozilla Firefox
     Description []: Web browser from Mozilla
-        Version [10.0]: 
+        Version [33.0.2]: 
+       Category: Internet
+      Developer: Mozilla
        Catalogs [testing]: 
     
       Item name: Firefox
    Display name: Mozilla Firefox
     Description: Web browser from Mozilla
-        Version: 10.0
+        Version: 33.0.2
+       Category: Internet
+      Developer: Mozilla
        Catalogs: testing
     
 Import this item? [y/n] y
 Upload item to subdirectory path []: apps/mozilla
 Path /Users/Shared/munki_repo/pkgs/apps/mozilla doesn't exist. Create it? [y/n] y
-Copying Firefox 10.0.dmg to /Users/Shared/munki_repo/pkgs/apps/mozilla/Firefox 10.0.dmg...
-Saving pkginfo to /Users/Shared/munki_repo/pkgsinfo/apps/mozilla/Firefox-10.0...
+No existing product icon found.
+Attempt to create a product icon? [y/n] y
+Attempting to extract and upload icon...
+Created icon: /Users/Shared/munki_repo/icons/Firefox.png
+Copying Firefox 33.0.2.dmg to /Users/Shared/munki_repo/pkgs/apps/mozilla/Firefox 33.0.2.dmg...
+Saving pkginfo to /Users/Shared/munki_repo/pkgsinfo/apps/mozilla/Firefox-33.0.2...
 ```
 
 We run the `munkiimport` tool and provide it a path to our downloaded disk image. 
 
-`munkiimport` then asks us to confirm or override some basic information about the package. We accept the item name by simply hitting return, but provide a new “Display name” and “Description”. We accept the version and the catalogs, again, by simply hitting return.
+`munkiimport` then asks us to confirm or override some basic information about the package. We accept the item name by simply hitting return, but provide a new “Display name” and “Description”. We accept the version and the catalogs, again, by simply hitting return. We entered a category and developer.
 
 `munkiimport` then prints back our choices and asks if we want to import the item. (If we made any mistakes, this would be a good time to say “no”!) We agree, and `munkiimport` asks us if we’d like to upload the package to a subdirectory path. We could just skip this, and upload everything to the top level of the pkgs directory in the munki repo, but as our number of packages grows, that might get hard to navigate. So we’re going to upload this into a directory named “Mozilla” inside a directory named “apps”. As a sanity check, `munkiimport` warns us that the subdirectory path we’ve chosen doesn’t yet exist. Since this is a brand new repo, we knew in advance that the directory didn’t exist, so we want `munkiimport` to create it for us. 
 
-Finally, `munkiimport` copies the Firefox package to `/Users/Shared/munki_repo/pkgs/apps/mozilla/` and saves the pkginfo to `/Users/Shared/munki_repo/pkgsinfo/apps/mozilla/Firefox-10.0`.
+`munkiimport` looks for an existing uploaded icon for Firefox and doesn't find one, so it offers to create one for us. We agree.
+
+Finally, `munkiimport` copies the Firefox package to `/Users/Shared/munki_repo/pkgs/apps/mozilla/` and saves the pkginfo to `/Users/Shared/munki_repo/pkgsinfo/apps/mozilla/Firefox-33.0.2`.
 
 Since I chose TextMate.app as my editor when I configured `munkiimport` earlier, `munkiimport` next opens the newly created pkginfo file in TextMate. No matter which editor you choose, you'll see a standard Apple property list file (plist) describing the package you just imported.
 
@@ -134,7 +144,7 @@ Remember that munki clients don’t use the individual pkginfo files; instead th
 
 ```
 Rebuild catalogs? [y/n] y
-Adding apps/mozilla/Firefox-10.0 to testing...
+Adding apps/mozilla/Firefox-33.0.2 to testing...
 ```
 
 Since we only have one package (and its corresponding pkginfo) in our munki repo, we see a single item has been added to the testing catalog.
@@ -211,33 +221,33 @@ Now the moment of truth: let’s run the Munki client from the command line.
 ```bash
 sudo /usr/local/munki/managedsoftwareupdate 
 Managed Software Update Tool
-Copyright 2010-2012 The Munki Project
+Copyright 2010-2014 The Munki Project
 http://code.google.com/p/munki
     
-Downloading Firefox 10.0.dmg...
+Downloading Firefox 33.0.2.dmg...
     0..20..40..60..80..100
 Verifying package integrity...
 The following items will be installed or upgraded:
-    + Firefox-10.0
+    + Firefox-33.0.2
         Web browser from Mozilla
     
 Run managedsoftwareupdate --installonly to install the downloaded updates.
 ```
 
-Success! Munki saw that we needed Firefox 10.0 and downloaded it. (It did not yet install it – we’ll get to that in a bit.) 
+Success! Munki saw that we needed Firefox 33.0.2 and downloaded it. (It did not yet install it – we’ll get to that in a bit.) 
 
 But what if instead when you run `managedsoftwareupdate` you see this:
 
 ```bash
 sudo /usr/local/munki/managedsoftwareupdate 
 Managed Software Update Tool
-Copyright 2010-2012 The Munki Project
+Copyright 2010-2014 The Munki Project
 http://code.google.com/p/munki
     
 No changes to managed software are available.
 ```
 
-The most likely reason you see this is because you already have Firefox 10.0 (or later) installed. If you really want to test Munki, delete your copy of Firefox:
+The most likely reason you see this is because you already have Firefox 33.0.2 (or later) installed. If you really want to test Munki, delete your copy of Firefox:
 
 ```bash
 sudo rm –r /Applications/Firefox.app
@@ -247,11 +257,11 @@ Then run `/usr/local/munki/managedsoftwareupdate` again – you should see it be
 
 #### Demonstrating Managed Software Update.app
 
-We ran `managedsoftwareupdate` from the command line and verified that the munki client tools could talk to our munki server and download the Firefox package. But, as we’ve noted, `managedsoftwareupdate` did not actually install Firefox. We could call `managedsoftwareupdate` again, this time passing it the `-–installonly` flag to make it install what it just downloaded. But instead, we’re going to introduce another tool – the one “regular” users would interact with – Managed Software Update.app. You’ll find it in the `/Applications/Utilities` folder. Double-click it to launch it. 
+We ran `managedsoftwareupdate` from the command line and verified that the munki client tools could talk to our munki server and download the Firefox package. But, as we’ve noted, `managedsoftwareupdate` did not actually install Firefox. We could call `managedsoftwareupdate` again, this time passing it the `-–installonly` flag to make it install what it just downloaded. But instead, we’re going to introduce another tool – the one “regular” users would interact with – Managed Software Center.app. You’ll find it in the `/Applications` folder. Double-click it to launch it. 
 
-Managed Software Update will check for updates with the Munki server, and should shortly display a window (closely resembling Apple's Software Update application's main window) displaying Firefox 10.0.
+Managed Software Center will check for updates with the Munki server, and should shortly display a window (closely resembling Apple's App Store application's main window) displaying Firefox 33.0.2.
 
-If you click on **Update now**, you’ll be asked if you want to install without logging out, or to log out and install. Choose one and Firefox will be installed.
+If you click on **Update**, Firefox will be installed.
 
 ### Conclusion
 
