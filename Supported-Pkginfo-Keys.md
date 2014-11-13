@@ -8,8 +8,8 @@ This is a list of all the supported keys for pkginfo files.  See [[Pkginfo Files
 
 | Key                   | Type             | Notes                                   | Default Value |
 | ----------------------|------------------|-----------------------------------------|---------------|
-| autoremove            | boolean          | See MunkiAndAutoRemove                  |               | 
-| blocking_applications | array of strings | See BlockingApplications                |               |
+| autoremove            | boolean          | See [Munki and AutoRemove](https://github.com/munki/munki/wiki/Munki-and-AutoRemove)                |               | 
+| blocking_applications | array of strings | See [Blocking Applications](https://github.com/munki/munki/wiki/Blocking-Applications)               |               |
 | catalogs              | array of strings | See MunkiCatalogDocumentation           |               |
 | description           | string           | Description of the item being installed |               |
 | display_name          | string           | "Pretty" display name that is used in MSU.app |         |
