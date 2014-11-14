@@ -23,7 +23,7 @@ Here you'll find additional links and tools of interest to Munki admins.
   <tr><td>[[Mandrill|https://github.com/wollardj/Mandrill]]</td><td>NodeJS-based multi-user web front-end for managing a Munki repository.</td></tr>
 </table>
 
-### Alternate Servers Backends
+### Alternate Servers/Backends
 
 <table>
   <tr><td>[[Simian|https://github.com/google/simian]]</td><td>Google App Engine-based server for Munki</td></tr>
