@@ -1,9 +1,8 @@
 ##Getting started with Munki
 
-### Introduction
+### Overview
 
-Simple getting started info.
-
+See [here](Overview) for a basic overview of what Munki does and does not do.
 
 ### Details
 
