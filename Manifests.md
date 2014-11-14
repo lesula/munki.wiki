@@ -138,7 +138,7 @@ Manifests may also have an "optional_installs" key:
 
 Optional installs allow administrators to specify packages as available for optional installation, allowing end-users to choose to install and/or remove these items without needing admin privileges themselves.
 
-optional_installs items are checked against the available catalogs and added to a list of optional installs displayed in Managed Software Center.app. Users can then select any of these items for install, or if they are installed, for removal.
+optional_installs items are checked against the available catalogs and added to the list of optional installs displayed in Managed Software Center.app. Users can then select any of these items for install, or if they are installed, for removal.
 
 managed_installs and managed_uninstalls have higher precedence than optional_installs, so if an item is in either a managed_installs or managed_uninstalls list, it will not be displayed in Managed Software Center.app as an available optional install.
 
