@@ -9,6 +9,28 @@ Format of munki manifest files and supported keys
 
 Manifests are essentially just a simple list of the items to install or verify their installation or to remove or verify their removal.
 
+A basic manifest would contain a list of one or more catalogs to be searched for packages, and a list of packages to install. Here's an example:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+   <key>catalogs</key>
+   <array>
+      <string>production</string>
+   </array>
+   <key>managed_installs</key>
+   <array>
+      <string>Firefox</string>
+      <string>Thunderbird</string>
+   </array>
+</dict>
+</plist>
+```
+
+In this example, Munki is told to search the production catalog for Firefox and Thunderbird, and ensure the latest versions of these items are installed. The concept of "catalogs" is an important one. It is possible to have different versions of software available in different catalogs. A very common and powerful configuration is to maintain a "testing" catalog and a "production" catalog. New versions of software are first added to the "testing" catalog. Only a subset of managed machines is configured to use the "testing" catalog, and this subset gets the newer versions of software first. Once you are satisfied there are no major issues with a new version of a piece of software, you can add the new version to the "production" catalog, where the rest of your managed machines will find it and install it.
+
 #### catalogs
 
 The key 'catalogs' defines which catalogs to search for the given items. The catalogs are searched in order, but any valid match stops the search, so in the below example, a matching item in the testing catalog would stop the search - the production catalog would not be searched.
@@ -81,6 +103,8 @@ managed_installs contains a list of items you would like to ensure are installed
 
 The names here (and for managed_uninstalls, managed_updates and optional_installs) correspond to the values for the "name" key of a pkginfo item. They are case-sensitive.
 
+Think of this list as meaning "These items must be installed and must be kept up-to-date".
+
 #### managed_uninstalls
 
 You may include a "managed_uninstalls" key:
@@ -95,6 +119,8 @@ You may include a "managed_uninstalls" key:
 ```
 
 These items will be checked to see if they're installed, and removed if possible.
+
+Think of this list as meaning "These items must not be installed".
 
 #### optional_installs
 
@@ -123,6 +149,9 @@ If a user chooses items to install or remove from the list of optional software,
 The value for this key is in the same format as managed_installs. Items in managed_updates are each checked to see if **some** version of the item is already installed; if so, the item is processed just as if it was in the managed_installs list. You could use managed_updates to tell munki to update software that is not in a managed_installs list; for example, if you have machines that may or may not have Adobe Photoshop CS5 and you do not want to add Adobe Photoshop CS5 to a managed_installs list, but would still like munki to apply any applicable updates, you could add Adobe Photoshop CS5 to the managed_updates list.
 
 An item in a managed_updates list that is scheduled for removal (because it appears in a managed_uninstalls list) will not be processed for updates.
+
+Think of this list as meaning "These items must be kept up-to-date if they happen to be installed".
+This is **not** the place to put updates for items that are listed in managed_installs. See the [update_for key in pkginfo files](https://github.com/munki/munki/wiki/Pkginfo-Files#update_for) for how to handle update items.
 
 #### conditional_items
 
