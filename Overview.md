@@ -1,3 +1,4 @@
+![](https://github.com/munki/munki/wiki/images/managed_software_center.png)
 ### What Munki Does
 
 Munki consists of client-side tools written largely in Python, and is available as open-source under the Apache 2 license. The client tools run on Leopard and above. They require a minimum Python 2.5, and so will not run on Tiger or earlier versions of Mac OS X. Munki 2 drops support for Leopard; it runs on Snow Leopard and above.
