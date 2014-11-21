@@ -38,6 +38,7 @@ Munki updates and Apple Software updates can appear and be installed in the same
 #### Mavericks+ notes
 
 Due to changes in how the `/usr/sbin/softwareupdate` tool works starting with OS X 10.9, you may have unexpected results if you use MCX or configuration profiles to manage the `CatalogURL` in `com.apple.SoftwareUpdate`. See this discussion: https://groups.google.com/d/topic/munki-dev/fxnOkoweSIo/discussion
+
 As an alternative, consider just setting your desired `CatalogURL` in `/Library/Preferences/com.apple.SoftwareUpdate.plist`.
 
 #### Apple Update Metadata
