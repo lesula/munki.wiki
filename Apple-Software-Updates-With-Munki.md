@@ -35,6 +35,11 @@ defaults write /Library/Preferences/ManagedInstalls SoftwareUpdateServerURL "htt
 
 Munki updates and Apple Software updates can appear and be installed in the same Munki session. To prevent possible conflicts, if any item to be installed or removed from the Munki server is an Apple item, Apple updates will not be processed in the same session. An item from the Munki server is identified as an Apple item if it has a pkg receipt identifier starting with "com.apple" or if the pkginfo for the item has an "apple_item" key set to true.
 
+#### Mavericks+ notes
+
+Due to changes in how the `/usr/sbin/softwareupdate` tool works starting with OS X 10.9, you may have unexpected results if you use MCX or configuration profiles to manage the `CatalogURL` in `com.apple.SoftwareUpdate`. See this discussion: https://groups.google.com/d/topic/munki-dev/fxnOkoweSIo/discussion
+As an alternative, consider just setting your desired `CatalogURL` in `/Library/Preferences/com.apple.SoftwareUpdate.plist`.
+
 #### Apple Update Metadata
 
 Munki supports admin-provided additional metadata for Apple updates, which allows admins to better control the timing and conditions of Apple updates.  **Adding metadata information for an Apple update cannot cause Munki to offer (or not offer) any update Apple Software Update will not offer.** It can only change *how* the update, if available from Apple Software Update, is installed. It can allow Munki to install an Apple update in an unattended manner; it can require a logout or restart even if the update normally would not require these, or it can be force installed after a certain date. Again, if Software Update is not offering the item to the client, Apple Update Metadata cannot force it to do so.
