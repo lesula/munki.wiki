@@ -76,6 +76,7 @@
 - [[Building Munki|Building Munki]]
 - [[Removing Munki|Removing Munki]]
 - [[More Links And Tools|More Links and Tools]]
+- [[Munki Configuration Script|Munki Configuration Script]]
 
 ### Product-specific notes
 - [[App Store Apps]]
