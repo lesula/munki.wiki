@@ -20,4 +20,4 @@ If any of these keys are imported when you import /Library/Preferences/ManagedIn
 
 ManagedInstalls keys defined in MCX take precedence over the same key defined in /var/root/Library/Preferences/ManagedInstalls.plist and /Library/Preferences/ManagedInstalls.plist.
 
-But wait, there's more: Managed Software Update.app contains an MCX manifest ready for import by Workgroup Manager!
+But wait, there's more: Managed Software Update.app (Munki 1 only) contains an MCX manifest ready for import by Workgroup Manager! This is not included in Munki 2, but the MCX manifest can be downloaded from [ManagedInstalls.manifest](https://github.com/munki/munki/blob/Munki1/code/Managed%20Software%20Update/ManagedInstalls.manifest) on Munki1 branch of the repository.
