@@ -36,7 +36,7 @@ See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-
 
 ##### Q:  How is a user notified of available updates?
 
-**A**: An application named "Managed Software Update", which looks very much like Apple's Software Update application, will open and display available updates. Like with Apple's Software Update, the user can then choose to install the updates now, or wait until later. Unlike with Apple's Software Update, the user cannot pick and choose among the updates. Those are managed by the Munki administrator. If any update requires a logout or restart, Managed Software Update triggers a logout before proceeding. Otherwise, the user can choose to update without logging out.
+**A**: An application named "Managed Software Center", which looks very much like Apple's App Store application, will open and display available updates. Like with Apple's App Store, the user can then choose to install the updates now, or wait until later. Unlike with Apple's App Store, the user cannot pick and choose among the updates. Those are managed by the Munki administrator. If any update requires a logout or restart, Managed Software Center triggers a logout before proceeding. Otherwise, the user can choose to update immediately.
 
 ##### Q:  What happens if the user chooses to update without logging out, but some of the updates are for applications that are currently open?
 
