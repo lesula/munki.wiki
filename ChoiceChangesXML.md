@@ -12,13 +12,13 @@ Munki supports embedding ChoiceChangesXML information into a pkginfo item to cus
 Previously, generating a working ChoiceChangesXML was difficult. With 10.6.6 or later's `/usr/sbin/installer`, you can generate a template ChoiceChangesXML file like so:
 
 ```bash
-installer -showChoiceChangesXML -pkg /path/to/pkg
+installer -showChoiceChangesXML -pkg /path/to/pkg -target /
 ```
 
 Let's use the munki tools metapackage as an example:
 
 ```bash
-installer -showChoiceChangesXML -pkg munkitools-0.7.1.1173.0.mpkg
+installer -showChoiceChangesXML -pkg munkitools-0.7.1.1173.0.mpkg -target /
 ```
 
 ```xml
