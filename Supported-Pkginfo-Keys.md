@@ -8,6 +8,7 @@ This is a list of all the supported keys for pkginfo files.  See [[Pkginfo Files
 
 | Key                   | Type             | Notes                                   | Default Value |
 | ----------------------|------------------|-----------------------------------------|---------------|
+| apple_item            | boolean          | Should this item be considered as an Apple update item? See [Apple-Software-Updates-With-Munki](Apple-Software-Updates-With-Munki#apple-update-behavior-notes) | false |
 | autoremove            | boolean          | See [Munki and AutoRemove](https://github.com/munki/munki/wiki/Munki-and-AutoRemove)                |               | 
 | blocking_applications | array of strings | See [Blocking Applications](https://github.com/munki/munki/wiki/Blocking-Applications)               |               |
 | catalogs              | array of strings | See MunkiCatalogDocumentation           |               |
