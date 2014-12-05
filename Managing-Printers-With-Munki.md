@@ -2,13 +2,20 @@ _How to add, remove, and manage printers with Munki._
 
 ### Introduction
 
-It is possible to add, remove and manage printers using Munki.
+Why add and remove printers using Munki? Why not just use MCX?
 
-You might be asking: Why add and remove printers using Munki? Why not just use MCX?
+One major issue with managing printer lists with MCX is if the driver file isn't installed on the client system prior to the printer, the printer will be added using the Generic Printer Driver. Even if the printer driver file is installed later the printer continues to use the Generic Printer Driver. Using Munki, the administrator can make the drivers be required to be installed ahead of time.
 
-You can use MCX to manage printer lists but the functionality is limited. One major issue with managing printer lists with MCX is if you add a printer to an MCX client's printer list, and the driver file for that the printer isn't installed on the client system, the printer will be added using the Generic Printer Driver. Even if the printer driver file is installed later the printer continues to use the Generic Printer Driver.
+### printer-pkginfo Method
 
-### Details
+Graham Gilbert has created a script to automate this for the Munki administrator. printer-pkginfo can be [found here](https://github.com/grahamgilbert/printer-pkginfo).
+
+1. Download the zip file, and uncompress it.
+2. Modify example .plist file to include your version number, name, queue name, display name, path to driver file, cosmetic location, address, and any required pkgs for Munki to install prior to the printers.
+3. In Terminal navigate to the directory housing the python script `./printer-pkginfo --plist /PATH/TO/example-hp4100.plist -> PATH/TO/example_pkginfo-1.0.plist`
+4. Run makecatalogs 
+
+### PKG Method
 
 *Note: I am using The Luggage to build the packages to install the printers. You can use whatever packager you prefer, but I think using The Luggage makes things easier and cleaner.
 
