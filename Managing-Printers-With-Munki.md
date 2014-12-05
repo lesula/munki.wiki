@@ -137,8 +137,6 @@ The administrator must build a package that contains the postflight script made 
 
 5. Run this command: `make dmg` This will create a dmg file, ready for Munki.
 
-**Update Note:** Initially I had the postflight script generate a unique file on each client system. That file would then be used by Munki to determine wether the printer was installed by checking the file's MD5 checksum. I've since abandoned this method in favor of using The Luggage to build the printer installer packages. If I need to change the options on an existing printer that is installed I just iterate the PACKAGE_VERSION line in the luggage makefile from 1.0 to 1.1, build another package, and add it to my repo. This way Munki knows that an updated package needs to be installed by checking the Receipt information on the client system. Doing it this way eliminates the extra work needed to checksum the file and manually add that info to the pkginfo file.
-
 **IV. Add the dmg to your munki repo**
 
 1. Run `makepkginfo` on your printer install dmg/package located on your repo.
