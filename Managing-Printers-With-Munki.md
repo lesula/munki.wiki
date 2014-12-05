@@ -17,9 +17,9 @@ Graham Gilbert has created a script to automate this for the Munki administrator
 
 ### PKG Method
 
-*Note: I am using The Luggage to build the packages to install the printers. You can use whatever packager you prefer, but I think using The Luggage makes things easier and cleaner.
+*Note: The following method uses The Luggage, however any packager can be used.
 
-So to install and remove a printer using Munki do the following:
+To install and remove a printer using Munki, do the following:
 
 **I. Install The Luggage**
 
@@ -36,8 +36,8 @@ So to install and remove a printer using Munki do the following:
 
 **II. Prepare the Printer Install Script**
 
-1. Create a postflight script for a package that will be installed using Munki. This is the simple shell
-script I made that you can use or modify if you deem it necessary:
+1. Create a postflight script for a package that will be installed using Munki. This simple shell
+script can be modified as necessary:
 
     ```bash
     #!/bin/sh
@@ -94,13 +94,11 @@ script I made that you can use or modify if you deem it necessary:
     exit 0
     ```
 
-The comments in the script should explain what is going on. But basically
-the script installs a printer based on the variables set at the
-beginning of the script.
+The script installs a printer based on the variables set at the beginning of the script.
 
 **III. Build the Package**
 
-Now we are going to build a package that contains the postflight script we made using The Luggage.
+The administrator must build a package that contains the postflight script made using The Luggage.
 
 1. Create a directory where you want the printer installer package to be output to and stored in on your system.
 
@@ -133,22 +131,20 @@ Now we are going to build a package that contains the postflight script we made 
     PACKAGE_VERSION=1.0
     ```
 
-3. Drop the postflight script we made earlier in the directory with the Makefile.
+3. Put the postflight script made earlier in this directory.
 
-4. Open terminal and cd to the directory with your Makefile and postflight script.
+4. Open terminal and navigate to the directory with your Makefile and postflight script. `cd /PATH/TO/FILES/`
 
-5. Run this command: make dmg
-
-6. Once the command finishes you will have a dmg file with your package in it. Almost there!
+5. Run this command: `make dmg` This will create a dmg file, ready for Munki.
 
 **Update Note:** Initially I had the postflight script generate a unique file on each client system. That file would then be used by Munki to determine wether the printer was installed by checking the file's MD5 checksum. I've since abandoned this method in favor of using The Luggage to build the printer installer packages. If I need to change the options on an existing printer that is installed I just iterate the PACKAGE_VERSION line in the luggage makefile from 1.0 to 1.1, build another package, and add it to my repo. This way Munki knows that an updated package needs to be installed by checking the Receipt information on the client system. Doing it this way eliminates the extra work needed to checksum the file and manually add that info to the pkginfo file.
 
 **IV. Add the dmg to your munki repo**
 
-1. Run makepkginfo on your printer install dmg/package located on your repo.
+1. Run `makepkginfo` on your printer install dmg/package located on your repo.
 E.g:
     ```bash
-    makepkginfo /Volumes/munki/repo/path_to_your_pkg.dmg > /Volumes/munki/repo/path_to_your_pkg.dmg.pkginfo
+    makepkginfo /PATH/TO/munki_repo/path_to_your_pkg.dmg > /PATH/TO/munki_repo/path_to_your_pkg.dmg.pkginfo
     ```
 
 2. Next change the uninstall_method key in the pkginfo file to look like so (edit this):
@@ -162,10 +158,10 @@ E.g:
     ```xml
         <key>requires</key>
         <array>
-            <string>Lexmark Printer Drivers</string>
+            <string>PRINT_DRIVER_INSTALLER.pkg</string>
         </array>
     ```
-Here is one of my printer install pkginfo files: http://pastebin.com/uwakXxVH
+Here is an example pkginfo file: http://pastebin.com/uwakXxVH
 
     ```xml
     <?xml version="1.0" encoding="UTF-8"?>
@@ -202,7 +198,7 @@ Here is one of my printer install pkginfo files: http://pastebin.com/uwakXxVH
     			<key>packageid</key>
     			<string>edu.purchase.printserver01_PRINTER01</string>
     			<key>version</key>
-    			<string>1.1.0.0.0</string>
+    			<string>1.0</string>
     		</dict>
     	</array>
     	<key>uninstall_method</key>
@@ -210,7 +206,7 @@ Here is one of my printer install pkginfo files: http://pastebin.com/uwakXxVH
     	<key>uninstallable</key>
     	<true/>
     	<key>version</key>
-    	<string>1.1.0.0.0</string>
+    	<string>1.0</string>
     </dict>
     </plist>
     ```
@@ -238,16 +234,13 @@ I could set the options variables in the script to look like this:
 
 **Potential Problems:**
 
-There are some potential problems with using this printer installation method. If a
-privileged user removes the printer manually, Munki would have no way
-of knowing that the printer has been removed. Munki is only aware of the
-printer being installed based on the fact that your package was installed. You could argue this isn't really a problem because if your user is an admin they can do anything they want anyway. It is something to be aware of though.
+If a privileged user removes the printer manually, Munki would have no way of knowing that the printer has been removed. Munki is only aware of the printer being installed based on the fact that your package was installed.
 
-Remember that if you change the 'printername' variable in the script with the intention of changing the CUPS name of a printer that is already installed, this will not work. A new printer will be installed if you try this. If you want to change the CUPS printer name for a printer that is already installed you have to remove the existing printer with Munki first.
+If you change the 'printername' variable in the script with the intention of changing the CUPS name of a printer that is already installed, this will not work. A new printer will be installed if you try this. If you want to change the CUPS printer name for a printer that is already installed you have to remove the existing printer with Munki first.
 
 Also remember that Munki determines whether a printer package is installed based on the information set in your Makefile you built the package with. If you change the TITLE or REVERSE_DOMAIN and build a package with the intention of modifying an existing install it won't work! Just iterate the PACKAGE_VERSION from 1.0 to 1.1 or 1.1 to 1.2, etc.
 
-### Alternate Method Using nopkg
+### nopkg Method
 
 As of Munki 0.8.3.1634, there is now a "nopkg" type for package-free installation.  This allows us to run scripts directly in Munki without having to create packages to install.  We can use this "nopkg" type to run all of our printer installs from Munki pkginfos, which allows for easy editing in the future.
 
