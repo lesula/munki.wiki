@@ -150,7 +150,9 @@ Finally, an example of a customized footer_template.html:
 The archive of client customization files has a specific format. 
 Create two directories: "templates" and "resources". Place all your customized template files in "templates"; custom images, css and JavaScript (or anything else referred to in your customized templates) should go in "resources".
 
-I recommend that you use the command-line `zip` tool to create the actual archive. Using the Finder's "Compress foo" command will not create archives with the expected layout. Assuming you are in the directory containing your templates and resources directories:
+**I recommend that you use the command-line `zip` tool to create the actual archive. Using the Finder's *Compress "foo"* contextual menu will not create archives with the expected layout.**
+
+Assuming you are in the directory containing your templates and resources directories:
 
 ```bash
 zip -r site_default.zip resources/ templates/
