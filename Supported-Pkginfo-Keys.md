@@ -49,7 +49,7 @@ This is a list of all the supported keys for pkginfo files.  See [[Pkginfo Files
 | uninstall_script      | string           | Script that performs an uninstall.|                     |
 | uninstaller_item_location | string       | Used with Adobe removal methods that require an uninstaller package.||
 | uninstallable         | boolean          | If true, this item can be successfully uninstalled by Munki.||
-| update_for            | array of strings | List of other Munki-managed packages that this should be considered an update for. See [PkginfoFiles](PkginfoFiles#update_for)||
+| update_for            | array of strings | List of other Munki-managed packages that this should be considered an update for. See [PkginfoFiles](Pkginfo-Files#update_for)||
 | version               | string           | Version number string. Examples: "1.0", "3.6.10"|       |
 
 #### receipts
