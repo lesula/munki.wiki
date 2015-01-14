@@ -458,9 +458,7 @@ Failure of the **postuninstall_script** will log errors, but the removal will be
 
 ### preinstall_alert/preuninstall_alert
 
-As of [17a8cdc85...](https://github.com/munki/munki/commit/17a8cdc85302d026063c1666177b1eacda5651b1):
-
-pkginfo files can now optionally contain preinstall_alert and preuninstall_alert keys. This allows an admin to prompt the user with a message from which the user can confirm or cancel after they click **Install** or **Remove** on an optional install. Confirming will continue the install/uninstall action, cancelling will cancel the install/uninstall action. The default action on the alert is **Cancel**
+pkginfo files can optionally contain preinstall_alert and preuninstall_alert keys. This allows an admin to prompt the user with a message from which the user can confirm or cancel after they click **Install** or **Remove** on an optional install. Confirming will continue the install/uninstall action, cancelling will cancel the install/uninstall action. The default action on the alert is **Cancel**
 
 These are intended for use with Optional Installs -- if a user clicks Install on an optional item, if a preinstall_alert is present it will be displayed. If they attempt to remove the optional item and a postinstall_alert is present, it will be displayed.
 
@@ -555,8 +553,6 @@ If a machine is powered off or asleep while a force install is due to take place
 
 ### installer_environment
 
-New for 0.8.2 Build 1425:
-
 This key allows the admin to specify arbitrary environment variables for use by `/usr/sbin/installer`.
 
 Some (broken) packages and pre/post script that only do the right thing if /usr/bin/installer's environment is that of the current console user. Since Munki runs as root, this is not the case when Munki installs items.
@@ -584,8 +580,6 @@ Which causes Munki to substitute the current console user name (or root if there
 ```
 
 ### installable_condition
-
-As of 0.8.3 Build 1674:
 
 This key takes a string in the NSPredicate format, and is an expression that must evaluate true for the package to be considered "installable" on the host. It can be used to support more sophisticated OS X version requirements than can be provided by the `minimum/maximum_os_version keys`, but can take advantage of any built-in conditions provided by Munki (`machine_type`, `machine_model`, etc.) or admin-provided conditions.
 
