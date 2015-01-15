@@ -92,11 +92,11 @@ Used with **copy_from_dmg** installer_type to tell Munki what and where to copy.
 
 |	items_to_copy key | Type |	Description	|
 |---------------------------|--------|------------------|
-|destination_path|string|Destination directory for the item. Either this or destination_item must be present. |
+|destination_path|string|Destination directory for the item. Either this or destination_item (containing a full path) must be present. |
 |group|string|Optional. Group for copied item. Defaults to admin.|
 |mode|string|Optional. Mode for copied item (see `man chmod` for valid formats). Defaults to 'o-w'|
 |source_item|string|Required. Relative path from the root of the disk image to the item to be copied. |
-|destination_item|string| Copy item as name specified (modifies 'installs' automatically) Used if you want to rename the item as it is copied. |
+|destination_item|string| Copy item as name specified. Used if you want to rename the item as it is copied. |
 |user|string|Optional. Owner for copied item. Defaults to root.|
 
 #### installer_choices_xml
