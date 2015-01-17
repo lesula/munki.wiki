@@ -53,7 +53,7 @@ Here you'll find additional links and tools of interest to Munki admins.
 ### Mac Admin Conferences
 A few conferences are frequented by members of the Munki community
 <table>
-  <tr><td>[[PSU MacAdmins|http://macadmins.psu.edu/]]</td></tr>
-  <tr><td>[[MacTech Conference|http://www.mactech.com/conference/about]]</td></tr>
-  <tr><td>[[MacSysAdmin.se|http://macsysadmin.se/]]</td></tr>
+  <tr><td>[[PSU MacAdmins|http://macadmins.psu.edu/]]</td><td>State College, PA</td></tr>
+  <tr><td>[[MacTech Conference|http://www.mactech.com/conference/about]]</td><td>Los Angeles, CA</td></tr>
+  <tr><td>[[MacSysAdmin.se|http://macsysadmin.se/]]</td><td>Göteborg, Sweden</td></tr>
 </table>
