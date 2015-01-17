@@ -49,3 +49,11 @@ Here you'll find additional links and tools of interest to Munki admins.
   <tr><td>[[Intro to Munki Part 3|http://www.mactech.com/articles/mactech/Vol.26/26.12/2612MacEnterprise-ManagingSoftwareInstallswithMunki-Part3/index.html]]</td></tr>
   <tr><td>[[Intro to Munki Part 4|http://www.mactech.com/articles/mactech/Vol.27/27.01/2701MacEnterprise-ManagingSoftwareInstallswithMunki-Part4/index.html]]</td></tr>
 </table>
+
+### Mac Admin Conferences
+A few conferences are frequented by members of the Munki community
+<table>
+  <tr><td>[[PSU MacAdmins|http://macadmins.psu.edu/]]</td></tr>
+  <tr><td>[[MacTech Conference|http://www.mactech.com/conference/about]]</td></tr>
+  <tr><td>[[MacSysAdmin.se|http://macsysadmin.se/]]</td></tr>
+</table>
