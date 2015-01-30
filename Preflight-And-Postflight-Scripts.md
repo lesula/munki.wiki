@@ -32,8 +32,8 @@ Note that since the pre and postflight scripts are in the same directory as mana
 The postflight script is an ideal place to parse the logs from the current managedsoftwareupdate run and forward errors or warnings to a central location, via email or a web cgi, or perhaps code that adds records to a database.
 
 Here are two examples uses of preflight scripting with their own documentation on the wiki:
-- [DynamicClientConfigurationsViaPreflightScripting](http://code.google.com/p/munki/wiki/DynamicClientConfigurationsViaPreflightScripting)
-- [WPKGlikeDynamicManifestsWithoutCGI](http://code.google.com/p/munki/wiki/WPKGlikeDynamicManifestsWithoutCGI)
+- [[Dynamic Client Configurations Via Preflight Scripting]]
+- [[WPKG like Dynamic Manifests Without CGI]]
 
 Here's an example of a script that emails warnings or errors to an administrator:
 
