@@ -265,7 +265,7 @@ This is the relative path to the installer item on the repo webserver.
 </plist>
 ```
 
-These optional keys determine if ManagedInstaller can attempt to uninstall this item.  The two supported **uninstall_methods** are **removepackages** and a full path to an executable script that does the uninstall, for example from the catalogitem for XcodeTools:
+These optional keys determine if ManagedInstaller can attempt to uninstall this item.  Supported **uninstall_methods** include **removepackages** and a full path to an executable script that does the uninstall, for example from the catalogitem for XcodeTools:
 
 ```xml
     <key>uninstallable</key>
