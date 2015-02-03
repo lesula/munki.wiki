@@ -254,7 +254,9 @@ When managedsoftwareupdate is looking for valid items to install, it checks the 
     <string>apps/ServerAdminToold1055.dmg</string>
 ```
 
-This is the relative path to the installer item on the repo webserver.
+This is the relative path to the installer item on the repo web server.
+
+### uninstallable/uninstall_method ###
 
 ```xml
     <key>uninstallable</key>
@@ -273,6 +275,8 @@ These optional keys determine if ManagedInstaller can attempt to uninstall this 
     <key>uninstall_method</key>
     <string>/Developer/Library/uninstall-devtools</string>
 ```
+
+You may also specify "uninstall_script" as the uninstall_method; in that case you must supply the uninstall_script as the value of the "uninstall_script" key.
 
 ### Additional keys not shown in the example
 
