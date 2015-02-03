@@ -1,5 +1,66 @@
 ### Details
 
+#### 2.2.0 Build 2399 -- release 2.2 of the Munki tools - 3 Feb 2015
+
+Munki 2.2 adds "native" support for configuration profiles. Instead of having to wrap a configuration profile in a package to be able to deploy with Munki, Munki now supports configuration profiles as an item it knows how to install and remove without "wrapping".
+
+Use `munkiimport /path/to/some.mobileconfig` to import a .mobileconfig file into your Munki repo. From there, you can treat it in manifests as you would any other piece of software -- you can add it to managed_installs, managed_uninstalls, optional_installs, etc.
+
+Additionally, Munki 2.2 introduces new functionality that should dramatically reduce the number of http/https requests to your Munki web server. pkginfo items may now contain an icon_hash, which is a sha256 hash of the expected icon file. If the icon file currently cached on the local machine has the same sha256 hash, no http/https request will be made for the icon for the item.
+
+Changes since 2.1.1:
+
+- Added support for configuration profiles as a "native" item Munki knows how to install and remove.
+
+- Remove '-f' flag from `make_munki_mpkg_from_git.sh`'s usage message. Thanks to Richard Lafontaine.
+
+- make_munki_mpkg_from_git.sh has been updated to no longer complain if PackageMaker (!) is not installed.
+- New support for an icon_hash key in pkginfo: if this key contains a sha256 hash value matching the sha256 hash of a previously downloaded icon file, managedsoftwareupdate will not request the icon from the Munki webserver. This will reduce HTTP(S) requests to your Munki server(s) during a managedsoftwareupdate run. Contributed by eigerman@google.com.
+- munkiimport now generates an icon_hash in the pkginfo if an icon for the item being imported is present (or is also being imported). Thanks to Arjen van Bochoven.
+- makecatalogs now dynamically generates icon_hash keys and values for pkginfo items that point to available icons. Thanks to Sam Keeley.
+
+#### 2.1.1 Build 2352 -- release 2.1.1 of the Munki tools - 9 Jan 2015
+
+This release candidate addresses an issue with using client certificates when multiple server URLs are defined in Munki's preferences.
+
+#### 2.1.0 Build 2349 -- release 2.1 of the Munki tools - 16 Dec 2014
+
+Major changes for this release:
+
+  * Replacing the use of `curl` with Apple's NSURLConnection. This eliminates the need to replace Apple's curl with an updated version if you are using client certificates and increases the security of HTTPS connections. CA certs and client certs are now imported into OS X keychains.
+  * Support for Adobe CCP installer and uninstaller packages.
+  * Managed Software Center.app now remembers its last window size and position between runs.
+  * Updated Russian localization. Thanks to little2112@gmail.com.
+  * New Italian localization for MSC.app courtesy Dino Libertino.
+
+Many bug fixes and tweaks. See https://github.com/munki/munki/commits/master for the list of recent changes.
+
+Known issue:
+
+  * If you use client certificates and use multiple servers to serve Munki data (you define more than just SoftwareRepoURL -- you define one or more of PackageURL, CatalogURL, ManifestURL, IconURL, or ClientResourceURL), Munki will not properly use the client certificate for any server other than the one defined in SoftwareRepoURL. If this is your configuration, you should remain on Munki 2.0.1 at this time.
+
+Munki component versions:
+
+  * core: 2.1.0.2349
+  * admin: 2.1.0.2349
+  * app: 4.0.2348
+  * launchd: 2.0.0.1969
+
+#### 2.0.1 Build 2253 -- release 2.0.1 of the Munki tools - 17 Oct 2014
+
+  - Adds support for Yosemite's Software Update catalog.
+  - munkiimport/makepackageinfo should be able to process some flat pkgs that it could not previously due to errors in xar extraction
+  - New support for "preinstall_alert" and "postinstall_alert" -- see https://github.com/munki/munki/wiki/Pkginfo-Files#preinstall_alertpreuninstall_alert
+  - Fix for issue where ClientResourcesFilename preferences is ignored.
+  - Other fixes and tweaks, see https://github.com/munki/munki/commits/master for details.
+
+Munki component versions:
+
+  - core: 2.0.1.2253
+  - admin: 2.0.1.2253
+  - app: 4.0.2245
+  - launchd: 2.0.0.1969
+
 #### 2.0.0 Build 2212 release notes - 17 Sep 2014
 
 Official 2.0 release of the Munki tools.
