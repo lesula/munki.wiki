@@ -256,7 +256,7 @@ When managedsoftwareupdate is looking for valid items to install, it checks the 
 
 This is the relative path to the installer item on the repo web server.
 
-### uninstallable/uninstall_method ###
+#### uninstallable/uninstall_method
 
 ```xml
     <key>uninstallable</key>
