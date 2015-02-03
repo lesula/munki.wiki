@@ -5,7 +5,7 @@
 * [[Demonstration Setup]]
 * [[Glossary]]
 * [Frequently Asked Questions](FAQ)
-* [[Current Release Notes]]
+* [[Release Notes]]
 
 ### Munki 2
 - [Introduction](Munki2 Introduction)
