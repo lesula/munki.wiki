@@ -2,7 +2,7 @@
 
 #### Xcode 6
 
-_No documentation available yet._
+The same directions below used to deploy Xcode 5 continue to work for Xcode 6, verified with Xcode 6.1.1. Additionally, the Xcode Command Line Tools can be installed by either downloading them from the Apple Developer site and importing them into Munki, or by following the method described by Rich Trouton on his [blog](https://derflounder.wordpress.com/2015/02/02/installing-the-xcode-command-line-tools-on-10-7-x-and-later/).
 
 #### Xcode 5
 
