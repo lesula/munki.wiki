@@ -59,7 +59,7 @@ Then follow the walkthrough here: [[Demonstration Setup]] to setup a demo Munki 
 
 Calling `managedsoftwareupdate --installonly` -  installs or removes items.
 
-GUI application:
+**GUI application:**
 
 Managed Software Center.app: Located at /Applications/Managed Software Center.app
 
