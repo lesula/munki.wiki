@@ -1,4 +1,4 @@
-_Setting up a demonstration Munki Server_
+_Setting up a demonstration Munki Repo and client_
 
 ### Introduction
 
