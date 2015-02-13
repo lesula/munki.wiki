@@ -12,6 +12,7 @@ This is a list of all the supported keys for pkginfo files.  See [[Pkginfo Files
 | autoremove            | boolean          | See [Munki and AutoRemove](https://github.com/munki/munki/wiki/Munki-and-AutoRemove)                | false | 
 | blocking_applications | array of strings | See [Blocking Applications](https://github.com/munki/munki/wiki/Blocking-Applications)               |               |
 | catalogs              | array of strings | See MunkiCatalogDocumentation           |               |
+| copy_local            | boolean          | Adobe CS5 install items only. Copy update to /tmp before installing. Optional. ||
 | description           | string           | Description of the item being installed |               |
 | display_name          | string           | "Pretty" display name that is used in MSU.app |         |
 | force_install_after_date | date | yyyy-mm-ddThh:mm:ssZ (evaluated in local time)   |               |
