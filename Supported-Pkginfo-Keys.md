@@ -40,7 +40,7 @@ This is a list of all the supported keys for pkginfo files.  See [[Pkginfo Files
 | preuninstall_alert    | dictionary       | An alert dialog to be shown to the user before an attempted uninstall. see [Pkginfo-Files](https://github.com/munki/munki/wiki/Pkginfo-Files#preinstall_alertpreuninstall_alert)| |
 | preinstall_script     | string           | A script to be executed before an attempted install.|   |
 | preuninstall_script   | string           | A script to be executed before an attempted uninstall.| |
-| requires              | array of strings | A list of other Munki-managed packages that are required to be installed before this item can be installed. See PkginfoFiles#requires ||
+| requires              | array of strings | A list of other Munki-managed packages that are required to be installed before this item can be installed. See [Pkginfo-Files](https://github.com/munki/munki/wiki/Pkginfo-Files#requires) ||
 | RestartAction         | string           | ("RequireShutdown", "RequireRestart", "RecommendRestart", "RequireLogout", "None")||
 | supported_architectures | array of strings |                             |                         | 
 | suppress_bundle_relocation | boolean     | If true, Munki will attempt to suppress the Apple Installer feature that causes it to update applications and other bundle types that have been moved from their default location.|| 
