@@ -2,7 +2,9 @@ _Setting up a demonstration Munki Server_
 
 ### Introduction
 
-Since Munki can use virtually any web server as its server, and since Mac OS X ships with Apache 2,  it’s very easy to set up a demonstration Munki server on any available Mac. You can even set up a Munki server on a single machine that is also a Munki client, and that is what we'll do here.
+Since Munki can use virtually any web server as its server, and since Mac OS X ships with Apache 2,  it’s very easy to set up a demonstration Munki server on any available Mac. You can even set up a Munki server on a single machine that is also a Munki client, and that is what we'll do here. We will set up Munki on a machine running OS X (non-server).
+
+> It is certainly possible to set up a Munki server on OS X Server. A Munki repo is simply a set of files on a web server. The exact configuration details vary from version to version of OS X Server, and are not documented here. See Apple documentation on how to configure the web service for your specific version of OS X Server.
 
   This wiki page is adapted and updated from the MacTech column [here](http://www.mactech.com/articles/mactech/Vol.26/26.11/2611MacEnterprise-ManagingSoftwareInstallswithMunki-Part2/index.html).
 
@@ -33,13 +35,13 @@ Next, we need to tell Apache2 to serve the `munki_repo` directory via HTTP. You 
 sudo ln -s /Users/Shared/munki_repo /Library/WebServer/Documents/
 ```
 
-This creates a symlink inside `/Library/WebServer/Documents/` that points to our new `munki_repo` directory. By default on Mac OS X, `/Library/WebServer/Documents/` is Apache 2 ‘s DocumentRoot, so it will serve anything in that directory via HTTP.  (For Mountain Lion Server, make the symlink in whatever directory is Apache 2's WebRoot, which may depend on how you've configured Apache 2.)
+This creates a symlink inside `/Library/WebServer/Documents/` that points to our new `munki_repo` directory. By default on Mac OS X, `/Library/WebServer/Documents/` is Apache 2 ‘s DocumentRoot, so it will serve anything in that directory via HTTP.
 
 #### Activate Apache
 
 If you are running Lion or earlier, turn on Web Sharing in the Sharing preferences pane. 
 
-If you are running Mountain Lion or later (and not OS X Server), you can turn on Apache 2 like so:
+If you are running Mountain Lion or later, you can turn on Apache 2 like so:
 
 ```bash
 sudo apachectl start
@@ -54,7 +56,7 @@ sudo apachectl stop
 
 Now that Apache is running, you can test your work so far. If you are using Mavericks or earlier, you can use your favorite web browser and navigate to `http://localhost/munki_repo`. If you’ve done things correctly to this point, you should see a directory listing, showing the catalogs, manifests, pkgsinfo, and pkgs directories. If you don't see a directory listing, and you are using a web server other than OS X client's Web Sharing, see the following note.
 
-  NOTE: For this demonstration, we're taking advantage of the fact that on OS X Mavericks and earlier, Apache 2 serves directory listings by default to make it easier to see what is going on. More commonly, and specifically in OS X Server and in Yosemite, Apache is configured to NOT list directory contents. In production use, you will almost certainly want to disable directory listings, as they'd allow people to easily discover the contents of your pkgs directory and perhaps then "help themselves" to software they are not entitled to. Munki does not require directory listings to operate.
+  NOTE: For this demonstration, we're taking advantage of the fact that on OS X Mavericks and earlier, Apache 2 serves directory listings by default to make it easier to see what is going on. (More commonly, and specifically in OS X Server and in Yosemite, Apache is configured to NOT list directory contents.) In production use, you will almost certainly want to disable directory listings, as they'd allow people to easily discover the contents of your pkgs directory and perhaps then "help themselves" to software they are not entitled to. Munki does not require directory listings to operate.
 
 #### Populating the repo
 
