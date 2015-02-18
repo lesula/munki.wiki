@@ -444,7 +444,7 @@ You may embed uninstall scripts directly into the pkginfo item:
 
 ### preinstall_script/postinstall_script
 
-pkginfo items can now optionally contain a **preinstall_script** and/or a **postinstall_script**. These are embedded shell scripts that are similar to the optional embedded **uninstall_script**.
+pkginfo items can optionally contain a **preinstall_script** and/or a **postinstall_script**. These are embedded shell scripts that are similar to the optional embedded **uninstall_script**.
 
 These are executed as root. Assume nothing about the environment, including command paths.
 
@@ -453,7 +453,7 @@ Failure of the **postinstall_script** will log errors, but the install will be c
 
 ### preuninstall_script/postuninstall_script
 
-pkginfo items can now optionally contain a **preuninstall_script** and/or a **postuninstall_script**. These are embedded shell scripts that are similar to the optional embedded **uninstall_script**.
+pkginfo items can optionally contain a **preuninstall_script** and/or a **postuninstall_script**. These are embedded shell scripts that are similar to the optional embedded **uninstall_script**.
 
 These are executed as root. Assume nothing about the environment, including command paths.
 
