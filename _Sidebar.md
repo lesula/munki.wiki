@@ -90,6 +90,7 @@
   - [CS5 updates](Munki And Adobe CS5 Updates)
   - [CS5 update dependencies](Adobe CS5 Update Dependencies)
   - [CS6](Munki And Adobe CS6)
+  - [CC](Munki And Adobe CC)
 - Microsoft Office
   - [Office 2008](Munki And Office 2008)
   - [Office 2011 updates](Munki And Office 2011 Updates)
