@@ -8,7 +8,7 @@ Munki can install Adobe CC deployment packages generated with Adobe's Creative C
 
 Overview:
 
-1. Use Adobe's Creative Cloud Packager to package your Adobe CC product.
+1. Use Adobe's [Creative Cloud Packager](https://helpx.adobe.com/creative-cloud/packager.html) to package your Adobe CC product.
 2. Use munkiimport to import both the CC product's Install package and the Uninstall package:
 
 ```
