@@ -9,4 +9,4 @@ Later, if you add Munki 2-specific data to your Munki server, any clients runnin
 - Munki (1) can install the Munki 2 tools. Just import them as you would previous versions of Munki.
 - If you use [AutoPkg](https://github.com/autopkg/autopkg) (and you should) add the autopkg/recipes repo and use the munkitools2.munki recipe to import the new tools into your Munki repo.
 - Start importing icons into your Munki repo. See [[Product Icons|Product Icons]] for more info.
-- Add category and developer info to your pkginfo files. Focus initially on item in optional_installs (if you have any).
+- Add category and developer info to your pkginfo files. Focus initially on items in optional_installs (if you have any).
