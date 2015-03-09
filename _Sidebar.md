@@ -72,6 +72,7 @@
 
 ### More
 - [[Troubleshooting]]
+- [[Professional Support]]
 - [[Known Issues and Workarounds]]
 - [[Building Munki|Building Munki]]
 - [[Removing Munki|Removing Munki]]
