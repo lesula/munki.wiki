@@ -1,7 +1,13 @@
 The following companies provide a managed Munki solution, support for your own Munki deployment, or both:
 
+_(These are not recommendations or endorsements, but merely a starting point for your research.)_
+
 UK:
-* http://pebbleit.com / http://salsoftware.com
+* Pebble.it: http://pebbleit.com / http://salsoftware.com
 
 USA:
-* http://bestmacs.com
+* BestMacs: http://bestmacs.com
+* Technology Revealed, LLC.: http://www.technologyrevealed.com
+
+Russia:
+* Forward Media Group: http://www.forwardmg.ru
