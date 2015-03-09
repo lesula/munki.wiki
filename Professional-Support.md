@@ -8,6 +8,10 @@ UK:
 USA:
 * BestMacs: http://bestmacs.com
 * Technology Revealed, LLC.: http://www.technologyrevealed.com
+* VirtuaComputers: http://virtuacomputers.com
+
+Germany:
+* wycomco: http://www.wycomco.de
 
 Russia:
 * Forward Media Group: http://www.forwardmg.ru
