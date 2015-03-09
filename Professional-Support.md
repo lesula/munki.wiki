@@ -1,7 +1,7 @@
 The following companies provide a managed Munki solution, professional support for your own Munki deployment, or both _(These are not recommendations or endorsements, but merely a starting point for your research.)_:
 
 UK:
-* Pebble.it: http://pebbleit.com / http://salsoftware.com
+* pebble.it: http://pebbleit.com / http://salsoftware.com
 
 USA:
 * BestMacs: http://bestmacs.com
