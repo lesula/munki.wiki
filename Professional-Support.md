@@ -4,7 +4,7 @@ UK:
 * pebble.it: http://pebbleit.com / http://salsoftware.com
 
 USA:
-* BestMacs: http://bestmacs.com
+* Mac-MSP: http://mac-msp.com/gruntwork
 * Simply Mac: http://simplymac.com/
 * Technology Revealed, LLC.: http://www.technologyrevealed.com
 * Technolutionary: www.technolutionary.com
