@@ -1,5 +1,4 @@
-The following companies provide a managed Munki solution, support for your own Munki deployment, or both:
-
+The following companies provide a managed Munki solution, professional support for your own Munki deployment, or both:  
 _(These are not recommendations or endorsements, but merely a starting point for your research.)_
 
 UK:
