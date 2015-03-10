@@ -11,6 +11,7 @@ UK:
 
 USA:
 * Mac-MSP: http://mac-msp.com/gruntwork
+* The Linde Group: www.lindegroup.com
 * Simply Mac: http://simplymac.com/
 * Technology Revealed, LLC.: http://www.technologyrevealed.com
 * Technolutionary: www.technolutionary.com
