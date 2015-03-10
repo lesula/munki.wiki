@@ -19,6 +19,7 @@ USA:
 * Simply Mac: http://simplymac.com/
 * Technology Revealed, LLC.: http://www.technologyrevealed.com
 * Technolutionary: www.technolutionary.com
+* Valiant Technology: http://valiant-ny.com
 * VirtuaComputers: http://virtuacomputers.com
 
 Russia:
