@@ -5,7 +5,7 @@ Canada:
 * Harrop Group:  http://www.harropgroup.com
 
 France:
-Cliczone: http://www.cliczone.fr
+* Cliczone: http://www.cliczone.fr
 
 Germany:
 * wycomco: http://www.wycomco.de
