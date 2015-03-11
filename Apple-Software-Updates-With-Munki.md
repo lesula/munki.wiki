@@ -50,7 +50,7 @@ More info on Apple Update Metadata is [[Pkginfo For Apple Software Updates|Pkgin
 
 #### Using the Munki tools only to install Apple Software Updates
 
-With the 0.7.0 release (or later) of the Munki tools, you can use the Munki tools without any Munki repository to install Apple updates. In /Library/Preferences/ManagedPreferences.plist, set `AppleSoftwareUpdatesOnly` to True. 
+You can use the Munki tools without any Munki repository to install Apple updates. In /Library/Preferences/ManagedPreferences.plist, set `AppleSoftwareUpdatesOnly` to True. 
 
 ```bash
 defaults write /Library/Preferences/ManagedInstalls AppleSoftwareUpdatesOnly -bool True
