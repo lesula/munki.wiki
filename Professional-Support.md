@@ -10,6 +10,9 @@ France:
 Germany:
 * wycomco: http://www.wycomco.de
 
+New Zealand:
+* Imagetext Integrated Solutions: http://www.imagetext.co.nz
+
 UK:
 * pebble.it: http://pebbleit.com / http://salsoftware.com
 
