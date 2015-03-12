@@ -11,19 +11,23 @@ I recommend you get a Mac Developer membership and use the version of Xcode avai
 I've had good success with using `munkiimport` to import the Xcode 5 disk image, and then adding the following postinstall_script to the pkginfo:
 
 ```xml
-	<key>postinstall_script</key>
-	<string>#!/bin/sh
+<key>postinstall_script</key>
+<string>#!/bin/sh
+
 # make sure all users on this machine are members of the _developer group
 /usr/sbin/dseditgroup -o edit -a everyone -t group _developer
+
 # enable developer mode
 /usr/sbin/DevToolsSecurity -enable
+
 # accept Xcode license
 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild -license accept
+
 # install embedded packages
-for PKG in `/bin/ls /Applications/Xcode.app/Contents/Resources/Packages/*.pkg` ; do
+for PKG in /Applications/Xcode.app/Contents/Resources/Packages/*.pkg; do
     /usr/sbin/installer -pkg "$PKG" -target /
 done
-    </string>
+</string>
 ```
 
 Depending on your exact needs, you may need to modify this script and/or perform additional tasks.
