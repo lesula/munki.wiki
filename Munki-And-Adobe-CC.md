@@ -62,8 +62,8 @@ Additionally, despite Creative Cloud Packager helpfully providing an uninstaller
 	<string>uninstall_script</string>
 	<key>uninstall_script</key>
 	<string>#!/bin/sh
-rm -rf "/Applications/Adobe Gaming SDK 1.4"
-pkgutil --forget com.adobe.AdobeGamingSDK1.4.pkg
+/bin/rm -rf "/Applications/Adobe Gaming SDK 1.4"
+/usr/sbin/pkgutil --forget com.adobe.AdobeGamingSDK1.4.pkg
 	</string>
 	<key>uninstallable</key>
 	<true/>
@@ -99,8 +99,8 @@ The uninstall package also fails for Lightroom, so an **uninstall_script** is ne
 	<string>uninstall_script</string>
 	<key>uninstall_script</key>
 	<string>#!/bin/sh
-rm -rf "/Applications/Adobe Photoshop Lightroom 5.app"
-pkgutil --forget com.adobe.Lightroom5
+/bin/rm -rf "/Applications/Adobe Photoshop Lightroom 5.app"
+/usr/sbin/pkgutil --forget com.adobe.Lightroom5
 	</string>
 	<key>uninstallable</key>
 	<true/>
@@ -136,8 +136,8 @@ Again, the uninstaller package won't do the right thing, so an **uninstall_scrip
 	<string>uninstall_script</string>
 	<key>uninstall_script</key>
 	<string>#!/bin/sh
-rm -rf "/Applications/Adobe Scout CC.app"
-pkgutil --forget com.adobe.pkg.Scout
+/bin/rm -rf "/Applications/Adobe Scout CC.app"
+/usr/sbin/pkgutil --forget com.adobe.pkg.Scout
 	</string>
 	<key>uninstallable</key>
 	<true/>
