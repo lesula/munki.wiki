@@ -22,7 +22,7 @@ You can import a specific package into Munki using `munkiimport`:
 munkiimport /path/to/Build/AdobeCCProduct_Install.pkg --uninstallpkg /path/to/Build/AdobeCCProduct_Uninstall.pkg
 ```  
 However, this will be quite tedious to do 23 times.  Thankfully, [Tim Sutton](https://github.com/timsutton) wrote a helpful script to automate importing the packages into Munki:
-[https://github.com/timsutton/aamporter/blob/master/scripts/munkiimport_cc_installers.py]()  
+[https://github.com/timsutton/aamporter/blob/master/scripts/munkiimport_cc_installers.py](https://github.com/timsutton/aamporter/blob/master/scripts/munkiimport_cc_installers.py)  
 
 You can make any organization-specific changes by editing [lines 41-44](https://github.com/timsutton/aamporter/blob/master/scripts/munkiimport_cc_installers.py#L41-L44) in the script to set your preferred location, category, and developer.
 
