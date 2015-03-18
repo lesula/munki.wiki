@@ -35,13 +35,88 @@ Execute the script on your CC Packages directory:
 
 Using `munkiimport` above with the correct `--uninstallpkg` switch will produce a working Munki install (and removal) for most of the products.  However, some of the Creative Cloud packages don't contain useful information inside that can generate a sane version number, and some of them don't generate the typical Adobe installs key, due to the way Creative Cloud Packager packages them.  
 
-Specifically, [GamingSDK](https://creative.adobe.com/products/gaming-sdk), [Lightroom 5](http://www.adobe.com/products/photoshop-lightroom.html), and [Scout](https://creative.adobe.com/products/scout) do not generate useful data about their install, which will cause Munki to [loop these installs endlessly](https://github.com/munki/munki/wiki/FAQ#q-munki-successfully-installed-some-software-but-now-each-time-munki-runs-it-wants-to-install-the-software-again-why-is-this).  They also don't provide useful version numbers - munkiimport will automatically pick "1.0.0.0 - Please edit me!" because it can't find a better option.
+Specifically, [Edge Code](https://creative.adobe.com/products/code), [Edge Reflow](https://creative.adobe.com/products/reflow), [GamingSDK](https://creative.adobe.com/products/gaming-sdk), [Lightroom 5](http://www.adobe.com/products/photoshop-lightroom.html), and [Scout](https://creative.adobe.com/products/scout) do not generate useful data about their install, which will cause Munki to [loop these installs endlessly](https://github.com/munki/munki/wiki/FAQ#q-munki-successfully-installed-some-software-but-now-each-time-munki-runs-it-wants-to-install-the-software-again-why-is-this).  They also don't provide useful version numbers - munkiimport will automatically pick "1.0.0.0 - Please edit me!" because it can't find a better option.
 
-Thus, these three products need installs arrays.  These examples below may vary as version numbers are updated, but the process will generally be the same.
+Thus, these products need installs arrays.  These examples below may vary as version numbers are updated, but the process will generally be the same.
+
+**Edge Code CC:**  
+Edge Code installs only a single application, which makes it easy to generate an installs array.  Use `makepkginfo -f /Applications/Adobe\ Edge\ Code\ CC.app`:
+```
+	<key>installs</key>
+	<array>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.adobe.EdgeCode</string>
+			<key>CFBundleName</key>
+			<string>Edge Code</string>
+			<key>CFBundleShortVersionString</key>
+			<string>0.98.0-359086275</string>
+			<key>CFBundleVersion</key>
+			<string>0.98.0-359086275</string>
+			<key>path</key>
+			<string>/Applications/Adobe Edge Code CC.app</string>
+			<key>type</key>
+			<string>application</string>
+			<key>version_comparison_key</key>
+			<string>CFBundleShortVersionString</string>
+		</dict>
+	</array>
+```
+
+Additionally, despite Creative Cloud Packager helpfully providing an uninstaller package, it doesn't actually function properly - running it with Installer.app fails, and removing the package with Munki doesn't remove the installed software.  Instead of relying on it, instead use an **uninstall_script** to delete the folder from /Applications and remove the package receipt:
+```
+	<key>uninstall_method</key>
+	<string>uninstall_script</string>
+	<key>uninstall_script</key>
+	<string>#!/bin/sh
+/bin/rm -rf "/Applications/Adobe Edge Code CC.app"
+/usr/sbin/pkgutil --forget com.adobe.EdgeCode
+	</string>
+	<key>uninstallable</key>
+	<true/>
+```
+
+**Edge Reflow CC:**  
+Edge Reflow has the same problems as Edge Code, but also the same solutions.  Generate the installs array with `makepkginfo -f /Applications/Adobe\ Edge\ Reflow\ CC.app`:
+```
+	<key>installs</key>
+	<array>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.adobe.EdgeReflow</string>
+			<key>CFBundleName</key>
+			<string>Edge Reflow</string>
+			<key>CFBundleShortVersionString</key>
+			<string>0.51</string>
+			<key>CFBundleVersion</key>
+			<string>0.51</string>
+			<key>path</key>
+			<string>/Applications/Adobe Edge Reflow CC.app</string>
+			<key>type</key>
+			<string>application</string>
+			<key>version_comparison_key</key>
+			<string>CFBundleShortVersionString</string>
+		</dict>
+	</array>
+```
+
+Similarly, create an **uninstall_script**:
+```
+	<key>uninstall_method</key>
+	<string>uninstall_script</string>
+	<key>uninstall_script</key>
+	<string>#!/bin/sh
+/bin/rm -rf "/Applications/Adobe Edge Reflow CC.app"
+/usr/sbin/pkgutil --forget com.adobe.pkg.Reflow
+	</string>
+	<key>uninstallable</key>
+	<true/>	
+	<key>version</key>
+```
 
 **GamingSDK:**  
 This doesn't install an application that you can query for a version, but instead includes a text file called `VersionInfo.txt`, which contains the version number in plain text.  As of writing time, the content of that file is "1.4.394", which gives an easy value to use in our pkginfo.  
-Use `makepkginfo -f /Applications/Adobe Gaming SDK 1.4/VersionInfo.txt` to generate a simple md5 hash of it:
+Use `makepkginfo -f /Applications/Adobe\ Gaming SDK\ 1.4/VersionInfo.txt` to generate a simple md5 hash of it:
 ```
 	<key>installs</key>
 	<array>
@@ -56,7 +131,7 @@ Use `makepkginfo -f /Applications/Adobe Gaming SDK 1.4/VersionInfo.txt` to gener
 	</array>
 ```
 
-Additionally, despite Creative Cloud Packager helpfully providing an uninstaller package, it doesn't actually function properly - running it with Installer.app fails, and removing the package with Munki doesn't remove the installed software.  Instead of relying on it, instead use an **uninstall_script** to delete the folder from /Applications and remove the package receipt:  
+As with Edge Code & Edge Reflow, use an **uninstall_script** to delete the folder from /Applications and remove the package receipt:  
 ```
 	<key>uninstall_method</key>
 	<string>uninstall_script</string>
@@ -70,7 +145,7 @@ Additionally, despite Creative Cloud Packager helpfully providing an uninstaller
 ```
 
 **Lightroom 5:**  
-Similarly, use an installs key for Adobe Lightroom 5.  Since Lightroom installs an application that contains an Info.plist which has useful version numbers, using `makepkginfo -f /Applications/Adobe Photoshop Lightroom 5.app` is fruitful:  
+Similarly, use an installs key for Adobe Lightroom 5.  Since Lightroom installs an application that contains an Info.plist which has useful version numbers, using `makepkginfo -f /Applications/Adobe\ Photoshop\ Lightroom\ 5.app` is fruitful:  
 ```
 	<key>installs</key>
 	<array>
@@ -107,7 +182,7 @@ The uninstall package also fails for Lightroom, so an **uninstall_script** is ne
 ```
 
 **Scout:**  
-Scout requires an installs key as well, but also installs an application with sane version info contained inside the Info.plist, which makes `makepkginfo -f /Applications/Adobe Scout CC.app` helpful:
+Scout requires an installs key as well, but also installs an application with sane version info contained inside the Info.plist, which makes `makepkginfo -f /Applications/Adobe\ Scout\ CC.app` helpful:
 ```
 	<key>installs</key>
 	<array>
