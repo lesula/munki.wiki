@@ -257,7 +257,7 @@ sudo rm –r /Applications/Firefox.app
 
 Then run `/usr/local/munki/managedsoftwareupdate` again – you should see it being downloaded as in the example above.
 
-#### Demonstrating Managed Software Update.app
+#### Demonstrating Managed Software Center.app
 
 We ran `managedsoftwareupdate` from the command line and verified that the munki client tools could talk to our munki server and download the Firefox package. But, as we’ve noted, `managedsoftwareupdate` did not actually install Firefox. We could call `managedsoftwareupdate` again, this time passing it the `-–installonly` flag to make it install what it just downloaded. But instead, we’re going to introduce another tool – the one “regular” users would interact with – Managed Software Center.app. You’ll find it in the `/Applications` folder. Double-click it to launch it. 
 
