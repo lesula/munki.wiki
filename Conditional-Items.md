@@ -214,7 +214,7 @@ This last example, shows a custom condition used as a "conditional_item" within 
         <array>
             <string>TestPackage</string>
         </array>
-    <dict>
+    </dict>
 </array>
 ````
 
