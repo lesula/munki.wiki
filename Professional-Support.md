@@ -13,6 +13,9 @@ Germany:
 New Zealand:
 * Imagetext Integrated Solutions: http://www.imagetext.co.nz
 
+Sweden:
+* Dicom Data: http://www.dicom.se (Stockholm)
+
 UK:
 * pebble.it: http://pebbleit.com / http://salsoftware.com
 
