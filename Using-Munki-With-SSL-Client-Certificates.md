@@ -16,7 +16,7 @@ The examples and tools referenced in this document are based on the builtin Apac
 
 To complete this demo, you will be required to download the provided materials.
 
- ==== [Click here to download the materials used in this demo.](http://munki.googlecode.com/files/UsingMunkiWithSSLClientCertificates-demo.zip) ====
+ ==== [Click here to download the materials used in this demo.](https://github.com/munki/contrib/raw/master/UsingMunkiWithSSLClientCertificates-demo.zip) ====
 
 Once you have downloaded the materials, unpack them, you can put them anywhere you like. When you have completed the initial setup, you will migrate the materials to a more appropriate location.
 
