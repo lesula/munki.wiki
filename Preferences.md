@@ -118,18 +118,20 @@ This key provides the ability to specify custom HTTP headers to be sent with all
 
 One could use this to obtain a cookie in a preflight script and update ManagedInstalls.plist with the appropriate header.  However, it is recommended that you use Secure Config for sensitive data (i.e. cookie) since ManagedInstalls.plist is world-readable.
 
-#### Secure Config
+#### Secure Configuration
 
-This feature is completely optional, and is enabled purely by the presence of the config.
+If there are parts of your Munki configuration you consider sensitive information (for example, repo authentication information, special HTTP headers, or even the Munki repo URLs), instead of storing those preferences in the world-readable `/Library/Preferences/ManagedInstalls.plist` file, you can use a more secure location for some Munki preferences: `/var/root/Library/Preferences/ManagedInstalls.plist`.
 
-Munki will check for the existence of a configuration plist in the following secure location:
-`/private/var/root/Library/Preferences/ManagedInstalls.plist`
+Use of this alternate preferences location is completely optional. If you do decide to use it, make sure you fully understand the implications.
 
-This feature is necessary since `/Library/Preferences` is not meant for secure data, and `defaults write` sets plists to world-readable.  The secure config is protected by permissions of the `/private/var/root` directory, so file permissions are not a concern.
+Munki uses Apple's `defaults` mechanism to store and access its preferences. Since the core Munki tools run as root, they can access preferences from this file: `/private/var/root/Library/Preferences/ManagedInstalls.plist` as well as the "normal" `/Library/Preferences/ManagedInstalls.plist` file.
 
-**Note**: configs are loaded from the secure ManagedInstalls.plist **after** the regular ManagedInstalls.plist, so any configs set here will overwrite configs defined in ManagedInstalls.plist!
+Non-admin users of machines managed by Munki will not be able to access or read the contents of `/private/var/root/Library/Preferences/ManagedInstalls.plist`, so this provides some additional security for possibly sensitive preference values.
 
-**Note**: the following configs are **required** in /Library/Preferences/ManagedInstalls.plist (or set via MCX), as the GUI portion of Munki runs as the logged in user, not root. **Do not** place them in the secure plist, or you may encounter unexpected behavior from Managed Software Update.app:
+**Note**: preferences defined in `/var/root/Library/Preferences/ManagedInstalls.plist` have a higher precedence than those defined `/Library/Preferences/ManagedInstalls.plist`, so any preferences set here will override preferences defined in `/Library/Preferences/ManagedInstalls.plist`! This might confuse you or other admins who think only to look in `/Library/Preferences/ManagedInstalls.plist` and forget that some preferences are also defined in `/private/var/root/Library/Preferences/ManagedInstalls.plist`.
+
+**VERY IMPORTANT NOTE**: the following configs are **required** to be defined in `/Library/Preferences/ManagedInstalls.plist` (or set via MCX), as the GUI portion of Munki runs as the logged in user, not root. **Do not** place them in `/var/root/Library/Preferences/ManagedInstalls.plist`, or you may encounter unexpected behavior from Managed Software Update.app/Managed Software Center.app, since it can't read the contents of `/var/root/Library/Preferences/ManagedInstalls.plist`:
+
 - ManagedInstallDir
 - InstallAppleSoftwareUpdates
 - AppleUpdatesOnly
