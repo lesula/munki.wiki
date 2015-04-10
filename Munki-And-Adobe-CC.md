@@ -39,7 +39,7 @@ Specifically, [Adobe Acrobat Pro DC](https://creative.adobe.com/products/acrobat
 
 Thus, these products need installs arrays.  These examples below may vary as version numbers are updated, but the process will generally be the same.
 
-**Acrobat Pro DC:**
+**Acrobat Pro DC:**  
 Acrobat Pro DC installs two applications, "Adobe Acrobat.app" and "Acrobat Distiller.app" (and a shortcut to its uninstaller, contained inside the "Adobe Acrobat.app").  Use `makepkginfo -f /Applications/Adobe\ Acrobat\ DC/Adobe\ Acrobat.app` and `makepkginfo -f /Applications/Adobe\ Acrobat\ DC/Acrobat\ Distiller.app` to get the installs arrays and useful version number:
 ```
 	<key>installs</key>
