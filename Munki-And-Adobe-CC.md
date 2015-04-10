@@ -135,7 +135,13 @@ Despite Creative Cloud Packager helpfully providing an uninstaller package, it d
 
 Since an installs array is present, the receipts won't be used to determine if the program is installed - but can be used to remove it on demand.
 
-Unfortunately, the last thing left is that it creates an alias to the Uninstaller application, and this is not installed by package.  Thus, despite removing the packages, /Applications/Adobe Acrobat DC/ is still present, and contains a broken alias.
+Unfortunately, the last thing left is that it creates an alias to the Uninstaller application, and this is not installed by package.  Thus, despite removing the packages, /Applications/Adobe Acrobat DC/ is still present, and contains a broken alias.  It can be removed using a postuninstall_script:
+```
+	<key>postuninstall_script</key>
+	<string>#!/bin/sh
+/bin/rm -rf /Applications/Adobe\ Acrobat\ DC/
+	</string>
+```
 
 **Edge Code CC:**  
 Edge Code installs only a single application, which makes it easy to generate an installs array.  Use `makepkginfo -f /Applications/Adobe\ Edge\ Code\ CC.app`:
