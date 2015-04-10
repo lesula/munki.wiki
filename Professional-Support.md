@@ -2,32 +2,33 @@ The following companies provide a managed Munki solution, professional support f
 _(These are not recommendations or endorsements, but merely a starting point for your research)_:
 
 Canada:
-* Harrop Group:  http://www.harropgroup.com
+* [Harrop Group](http://www.harropgroup.com)
+* [iAdvance IT](http://iAdvanceIT.ca) (Ontario)
 
 France:
-* Cliczone: http://www.cliczone.fr
+* [Cliczone](http://www.cliczone.fr)
 
 Germany:
-* wycomco: http://www.wycomco.de
+* [wycomco](http://www.wycomco.de)
 
 New Zealand:
-* Imagetext Integrated Solutions: http://www.imagetext.co.nz
+* [Imagetext Integrated Solutions](http://www.imagetext.co.nz)
 
 Sweden:
-* Dicom Data: http://www.dicom.se (Stockholm)
+* [Dicom Data](http://www.dicom.se) (Stockholm)
 
 UK:
-* pebble.it: http://pebbleit.com / http://salsoftware.com
+* [pebble.it](http://pebbleit.com) (also: http://salsoftware.com)
 
 USA:
-* Helix Systems: http://helixsystemsinc.com/
-* The Linde Group: http://www.lindegroup.com
-* Mac-MSP: http://mac-msp.com/gruntwork
-* Simply Mac: http://simplymac.com/
-* Technology Revealed, LLC.: http://www.technologyrevealed.com
-* Technolutionary: http://www.technolutionary.com
-* Valiant Technology: http://valiant-ny.com
-* VirtuaComputers: http://virtuacomputers.com
+* [Helix Systems](http://helixsystemsinc.com/)
+* [The Linde Group](http://www.lindegroup.com)
+* [Mac-MSP](http://mac-msp.com/gruntwork)
+* [Simply Mac](http://simplymac.com/)
+* [Technology Revealed, LLC.](http://www.technologyrevealed.com)
+* [Technolutionary](http://www.technolutionary.com)
+* [Valiant Technology](http://valiant-ny.com)
+* [VirtuaComputers](http://virtuacomputers.com)
 
 Russia:
-* Forward Media Group: http://www.forwardmg.ru
+* [Forward Media Group](http://www.forwardmg.ru)
