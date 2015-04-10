@@ -92,6 +92,51 @@ Notice that Adobe did something stupid, which is to put a series of extraneous s
 
 At least now there's a useful version number, which can replace the "1.0.0.0 - please edit me!" version that munkiimport tried to guess.
 
+Despite Creative Cloud Packager helpfully providing an uninstaller package, it doesn't actually function properly - it won't actually remove Acrobat Acrobat Pro DC.  However, Acrobat DC does install a number of receipts which list all of the files it brings along for the ride (all 10696 of them!).  You can see this using `pkgutil --pkgs | grep -i com.adobe.acrobat`.  These receipts can be put into a receipts array, which can be used for the "removepackages" uninstall method:
+```
+	<key>receipts</key>
+	<array>
+		<dict>
+			<key>packageid</key>
+			<string>com.adobe.acrobat.DC.viewer.app.pkg.MUI</string>
+			<key>version</key>
+			<string>15.007.20033</string>
+		</dict>
+		<dict>
+			<key>packageid</key>
+			<string>com.adobe.acrobat.DC.viewer.appsupport.pkg.MUI</string>
+			<key>version</key>
+			<string>15.007.20033</string>
+		</dict>
+		<dict>
+			<key>packageid</key>
+			<string>com.adobe.acrobat.DC.viewer.browser.pkg.MUI</string>
+			<key>version</key>
+			<string>15.007.20033</string>
+		</dict>
+		<dict>
+			<key>packageid</key>
+			<string>com.adobe.acrobat.DC.viewer.print_automator.pkg.MUI</string>
+			<key>version</key>
+			<string>15.007.20033</string>
+		</dict>
+		<dict>
+			<key>packageid</key>
+			<string>com.adobe.acrobat.DC.viewer.print_pdf_services.pkg.MUI</string>
+			<key>version</key>
+			<string>15.007.20033</string>
+		</dict>
+	</array>
+	<key>uninstall_method</key>
+	<string>removepackages</string>
+	<key>uninstallable</key>
+	<true/>
+```
+
+Since an installs array is present, the receipts won't be used to determine if the program is installed - but can be used to remove it on demand.
+
+Unfortunately, the last thing left is that it creates an alias to the Uninstaller application, and this is not installed by package.  Thus, despite removing the packages, /Applications/Adobe Acrobat DC/ is still present, and contains a broken alias.
+
 **Edge Code CC:**  
 Edge Code installs only a single application, which makes it easy to generate an installs array.  Use `makepkginfo -f /Applications/Adobe\ Edge\ Code\ CC.app`:
 ```
