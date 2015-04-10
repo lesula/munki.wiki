@@ -35,9 +35,62 @@ Execute the script on your CC Packages directory:
 
 Using `munkiimport` above with the correct `--uninstallpkg` switch will produce a working Munki install (and removal) for most of the products.  However, some of the Creative Cloud packages don't contain useful information inside that can generate a sane version number, and some of them don't generate the typical Adobe installs key, due to the way Creative Cloud Packager packages them.  
 
-Specifically, [Edge Code](https://creative.adobe.com/products/code), [Edge Reflow](https://creative.adobe.com/products/reflow), [GamingSDK](https://creative.adobe.com/products/gaming-sdk), [Lightroom 5](http://www.adobe.com/products/photoshop-lightroom.html), and [Scout](https://creative.adobe.com/products/scout) do not generate useful data about their install, which will cause Munki to [loop these installs endlessly](https://github.com/munki/munki/wiki/FAQ#q-munki-successfully-installed-some-software-but-now-each-time-munki-runs-it-wants-to-install-the-software-again-why-is-this).  They also don't provide useful version numbers - munkiimport will automatically pick "1.0.0.0 - Please edit me!" because it can't find a better option.
+Specifically, [Adobe Acrobat Pro DC](https://creative.adobe.com/products/acrobat), [Edge Code](https://creative.adobe.com/products/code), [Edge Reflow](https://creative.adobe.com/products/reflow), [GamingSDK](https://creative.adobe.com/products/gaming-sdk), [Lightroom 5](http://www.adobe.com/products/photoshop-lightroom.html), and [Scout](https://creative.adobe.com/products/scout) do not generate useful data about their install, which will cause Munki to [loop these installs endlessly](https://github.com/munki/munki/wiki/FAQ#q-munki-successfully-installed-some-software-but-now-each-time-munki-runs-it-wants-to-install-the-software-again-why-is-this).  They also don't provide useful version numbers - munkiimport will automatically pick "1.0.0.0 - Please edit me!" because it can't find a better option.
 
 Thus, these products need installs arrays.  These examples below may vary as version numbers are updated, but the process will generally be the same.
+
+**Acrobat Pro DC:**
+Acrobat Pro DC installs two applications, "Adobe Acrobat.app" and "Acrobat Distiller.app" (and a shortcut to its uninstaller, contained inside the "Adobe Acrobat.app").  Use `makepkginfo -f /Applications/Adobe\ Acrobat\ DC/Adobe\ Acrobat.app` and `makepkginfo -f /Applications/Adobe\ Acrobat\ DC/Acrobat\ Distiller.app` to get the installs arrays and useful version number:
+```
+	<key>installs</key>
+	<array>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.adobe.Acrobat.Pro</string>
+			<key>CFBundleName</key>
+			<string>Acrobat Pro</string>
+			<key>CFBundleShortVersionString</key>
+			<string>15.007.20033</string>
+			<key>CFBundleVersion</key>
+			<string>15.007.20033</string>
+			<key>minosversion</key>
+			<string>10 . 4 . 3</string>
+			<key>path</key>
+			<string>/Applications/Adobe Acrobat DC/Adobe Acrobat.app</string>
+			<key>type</key>
+			<string>application</string>
+			<key>version_comparison_key</key>
+			<string>CFBundleShortVersionString</string>
+		</dict>
+	</array>
+```
+
+Notice that Adobe did something stupid, which is to put a series of extraneous spaces inside the minosversion for the app bundle - "10 . 4 . 3."  Same thing happens with Acrobat Distiller.app:
+```
+	<key>installs</key>
+	<array>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.adobe.distiller</string>
+			<key>CFBundleName</key>
+			<string>Distiller</string>
+			<key>CFBundleShortVersionString</key>
+			<string>15.007.20033</string>
+			<key>CFBundleVersion</key>
+			<string>15.007.20033</string>
+			<key>minosversion</key>
+			<string>10 . 4 . 3</string>
+			<key>path</key>
+			<string>/Applications/Adobe Acrobat DC/Acrobat Distiller.app</string>
+			<key>type</key>
+			<string>application</string>
+			<key>version_comparison_key</key>
+			<string>CFBundleShortVersionString</string>
+		</dict>
+	</array>
+```
+
+At least now there's a useful version number, which can replace the "1.0.0.0 - please edit me!" version that munkiimport tried to guess.
 
 **Edge Code CC:**  
 Edge Code installs only a single application, which makes it easy to generate an installs array.  Use `makepkginfo -f /Applications/Adobe\ Edge\ Code\ CC.app`:
