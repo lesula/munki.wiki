@@ -76,7 +76,7 @@ http://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/Predicate
 
   - Booleans are indicated as TRUE or FALSE (and have no quotes, or they'd be strings!): `some_custom_condition == TRUE`
 
-  - Dates are possible, but you need to cast them from : `date > CAST("2013-01-02T00:00:00Z", "NSDate")`
+  - Dates are possible, but you need to cast them from ISO 8601 strings: `date > CAST("2013-01-02T00:00:00Z", "NSDate")`
 
 #### Admin Provided Conditions
 
