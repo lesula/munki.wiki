@@ -58,6 +58,16 @@ Currently available built-in attributes for conditional comparison:
 | serial_number | string | Machine serial number | serial_number == "W9999999U2P" |
 | date | UTC date string | Date and time. Note the special syntax required to cast a string into an NSDate object. | date > CAST("2013-01-02T00:00:00Z", "NSDate") |
 
+**Literal types**
+
+  - Strings are delimited by either single or double-quotes: `os_vers BEGINSWITH "10.7"`
+
+  - Integers have no quotes: `os_vers_major == 10`
+
+  - Booleans are indicated as TRUE or FALSE (and have no quotes, or they'd be strings!): `some_custom_condition == TRUE`
+
+  - Dates are possible, but you need to cast them from : `date > CAST("2013-01-02T00:00:00Z", "NSDate")`
+
 **Notes**
 
 The date attribute was added in 0.8.4.1691.0. The date string must be written in UTC format, but is interpreted as a local date/time.
