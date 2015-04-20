@@ -143,6 +143,19 @@ Unfortunately, the last thing left is that it creates an alias to the Uninstalle
 	</string>
 ```
 
+*Note about Acrobat DC and Acrobat Pro 11*: Acrobat Pro 11 uses a similar installs key in its pkginfo:
+```
+	<key>installs</key>
+	<array>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.adobe.Acrobat.Pro</string>
+			<key>CFBundleName</key>
+			<string>Acrobat</string>
+			...
+```
+If your pkginfo for Acrobat Pro 11 has an installs array that contains these two elements, Acrobat Pro 11 will also (erroneously) report that it is installed and can be removed if Acrobat Pro DC is installed.  To address this issue (if you offer optional installs of both Acrobat Pro 11 and Acrobat Pro DC), remove the two keys above from the Acrobat Pro 11 installs array, to force Munki to verify based entirely on path.
+
 **Edge Code CC:**  
 Edge Code installs only a single application, which makes it easy to generate an installs array.  Use `makepkginfo -f /Applications/Adobe\ Edge\ Code\ CC.app`:
 ```
