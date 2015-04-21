@@ -121,6 +121,6 @@ if (sys.argv[1] != "logoutinstall") and (sys.argv[1] != "installwithnologout"):
                 break
 ```
 
-If this technique is used in conjunction with [DynamicClientConfigurationsViaPreflightScripting](http://code.google.com/p/munki/wiki/DynamicClientConfigurationsViaPreflightScripting) then we have an extremely dynamic configuration with global configuration options and client -> manifest linking all handled by just 2 extra files on the server with 1 preflight script on the client.
+If this technique is used in conjunction with [Dynamic Client Configurations Via Preflight Scripting](Dynamic-Client-Configurations-Via-Preflight-Scripting) then we have an extremely dynamic configuration with global configuration options and client -> manifest linking all handled by just 2 extra files on the server with 1 preflight script on the client.
 
 Client configuration in this setup then becomes a simple matter of dropping a preflight script into the /usr/local/munki directory. As long as the preflight script is there, the client will always download the newest configuration from the server, and it will always link the right manifest to the client.
