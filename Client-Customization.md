@@ -166,7 +166,7 @@ unzip -l site_default.zip
 ```
 You'll see a listing of the archive contents.
 
-A sample archive is here: http://downloads.munki.googlecode.com/git/site_default.zip
+A sample archive is here: https://github.com/munki/contrib/raw/master/site_default.zip
 
 ### Making client customization archives available to clients
 
