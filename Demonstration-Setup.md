@@ -224,7 +224,7 @@ Now the moment of truth: let’s run the Munki client from the command line.
 sudo /usr/local/munki/managedsoftwareupdate 
 Managed Software Update Tool
 Copyright 2010-2014 The Munki Project
-http://code.google.com/p/munki
+https://github.com/munki/munki
     
 Downloading Firefox 33.0.2.dmg...
     0..20..40..60..80..100
@@ -244,7 +244,7 @@ But what if instead when you run `managedsoftwareupdate` you see this:
 sudo /usr/local/munki/managedsoftwareupdate 
 Managed Software Update Tool
 Copyright 2010-2014 The Munki Project
-http://code.google.com/p/munki
+https://github.com/munki/munki
     
 No changes to managed software are available.
 ```
