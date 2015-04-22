@@ -261,43 +261,6 @@ As with Edge Code & Edge Reflow, use an **uninstall_script** to delete the folde
 	<true/>
 ```
 
-**Lightroom 5:**  
-Similarly, use an installs key for Adobe Lightroom 5.  Since Lightroom installs an application that contains an Info.plist which has useful version numbers, using `makepkginfo -f /Applications/Adobe\ Photoshop\ Lightroom\ 5.app` is fruitful:  
-```
-	<key>installs</key>
-	<array>
-		<dict>
-			<key>CFBundleIdentifier</key>
-			<string>com.adobe.Lightroom5</string>
-			<key>CFBundleShortVersionString</key>
-			<string>Adobe Photoshop Lightroom 5.7.1 [994773]</string>
-			<key>CFBundleVersion</key>
-			<string>5.7.1</string>
-			<key>minosversion</key>
-			<string>10.6.8</string>
-			<key>path</key>
-			<string>/Applications/Adobe Photoshop Lightroom 5.app</string>
-			<key>type</key>
-			<string>application</string>
-			<key>version_comparison_key</key>
-			<string>CFBundleVersion</string>
-		</dict>
-	</array>
-```
-
-The uninstall package also fails for Lightroom, so an **uninstall_script** is necessary:
-```
-	<key>uninstall_method</key>
-	<string>uninstall_script</string>
-	<key>uninstall_script</key>
-	<string>#!/bin/sh
-/bin/rm -rf "/Applications/Adobe Photoshop Lightroom 5.app"
-/usr/sbin/pkgutil --forget com.adobe.Lightroom5
-	</string>
-	<key>uninstallable</key>
-	<true/>
-```
-
 **Scout:**  
 Scout requires an installs key as well, but also installs an application with sane version info contained inside the Info.plist, which makes `makepkginfo -f /Applications/Adobe\ Scout\ CC.app` helpful:
 ```
