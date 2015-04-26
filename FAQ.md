@@ -32,7 +32,7 @@ See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-
 
 ##### Q: How often do Munki clients check for updates?
 
-**A**: On average, once an hour. The exact time between checks is randomized somewhat to prevent every client from hitting the Munki server all at once. A launchd job defined at /Library/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist runs once an hour. It, in turn, calls /usr/local/munki/updatecheckhelper, which sleeps a random time between 0 and 60 minutes before checking with the server. This means that the time between any two Munki runs can vary from a few minutes to almost two hours.
+**A**: On average, once an hour. The exact time between checks is randomized somewhat to prevent every client from hitting the Munki server all at once. A launchd job defined at [/Library/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist](https://github.com/munki/munki/blob/master/launchd/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist) runs at every 10 past the hour (e.g. 9:10). It, in turn, calls [/usr/local/munki/supervisor](https://github.com/munki/munki/blob/master/code/client/supervisor), which sleeps a random time between 0 and 60 minutes (3600 seconds, to be exact) before performing an 'auto' run. This means that the time between any two Munki runs can vary from a few minutes to almost an hour.
 
 ##### Q:  How is a user notified of available updates?
 
