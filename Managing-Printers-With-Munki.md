@@ -2,20 +2,273 @@ _How to add, remove, and manage printers with Munki._
 
 ### Introduction
 
-Why add and remove printers using Munki? Why not just use MCX?
+Why add and remove printers using Munki? Why not just use MCX/Profiles?
 
-One major issue with managing printer lists with MCX is if the driver file isn't installed on the client system prior to the printer, the printer will be added using the Generic Printer Driver. Even if the printer driver file is installed later the printer continues to use the Generic Printer Driver. Using Munki, the administrator can make the drivers be required to be installed ahead of time.
+One major issue with managing printer lists with MCX or Profiles is if the driver file isn't installed on the client system prior to the printer, the printer will be added using the Generic Printer Driver. Even if the printer driver file is installed later the printer continues to use the Generic Printer Driver. Using Munki, the administrator can make the drivers be required to be installed ahead of time.
 
-### printer-pkginfo Method
+### Automated Scripts Method
 
 Graham Gilbert has created a script to automate this for the Munki administrator. printer-pkginfo can be [found here](https://github.com/grahamgilbert/printer-pkginfo).
 
 1. Download the zip file, and uncompress it.
 2. Modify example .plist file to include your version number, name, queue name, display name, path to driver file, cosmetic location, address, and any required pkgs for Munki to install prior to the printers.
-3. In Terminal navigate to the directory housing the python script `./printer-pkginfo --plist /PATH/TO/example-hp4100.plist -> PATH/TO/example_pkginfo-1.0.plist`
-4. Run makecatalogs 
+3. In Terminal navigate to the directory housing the python script `./printer-pkginfo --plist /PATH/TO/example-hp4100.plist -> PATH/TO/example_pkginfo-1.0.plist`.
+4. Run `makecatalogs`.
 
-### PKG Method
+Nick McSpadden has also created a similar script, [PrinterGenerator](https://github.com/nmcspadden/PrinterGenerator), that leverages the "nopkg" method described below.
+
+1. PrinterGenerator accepts command line options, or a path to a CSV file that lists all the necessary fields for your printers.
+2. Use PrinterGenerator to produce your .pkginfo files: `./printer_generator.py --csv /PATH/TO/printers.csv`
+3. Copy your pkginfo files into your Munki repository, somewhere in your `munki/pkgsinfo/` directory.
+4. Run `makecatalogs`.
+
+### nopkg Method
+
+As of Munki 0.8.3.1634, there is now a "nopkg" type for package-free installation.  This allows us to run scripts directly in Munki without having to create packages to install.  We can use this "nopkg" type to run all of our printer installs from Munki pkginfos, which allows for easy editing in the future.
+
+There are some pros and cons to this approach, but here's the method.
+
+#### Concepts Behind Installing Printers Using nopkg
+
+Normally, when installing packages with Munki, we check receipts or installs arrays to determine whether an install/update is necessary.  Payload-free packages don't leave receipts, so we'd use an installs array.  With nopkg, we can't use receipts because no packages are being installed, so we have to have the logic take place in an installcheck_script instead.
+
+We can use the installcheck_script to determine:
+1. Does the printer currently exist on the system?
+2. Do the current options of the printer match our specified set of options?
+
+From there, the postinstall_script can actually make the necessary changes by removing any existing matching printer queue and then adding it, with all specified options.
+
+Lastly, the uninstall_script makes it easy to delete the queue by using `lpadmin -x`.
+
+#### How the "nopkg" Pkginfo Works
+
+1) The `installcheck_script` should check the options of the printer.  Note that we don't have to separately call `lpstat` to determine if the printer is installed, because `lpoptions` will exit non-zero if the print queue name doesn't exist.  If you have no printer options to specify, just leave the printerOptions dictionary empty:  
+
+```python
+#!/usr/bin/python
+import subprocess
+import sys
+
+printerOptions = { }
+
+cmd = ['/usr/bin/lpoptions', '-p', 'PRINTERNAME', '-l']
+proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+(lpoptOut, lpoptErr) = proc.communicate()
+
+if lpoptErr:
+    sys.exit(0)
+
+for option in lpoptOut.splitlines():
+    for myOption in printerOptions.keys():
+        optionName = option.split("/", 1)[0]
+        optionValues = option.split("/",1)[1].split(":")[1].strip().split(" ")
+        for opt in optionValues:
+            if "*" in opt:
+                actualOptionValue = opt.replace('*', '')
+                break
+        if optionName == myOption:
+            if not printerOptions[myOption] == actualOptionValue:
+                sys.exit(0)
+                
+sys.exit(1)
+```
+
+2) The postinstall_script is where the print queue is installed.  If it already exists, remove it first and then reinstall:
+
+```python
+#!/usr/bin/python
+import subprocess
+import sys
+
+# Populate these options if you want to set specific options for the printer. E.g. duplexing installed, etc.
+printerOptions = { OPTIONS }
+
+cmd = [ '/usr/bin/lpadmin', '-x', 'PRINTERNAME' ]
+proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+(lpadminxOut, lpadminxErr) = proc.communicate()
+
+# Install the printer
+cmd = [ '/usr/sbin/lpadmin',
+        '-p', 'PRINTERNAME',
+        '-L', 'LOCATION',
+        '-D', 'DISPLAY_NAME',
+        '-v', 'lpd://ADDRESS',
+        '-P', '/Library/Printers/PPDs/Contents/Resources/DRIVER',
+        '-E',
+        '-o', 'printer-is-shared=false',
+        '-o', 'printer-error-policy=abort-job' ]
+
+for option in printerOptions.keys():
+    cmd.append("-o")
+    cmd.append(str(option) + "=" +  str(printerOptions[option]))
+
+proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+(lpadminOut, lpadminErr) = proc.communicate()
+
+if lpadminErr:
+    print "Error: %s" % lpadminErr
+    sys.exit(1)
+print "Results: %s" % lpadminOut    
+sys.exit(0)
+```
+
+3) The uninstall_script is very simple:
+
+```bash
+#!/bin/bash
+/usr/sbin/lpadmin -x PRINTERNAME
+```
+
+4) The complete pkginfo looks more like this:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>autoremove</key>
+	<false/>
+	<key>catalogs</key>
+	<array>
+		<string>testing</string>
+	</array>
+	<key>description</key>
+	<string>DESCRIPTION</string>
+	<key>display_name</key>
+	<string>DISPLAY_NAME</string>
+	<key>installcheck_script</key>
+	<string>#!/usr/bin/python
+import subprocess
+import sys
+
+printerOptions = { OPTIONS }
+
+cmd = ['/usr/bin/lpoptions', '-p', 'PRINTERNAME', '-l']
+proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+(lpoptOut, lpoptErr) = proc.communicate()
+
+if lpoptErr:
+    sys.exit(0)
+
+for option in lpoptOut.splitlines():
+    for myOption in printerOptions.keys():
+        optionName = option.split("/", 1)[0]
+        optionValues = option.split("/",1)[1].split(":")[1].strip().split(" ")
+        for opt in optionValues:
+            if "*" in opt:
+                actualOptionValue = opt.replace('*', '')
+                break
+        if optionName == myOption:
+            if not printerOptions[myOption] == actualOptionValue:
+                sys.exit(0)
+                
+sys.exit(1)</string>
+	<key>installer_type</key>
+	<string>nopkg</string>
+	<key>minimum_os_version</key>
+	<string>10.7.0</string>
+	<key>name</key>
+	<string>AddPrinter-PRINTERNAME</string>
+	<key>postinstall_script</key>
+	<string>#!/usr/bin/python
+import subprocess
+import sys
+
+# Populate these options if you want to set specific options for the printer. E.g. duplexing installed, etc.
+printerOptions = { OPTIONS }
+
+cmd = [ '/usr/bin/lpadmin', '-x', 'PRINTERNAME' ]
+proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+(lpadminxOut, lpadminxErr) = proc.communicate()
+
+# Install the printer
+cmd = [ '/usr/sbin/lpadmin',
+        '-p', 'PRINTERNAME',
+        '-L', 'LOCATION',
+        '-D', 'DISPLAY_NAME',
+        '-v', 'lpd://ADDRESS',
+        '-P', '/Library/Printers/PPDs/Contents/Resources/DRIVER',
+        '-E',
+        '-o', 'printer-is-shared=false',
+        '-o', 'printer-error-policy=abort-job' ]
+
+for option in printerOptions.keys():
+    cmd.append("-o")
+    cmd.append(str(option) + "=" +  str(printerOptions[option]))
+
+proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+(lpadminOut, lpadminErr) = proc.communicate()
+
+if lpadminErr:
+    print "Error: %s" % lpadminErr
+    sys.exit(1)
+print "Results: %s" % lpadminOut    
+sys.exit(0)</string>
+	<key>unattended_install</key>
+	<true/>
+	<key>uninstall_method</key>
+	<string>uninstall_script</string>
+	<key>uninstall_script</key>
+	<string>#!/bin/bash
+/usr/sbin/lpadmin -x PRINTERNAME</string>
+	<key>uninstallable</key>
+	<true/>
+	<key>version</key>
+	<string>VERSION</string>
+</dict>
+</plist>
+``` 
+
+This pkginfo makes it an unattended_install, which means it'll trigger even if a user is logged in, without requiring the GUI to activate. It's also an unattended_uninstall, so it can also be removed without user intervention.
+
+The important parts to change:
+
+* **DESCRIPTION** - This is the cosmetic description in Munki.
+* **DISPLAY_NAME** - The name that users see in Managed Software Center.
+* **PRINTERNAME** - This is the name of the print queue itself.
+* **VERSION** - The version number of the pkginfo.  When updating this pkginfo, make sure you update the version accordingly, for your own sanity.
+* **LOCATION** - The location of the printer as displayed in the System Preferences.
+* **ADDRESS** - The IP or DNS address of the printer to add.
+* **DRIVER** - The name of the driver file used for this printer.
+* **OPTIONS** - A dictionary of options to configure the printer with on creation.  Since this is a Python dictionary, it should look like "HPOptionDuplexer":"True" for each option you want to specify, comma-separated. See the section below for more details.
+
+5) Throw your pkginfo into your Munki repo and run `makecatalogs`.  Add it to a manifest, and test it out!
+
+#### Pros & Cons to the nopkg Approach
+
+The advantage to using the nopkg method is that all of your logic is being done in the pkginfo directly.  To make any changes to the process simply involves editing the pkginfo.  You don't have to rebuild packages when you make these changes.
+
+This solution offers a bit more flexibility than rebuilding packages, because there's no intermediate step between making changes and seeing results on end clients.  
+
+The disadvantage is that your printer installation is tethered to Munki compatibility only.  If you built standard Apple packages, you could optionally use any tool that supports package installation to install these printers - ARD, Casper, even a thumb drive and double clicking and going through Installer.app.  If you have a need to install printers without always being able to use Munki, consider building a package that runs the postinstall-script from above instead.
+
+##### An important note about printer drivers and `lpadmin`
+
+If the printer driver that is specified is not installed at the time `lpadmin` installs the printer, you won't see it show up in the Printers pane of the System Preferences.  However, you will still see it listed via `lpstat` or `lpinfo` - which is why Munki may think the printer is installed, even if your users can't actually use it.  
+
+In other words, it's import that `/Library/Printers/PPDs/Contents/Resources/DRIVER` exists *before* you use `lpadmin` to install a printer using that driver. You can do this with Munki logic, by adding a "Requires" array and adding your printer driver packages to it, which will guarantee that the printer won't be installed until after Munki has successfully installed the driver.
+
+### How do I find out what options are available to configure the printer with (Duplex, etc.)?
+
+Install the printer in question on your system first.
+
+Then in terminal:
+```bash
+lpoptions -p YOUR_CUPS_PRINTER_QUEUE_NAME -l
+```
+This command will output a list of configurable options for your printer.
+So if the output is this:
+```bash
+BRMonoColor/Color/Grayscale: *Color Mono
+BRSlowDrying/Slow Drying Paper: *OFF ON
+```
+You could set the options variables in the above script to look like this:
+```python
+printerOptions = { "BRMonoColor":"Color", "BRSlowDrying":"OFF" }
+```
+
+
+### Legacy Method using The Luggage to build packages
 
 *Note: The following method uses The Luggage, however any packager can be used.
 
@@ -209,7 +462,7 @@ Here is an example pkginfo file: http://pastebin.com/uwakXxVH
     </plist>
     ```
 
-**How do I find out what options are available to configure the printer with (Duplex, etc.)?**
+**Specifying options**
 
 Install the printer in question on your system first.
 
@@ -237,341 +490,3 @@ If a privileged user removes the printer manually, Munki would have no way of kn
 If you change the 'printername' variable in the script with the intention of changing the CUPS name of a printer that is already installed, this will not work. A new printer will be installed if you try this. If you want to change the CUPS printer name for a printer that is already installed you have to remove the existing printer with Munki first.
 
 Also remember that Munki determines whether a printer package is installed based on the information set in your Makefile you built the package with. If you change the TITLE or REVERSE_DOMAIN and build a package with the intention of modifying an existing install it won't work! Just iterate the PACKAGE_VERSION from 1.0 to 1.1 or 1.1 to 1.2, etc.
-
-### nopkg Method
-
-As of Munki 0.8.3.1634, there is now a "nopkg" type for package-free installation.  This allows us to run scripts directly in Munki without having to create packages to install.  We can use this "nopkg" type to run all of our printer installs from Munki pkginfos, which allows for easy editing in the future.
-
-There are some pros and cons to this approach, but here's the method.
-
-#### Concepts Behind Installing Printers Using nopkg
-
-The basic install script above works great for installing the printers. Normally, when installing packages with Munki, we check receipts or installs arrays to determine whether an install/update is necessary.  Payload-free packages don't leave receipts, so we'd use an installs array.  With nopkg, we can't use receipts because nothing is being installed, so we have to have the logic take place in an installcheck_script instead.
-
-We can use the installcheck_script to determine:
-1. Does the printer currently exist on the system?
-1. Do we need to update the printer settings?
-
-From there, the postinstall_script can actually make the necessary changes.
-
-The postinstall_script contains the same check that the installcheck_script does.  If the installcheck_script succeeds, then doing the check again won't matter.  We have to re-declare variables anyway, since we can't have them persist between the two scripts reliably, so I took the easy way out and just copied and pasted the whole thing.
-
-In order to check to make sure our printer settings are explicitly configured the way we want to, I'm actually leaving behind a special receipt file that lists a version number.  The pros and cons of this will be discussed after the method.
-
-##### Uninstalling
-
-We can use the uninstall_script to remove the printer from the pkginfo directly, rather than creating a separate script file as in the above example.  This offers a tiny bit more flexibility and doesn't leave files behind.
-
-#### Installing Printers Using nopkg
-
-1) Create your installcheck_script file locally:
-
-```bash
-    #!/bin/sh
-    
-    # Based on 2010 Walter Meyer SUNY Purchase College (c)
-    # Modified by Nick McSpadden, 2013
-    
-    # Script to install and setup printers on a Mac OS X system in a "Munki-Friendly" way.
-    # Make sure to install the required drivers first!
-    
-    # Variables. Edit these.
-    printername="queue_name".example.com
-    location="cosmetic_location_name"
-    gui_display_name="cosmetic_queue_name"
-    address=$printername
-    driver_ppd="/Library/Printers/PPDs/Contents/Resources/HP Color LaserJet 4700.gz"
-    # Populate these options if you want to set specific options for the printer. E.g. duplexing installed, etc.
-    option_1="HPOption_Duplexer=True"
-    option_2=""
-    option_3=""
-    currentVersion="2.1"
-    
-    ### Determine if receipt is installed ###
-    if [ -e /private/etc/cups/deployment/receipts/$printername.plist ]; then
-    	storedVersion=`/usr/libexec/PlistBuddy -c "Print :version" /private/etc/cups/deployment/receipts/$printername.plist`
-    	echo "Stored version: $storedVersion"
-    else
-    	storedVersion="0"
-    fi
-    
-    versionComparison=`echo "$storedVersion < $currentVersion" | bc -l`
-    # This will be 0 if the current receipt is greater than or equal to current version of the script
-    
-    ### Printer Install ###
-    # If the queue already exists (returns 0), we don't need to reinstall it.
-    /usr/bin/lpstat -p $printername
-    if [ $? -eq 0 ]; then
-    	if [ $versionComparison == 0 ]; then
-    		# We are at the current or greater version
-    		exit 1
-    	fi
-        # We are of lesser version, and therefore we should delete the printer and reinstall.
-        exit 0
-    fi
-```
-
-1.5) Create the postinstall_script as well:
-
-```bash
-    #!/bin/sh
-    
-    # Based on 2010 Walter Meyer SUNY Purchase College (c)
-    # Modified by Nick McSpadden, 2013
-    
-    # Script to install and setup printers on a Mac OS X system in a "Munki-Friendly" way.
-    # Make sure to install the required drivers first!
-    
-    # Variables. Edit these.
-    printername="queue_name".example.com
-    location="cosmetic_location_name"
-    gui_display_name="cosmetic_queue_name"
-    address=$printername
-    driver_ppd="/Library/Printers/PPDs/Contents/Resources/HP Color LaserJet 4700.gz"
-    # Populate these options if you want to set specific options for the printer. E.g. duplexing installed, etc.
-    option_1="HPOption_Duplexer=True"
-    option_2=""
-    option_3=""
-    currentVersion="2.1"
-    
-    ### Determine if receipt is installed ###
-    if [ -e /private/etc/cups/deployment/receipts/$printername.plist ]; then
-    	storedVersion=`/usr/libexec/PlistBuddy -c "Print :version" /private/etc/cups/deployment/receipts/$printername.plist`
-    	echo "Stored version: $storedVersion"
-    else
-    	storedVersion="0"
-    fi
-    
-    versionComparison=`echo "$storedVersion &lt; $currentVersion" | bc -l`
-    # This will be 0 if the current receipt is greater than or equal to current version of the script
-    
-    ### Printer Install ###
-    # If the queue already exists (returns 0), we don't need to reinstall it.
-    /usr/bin/lpstat -p $printername
-    if [ $? -eq 0 ]; then
-    	if [ $versionComparison == 0 ]; then
-    		# We are at the current or greater version
-    		exit 1
-    	fi
-        # We are of lesser version, and therefore we should delete the printer and reinstall.
-        /usr/sbin/lpadmin -x $printername
-    fi
-    
-    # Now we can install the printer.
-    /usr/sbin/lpadmin \
-            -p "$printername" \
-            -L "$location" \
-            -D "$gui_display_name" \
-            -v lpd://"${address}" \
-            -P "$driver_ppd" \
-            -o "$option_1" \
-            -o "$option_2" \
-            -o "$option_3" \
-            -o printer-is-shared=false \
-            -o printer-error-policy=abort-job \
-            -E
-    # Enable and start the printers on the system (after adding the printer initially it is paused).
-    /usr/sbin/cupsenable $(lpstat -p | grep -w "printer" | awk '{print$2}')
-    
-    # Create a receipt for the printer
-    mkdir -p /private/etc/cups/deployment/receipts
-    /usr/libexec/PlistBuddy -c "Add :version string" /private/etc/cups/deployment/receipts/$printername.plist
-    /usr/libexec/PlistBuddy -c "Set :version $currentVersion" /private/etc/cups/deployment/receipts/$printername.plist
-    
-    # Permission the directories properly.
-    chown -R root:_lp /private/etc/cups/deployment
-    chmod -R 700 /private/etc/cups/deployment
-    
-    exit 0
-```
-
-2) We do the same for the uninstall script:
-
-```bash
-    #!/bin/sh
-    printerName="queue_name".example.com
-    /usr/sbin/lpadmin -x $printerName
-    rm -f /private/etc/cups/deployment/receipts/$printerName.plist
-```
-
-3) Now that the scripts exist, we can create a pkginfo out of it that is properly escaped and formatted for XML:
-
-```bash
-    makepkginfo --installcheck_script=installcheck_script.sh --uninstall_script=uninstall_script.sh > printer.pkginfo
-```
-
-4) Fill in the rest of the important things into the pkginfo:
-
-```xml
-    <?xml version="1.0" encoding="UTF-8"?>
-    <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-    <plist version="1.0">
-    <dict>
-    	<key>autoremove</key>
-    	<false/>
-    	<key>catalogs</key>
-    	<array>
-    		<string>release</string>
-    	</array>
-    	<key>description</key>
-    	<string></string>
-    	<key>display_name</key>
-    	<string>AddPrinter</string>
-    	<key>installcheck_script</key>
-    	<string>#!/bin/sh
-    
-    # Based on 2010 Walter Meyer SUNY Purchase College (c)
-    # Modified by Nick McSpadden, 2013
-    
-    # Script to install and setup printers on a Mac OS X system in a "Munki-Friendly" way.
-    # Make sure to install the required drivers first!
-    
-    # Variables. Edit these.
-    printername="queue_name".example.com
-    location="cosmetic_location_name"
-    gui_display_name="cosmetic_queue_name"
-    address=$printername
-    driver_ppd="/Library/Printers/PPDs/Contents/Resources/HP Color LaserJet 4700.gz"
-    # Populate these options if you want to set specific options for the printer. E.g. duplexing installed, etc.
-    option_1="HPOption_Duplexer=True"
-    option_2=""
-    option_3=""
-    currentVersion="2.1"
-    
-    ### Determine if receipt is installed ###
-    if [ -e /private/etc/cups/deployment/receipts/$printername.plist ]; then
-    	storedVersion=`/usr/libexec/PlistBuddy -c "Print :version" /private/etc/cups/deployment/receipts/$printername.plist`
-    	echo "Stored version: $storedVersion"
-    else
-    	storedVersion="0"
-    fi
-    
-    versionComparison=`echo "$storedVersion &lt; $currentVersion" | bc -l`
-    # This will be 0 if the current receipt is greater than or equal to current version of the script
-    
-    ### Printer Install ###
-    # If the queue already exists (returns 0), we don't need to reinstall it.
-    /usr/bin/lpstat -p $printername
-    if [ $? -eq 0 ]; then
-    	if [ $versionComparison == 0 ]; then
-    		# We are at the current or greater version
-    		exit 1
-    	fi
-        # We are of lesser version, and therefore we should delete the printer and reinstall.
-        exit 0
-    fi
-    
-    </string>
-    	<key>installer_type</key>
-    	<string>nopkg</string>
-    	<key>minimum_os_version</key>
-    	<string>10.7.0</string>
-    	<key>name</key>
-    	<string>AddPrinter</string>
-    	<key>postinstall_script</key>
-    	<string>#!/bin/sh
-    
-    # Based on 2010 Walter Meyer SUNY Purchase College (c)
-    # Modified by Nick McSpadden, 2013
-    
-    # Script to install and setup printers on a Mac OS X system in a "Munki-Friendly" way.
-    # Make sure to install the required drivers first!
-    
-    # Variables. Edit these.
-    printername="queue_name".example.com
-    location="cosmetic_location_name"
-    gui_display_name="cosmetic_queue_name"
-    address=$printername
-    driver_ppd="/Library/Printers/PPDs/Contents/Resources/HP Color LaserJet 4700.gz"
-    # Populate these options if you want to set specific options for the printer. E.g. duplexing installed, etc.
-    option_1="HPOption_Duplexer=True"
-    option_2=""
-    option_3=""
-    currentVersion="2.1"
-    
-    ### Determine if receipt is installed ###
-    if [ -e /private/etc/cups/deployment/receipts/$printername.plist ]; then
-    	storedVersion=`/usr/libexec/PlistBuddy -c "Print :version" /private/etc/cups/deployment/receipts/$printername.plist`
-    	echo "Stored version: $storedVersion"
-    else
-    	storedVersion="0"
-    fi
-    
-    versionComparison=`echo "$storedVersion &lt; $currentVersion" | bc -l`
-    # This will be 0 if the current receipt is greater than or equal to current version of the script
-    
-    ### Printer Install ###
-    # If the queue already exists (returns 0), we don't need to reinstall it.
-    /usr/bin/lpstat -p $printername
-    if [ $? -eq 0 ]; then
-    	if [ $versionComparison == 0 ]; then
-    		# We are at the current or greater version
-    		exit 1
-    	fi
-        # We are of lesser version, and therefore we should delete the printer and reinstall.
-        /usr/sbin/lpadmin -x $printername
-    fi
-    
-    # Now we can install the printer.
-    /usr/sbin/lpadmin \
-            -p "$printername" \
-            -L "$location" \
-            -D "$gui_display_name" \
-            -v lpd://"${address}" \
-            -P "$driver_ppd" \
-            -o "$option_1" \
-            -o "$option_2" \
-            -o "$option_3" \
-            -o printer-is-shared=false \
-            -o printer-error-policy=abort-job \
-            -E
-    # Enable and start the printers on the system (after adding the printer initially it is paused).
-    /usr/sbin/cupsenable $(lpstat -p | grep -w "printer" | awk '{print$2}')
-    
-    # Create a receipt for the printer
-    mkdir -p /private/etc/cups/deployment/receipts
-    /usr/libexec/PlistBuddy -c "Add :version string" /private/etc/cups/deployment/receipts/$printername.plist
-    /usr/libexec/PlistBuddy -c "Set :version $currentVersion" /private/etc/cups/deployment/receipts/$printername.plist
-    
-    # Permission the directories properly.
-    chown -R root:_lp /private/etc/cups/deployment
-    chmod -R 700 /private/etc/cups/deployment
-    
-    exit 0</string>
-    	<key>unattended_install</key>
-    	<true/>
-    	<key>uninstall_method</key>
-    	<string>uninstall_script</string>
-    	<key>uninstall_script</key>
-    	<string>#!/bin/sh
-    printerName="queue_name".sacredsf.org
-    /usr/sbin/lpadmin -x $printerName
-    rm -f /private/etc/cups/deployment/receipts/$printerName.plist</string>
-    	<key>uninstallable</key>
-    	<true/>
-    	<key>version</key>
-    	<string>2.1</string>
-    </dict>
-    </plist>
-``` 
-
-This pkginfo makes it an unattended_install, which means it'll trigger even if a user is logged in, without requiring the GUI to activate. 
-
-The important parts to change:
-- **description** - This is the cosmetic description.
-- **display_name** - The name that users see.
-- **name** - This is what goes into the manifest.
-- **version** - This should match the version you list in your script.  When updating this pkginfo, make sure you update the version in all places accordingly, for your own sanity.  Since we're duplicating parts of the scripts, it's critically important that all pieces are updated properly.
-
-5) Throw your pkginfo into your Munki repo and makecatalogs.  Add it to a manifest, and test it out!
-
-
-#### Pros & Cons to the nopkg Approach
-
-The advantage to using the nopkg method is that all of your logic is being done in the pkginfo directly.  To make any changes to the process simply involves editing the pkginfo.  You don't have to rebuild packages when you make these changes.
-
-On the other hand, we are leaving a receipt behind, and using script logic to determine versioning.  This is very close to how packages natively behave, so what we're really doing is recreating the package except without the "build" step.  Since there's no payload, though, the use of a package doesn't really confer any natural advantage in this particular context.
-
-If you wanted to bundle print drivers along with your printer, then you'd definitely want a package because then you'd have a payload to deploy.  I avoid this problem by installing the HP Printer Driver package from Apple as part of the standard deployment process, so all machines should have it already.  
-
-This solution offers a bit more flexibility than rebuilding packages, but it depends on how often you think you may need to make changes to the process, and how many printers.  
