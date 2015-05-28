@@ -1,6 +1,9 @@
 The following companies provide a managed Munki solution, professional support for your own Munki deployment, or both.  
 _(These are not recommendations or endorsements, but merely a starting point for your research)_:
 
+Australia:
+* [Automatica Pty Ltd](http://automatica.com.au)
+
 Canada:
 * [Harrop Group](http://www.harropgroup.com)
 * [iAdvance IT](http://iAdvanceIT.ca) (Ontario)
