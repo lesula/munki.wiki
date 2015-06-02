@@ -15,7 +15,7 @@ Munki can install Adobe CC deployment packages generated with Adobe's Creative C
 
 ## Importing into Munki:
 
-As of March 2015, Adobe Creative Cloud Packager lists 23 separate products.  You can use Creative Cloud Packager to create an installer package for each separate product, or any groups of products.  
+As of March 2015, Adobe Creative Cloud Packager lists 23 separate products.  You can use Creative Cloud Packager to create an installer package for each separate product, or any groups of products. If you plan to include updates in the main packages, you should first read the "Note on including updates in the main CCP install packages" in the aamporter section towards the bottom.
 
 You can import a specific package into Munki using `munkiimport`:
 ```
@@ -303,6 +303,10 @@ Again, the uninstaller package won't do the right thing, so an **uninstall_scrip
 Creative Cloud Packager is an important tool for creating standard Apple packages for Adobe's Creative Cloud products, and it helpfully bundles in updates with it.  You could use it to deploy updates for Adobe's CC products by repackaging them each time an update comes out, but doing this for each of the 23 separate products quickly becomes tedious.
 
 Thankfully, Tim Sutton has provided a helpful tool to solve this problem - enter [aamporter](https://github.com/timsutton/aamporter).  aamporter is a command line utility that will search for updates for your specified products, download them, and import them into Munki.  It's important to read through the documentation in the [README](https://github.com/timsutton/aamporter/blob/master/README.md) first before continuing.
+
+### Note on including updates in the main CCP install packages
+
+Munki includes built-in support for Adobe patch updaters imported separately from the CCP install package, and so if you plan to use aamporter to automate these updates, it's preferable if the CCP packages include no additional updates, just the "base" product. In the days of AAMEE (CCP's predecessor), there were issues applying the Adobe patch updates to installs where the base installer included additional updates downloaded from AAMEE. With the arrival of Creative Cloud it's no longer possible to obtain these patch updates via Adobe's website to import manually, but aamporter is still able to download these updates from Adobe's feed and Munki still supports installing them "natively."
 
 ### Build the product plists
 
