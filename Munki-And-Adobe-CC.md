@@ -15,7 +15,7 @@ Munki can install Adobe CC deployment packages generated with Adobe's Creative C
 
 ## Importing into Munki:
 
-As of March 2015, Adobe Creative Cloud Packager lists 23 separate products.  You can use Creative Cloud Packager to create an installer package for each separate product, or any groups of products. If you plan to include updates in the main packages, you should first read the "Note on including updates in the main CCP install packages" in the aamporter section towards the bottom.
+As of March 2015, Adobe Creative Cloud Packager lists 23 separate products.  You can use Creative Cloud Packager to create an installer package for each separate product, or any groups of products. If you plan to include updates in the main packages, you should first read the [note on including updates in the main CCP install packages](https://github.com/munki/munki/wiki/Munki-And-Adobe-CC#note-on-including-updates-in-the-main-ccp-install-packages) in the aamporter section towards the bottom.
 
 You can import a specific package into Munki using `munkiimport`:
 ```
