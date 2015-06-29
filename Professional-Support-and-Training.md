@@ -1,4 +1,4 @@
-The following companies provide a managed Munki solution, professional support for your own Munki deployment, or both.  
+The following companies provide Munki training, a managed Munki solution, professional support for your own Munki deployment, or some combination of the above.  
 _(These are not recommendations or endorsements, but merely a starting point for your research)_:
 
 Australia:
