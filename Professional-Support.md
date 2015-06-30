@@ -24,6 +24,7 @@ Sweden:
 
 UK:
 * [pebble.it](http://pebbleit.com) (also: http://salsoftware.com)
+* [Amsys](http:www.amsys.co.uk)
 
 USA:
 * [Helix Systems](http://helixsystemsinc.com/)
