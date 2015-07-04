@@ -7,7 +7,7 @@
 * [Frequently Asked Questions](FAQ)
 * [[Release Notes]]
 
-### Munki 2
+### New Features in Munki 2
 - [Introduction](Munki2 Introduction)
 - [[Munki Links]]
 - [[Product Icons|Product icons]]
@@ -69,9 +69,6 @@
   - [[Managing Admin Rights With Munki]]
   - [[Execute Munki With LogoutHook]]
 
-### Legacy Documentation
-- [Building Munki 1](Building Munki)
-
 ### More
 - [[Troubleshooting]]
 - [[Professional Support]]
@@ -100,3 +97,6 @@
 - [[Xcode]]
 - [Installing OS X with Munki](Installing OS X)
 - [[Updating Munki Tools]]
+
+### Legacy Documentation
+- [Building Munki 1](Building Munki)
