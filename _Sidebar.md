@@ -7,7 +7,7 @@
 * [Frequently Asked Questions](FAQ)
 * [[Release Notes]]
 
-### New Features in Munki 2
+### New in Munki 2
 - [Introduction](Munki2 Introduction)
 - [[Munki Links]]
 - [[Product Icons|Product icons]]
