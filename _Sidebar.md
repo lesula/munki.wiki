@@ -14,7 +14,6 @@
 - [[Screenshots In Product Descriptions|Screenshots in Product Descriptions]]
 - [[Client Customization|Client customization]]
 - [[Custom Help Content|Custom Help content]]
-- [Building Munki 2](Building Munki2 Pkgs)
 - [Upgrading to Munki 2](Upgrading To Munki2)
 
 ### Tools
@@ -70,11 +69,14 @@
   - [[Managing Admin Rights With Munki]]
   - [[Execute Munki With LogoutHook]]
 
+### Legacy Documentation
+- [Building Munki 1](Building Munki)
+
 ### More
 - [[Troubleshooting]]
 - [[Professional Support]]
 - [[Known Issues and Workarounds]]
-- [[Building Munki|Building Munki]]
+- [Building Munki 2](Building Munki2 Pkgs)
 - [[Removing Munki|Removing Munki]]
 - [[More Links And Tools|More Links and Tools]]
 - [[Munki Configuration Script|Munki Configuration Script]]
