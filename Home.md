@@ -9,8 +9,8 @@ See [here](Overview) for a basic overview of what Munki does and does not do.
 See [[Demonstration Setup]] for a walk-through of setting up a functional Munki client and server on a single machine; no separate web server needed. This is a quick and easy way to get started with Munki, and is a recommended starting point for people new to Munki.
 
 #### Munki Versions
-* Munki 1.0.x and earlier support Mac OS X 10.5–10.9.x.
-* Munki 2.0.x supports Mac OS X 10.6 – 10.10.x
+* Munki 1.x and earlier support Mac OS X 10.5–10.9.x.
+* Munki 2.x supports Mac OS X 10.6 – 10.10.x
 
 #### Requirements:
 
