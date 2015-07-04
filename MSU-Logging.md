@@ -16,7 +16,7 @@ With MSU logging the Munki admin can determine these facts.
 By default logs are disabled. To enable MSU logging, set the key MSULogEnabled to True in [ManagedInstalls.plist](configuration) on Munki clients:
 
 ```
-defaults write /Library/Preferences/ManagedInstalls MSULogEnabled -bool TRUE
+sudo defaults write /Library/Preferences/ManagedInstalls MSULogEnabled -bool TRUE
 ```
 
 ### Log Location and Format
