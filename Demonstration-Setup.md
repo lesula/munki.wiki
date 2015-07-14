@@ -10,9 +10,9 @@ Since Munki can use virtually any web server as its server, and since Mac OS X s
 
 ### Details
 
-#### Building a server repository
+#### Building a "server" repository
 
-To set up a Munki server, we’re going to create a directory structure in `/Users/Shared`, and then configure Apache2 to serve it via HTTP. You can do the next few steps via the Finder or via the Terminal, but it’s easier to write them out as Terminal commands:
+To set up our Munki "server" (in this case, a web server running on the same machine that is also our demonstration client), we’re going to create a directory structure in `/Users/Shared`, and then configure Apache2 to serve it via HTTP. You can do the next few steps via the Finder or via the Terminal, but it’s easier to write them out as Terminal commands:
 
 ```bash
 cd /Users/Shared/
