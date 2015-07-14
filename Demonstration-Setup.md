@@ -89,14 +89,14 @@ Next, you are asked for an editor to use for the pkginfo files. If you like comm
 
 Finally, you are asked for the default catalog new packages/pkginfo should be added to. We'll use a "testing" catalog for this.
 
-Next, let’s get a package to import. Firefox is a good example package, and you can download it from http://www.mozilla.com/. As of this writing, the current version is 10.0, and when I download it using Safari, a disk image named “Firefox 10.0.dmg” is downloaded to my Downloads folder.
+Next, let’s get a package to import. Firefox is a good example package, and you can download it from http://www.mozilla.com/. As of this writing, the current version is 33.0.2, and when I download it using Safari, a disk image named “Firefox 33.0.2.dmg” is downloaded to my Downloads folder.
 
 We’ll return to the command line to import the Firefox package.
 
 #### Importing Firefox
 
 ```bash
-bash-3.2$ /usr/local/munki/munkiimport ~/Downloads/Firefox\ 10.0.dmg 
+bash-3.2$ /usr/local/munki/munkiimport ~/Downloads/Firefox\ 33.0.2.dmg 
       Item name [Firefox]: 
    Display name []: Mozilla Firefox
     Description []: Web browser from Mozilla
