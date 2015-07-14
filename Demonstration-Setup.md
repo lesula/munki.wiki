@@ -32,11 +32,12 @@ chmod -R a+rX munki_repo
 Next, we need to tell Apache2 to serve the `munki_repo` directory via HTTP. You could edit the `/etc/apache2/http.conf` file, or one of the other .conf files used by Apache2, but there’s a much easier method for this demonstration.
 
 ```bash
-sudo ln -s /Users/Shared/munki_repo /Library/Server/Web/Data/Sites/Default
+sudo ln -s /Users/Shared/munki_repo /Library/WebServer/Documents/
 ```
 
-This creates a symlink inside `/Library/Server/Web/Data/Sites/Default` that points to our new `munki_repo` directory. By default on Mac OS X, `/Library/Server/Web/Data/Sites/Default` is Apache 2 ‘s DocumentRoot, so it will serve anything in that directory via HTTP. 
-On older version of OS X, you might need to specify `/Library/WebServer/Documents/` instead.
+This creates a symlink inside `/Library/WebServer/Documents/` that points to our new `munki_repo` directory. By default on Mac OS X, `/Library/WebServer/Documents/` is Apache 2 ‘s DocumentRoot, so it will serve anything in that directory via HTTP. 
+
+  NOTE: On OS X with Server.app, you might need to specify `/Library/Server/Web/Data/Sites/Default` instead.
 
 #### Activate Apache
 
@@ -57,9 +58,7 @@ sudo apachectl stop
 
 Now that Apache is running, you can test your work so far. If you are using Mavericks or earlier, you can use your favorite web browser and navigate to `http://localhost/munki_repo`. If you’ve done things correctly to this point, you should see a directory listing, showing the catalogs, manifests, pkgsinfo, and pkgs directories. If you don't see a directory listing, and you are using a web server other than OS X client's Web Sharing, see the following note.
 
-  NOTE: For this demonstration, we're taking advantage of the fact that on OS X Mavericks and earlier, Apache 2 serves directory listings by default to make it easier to see what is going on. (More commonly, and specifically in OS X Server and in Yosemite, Apache is configured to NOT list directory contents. You might want to change this setting by going to Server.App > Websites, double-click on "Server Website" > Edit Advanced Settings and check "Allow folder listing") In production use, you will almost certainly want to disable directory listings, as they'd allow people to easily discover the contents of your pkgs directory and perhaps then "help themselves" to software they are not entitled to. Munki does not require directory listings to operate. 
-
-  NOTE 2: By default OS X Yosemite uses a redirect from HTTP to HTTPS. You can disable that by doing this: Server.App > Websites, double-click on "Server Website" > Redirects > Edit… and delete the entry "https://{SERVER_NAME}"
+  NOTE: For this demonstration, we're taking advantage of the fact that on OS X Mavericks and earlier, Apache 2 serves directory listings by default to make it easier to see what is going on. (More commonly, and specifically in OS X Server and in Yosemite, Apache is configured to NOT list directory contents.) In production use, you will almost certainly want to disable directory listings, as they'd allow people to easily discover the contents of your pkgs directory and perhaps then "help themselves" to software they are not entitled to. Munki does not require directory listings to operate.
   
 
 #### Populating the repo
@@ -218,6 +217,8 @@ defaults read /Library/Preferences/ManagedInstalls
 ```
 
 Make sure the values of "SoftwareRepoURL" and "ClientIdentifier" are as expected.
+
+  NOTE: By default OS X with Server.app uses a redirect from HTTP to HTTPS, which might make the next command fail. You can disable that by doing this: Server.App > Websites, double-click on "Server Website" > Redirects > Edit… and delete the entry "https://{SERVER_NAME}". 
 
 #### Testing the Munki client software
 
