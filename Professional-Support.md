@@ -43,3 +43,6 @@ Russia:
 
 Switzerland:
 * [Amaris](http://www.amaris.com)
+
+Worldwide:
+* [Amaris](http://www.amaris.com)
