@@ -12,6 +12,7 @@ Canada:
 
 France:
 * [Cliczone](http://www.cliczone.fr)
+* [Amaris](http://www.amaris.com)
 
 Germany:
 * [wycomco](http://www.wycomco.de)
@@ -39,3 +40,6 @@ USA:
 
 Russia:
 * [Forward Media Group](http://www.forwardmg.ru)
+
+Switzerland:
+* [Amaris](http://www.amaris.com)
