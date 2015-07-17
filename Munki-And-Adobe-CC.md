@@ -135,11 +135,20 @@ Despite Creative Cloud Packager helpfully providing an uninstaller package, it d
 
 Since an installs array is present, the receipts won't be used to determine if the program is installed - but can be used to remove it on demand.
 
-Unfortunately, the last thing left is that it creates an alias to the Uninstaller application, and this is not installed by package.  Thus, despite removing the packages, /Applications/Adobe Acrobat DC/ is still present, and contains a broken alias.  It can be removed using a postuninstall_script:
+Acrobat DC also installs a linkCreation.dotm template into the Office 2011 Startup directory for Word. So Microsoft Word should be in the blocking applications:
+```
+        <key>blocking_applications</key>
+        <array>
+            <string>Microsoft Word</string>
+        </array>
+```
+
+Unfortunately, the last thing left is that it creates an alias to the Uninstaller application, and this is not installed by package.  Thus, despite removing the packages, /Applications/Adobe Acrobat DC/ is still present, and contains a broken alias.  It can be removed, along with the Word template, using a postuninstall_script:
 ```
 	<key>postuninstall_script</key>
 	<string>#!/bin/sh
 /bin/rm -rf /Applications/Adobe\ Acrobat\ DC/
+/bin/rm -f /Applications/Microsoft\ Office\ 2011/Office/Startup/linkCreation.dotm
 	</string>
 ```
 
