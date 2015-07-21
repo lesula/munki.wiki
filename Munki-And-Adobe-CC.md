@@ -242,7 +242,7 @@ Similarly, create an **uninstall_script**:
 
 **GamingSDK:**  
 This doesn't install an application that you can query for a version, but instead includes a text file called `VersionInfo.txt`, which contains the version number in plain text.  As of writing time, the content of that file is "1.4.394", which gives an easy value to use in our pkginfo.  
-Use `makepkginfo -f /Applications/Adobe\ Gaming SDK\ 1.4/VersionInfo.txt` to generate a simple md5 hash of it:
+Use `makepkginfo -f /Applications/Adobe\ Gaming\ SDK\ 1.4/VersionInfo.txt` to generate a simple md5 hash of it:
 ```
 	<key>installs</key>
 	<array>
