@@ -15,6 +15,7 @@ France:
 * [Amaris](http://www.amaris.com)
 
 Germany:
+* [Creative IT Service GmbH](http://www.creative-it-service.de)
 * [wycomco](http://www.wycomco.de)
 
 New Zealand:
