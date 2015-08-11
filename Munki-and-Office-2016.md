@@ -1,6 +1,6 @@
 # Munki and Office 2016
 
-With Office 2016, Microsoft has made significant changes to how Office is packaged and deployed. Additionally, there are now 2 ways you can purchase/license Office 2016:
+With Office 2016, Microsoft has made significant changes to how Office is packaged and deployed. The individual apps are now sandboxed and can be deployed individually. Additionally, there are now 2 ways you can purchase/license Office 2016:
  * Office 365 Subscription
  * Traditional Volume-licensed model
 
