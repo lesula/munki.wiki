@@ -1,0 +1,23 @@
+# Munki and Office 2016
+
+With Office 2016, Microsoft has made significant changes to how Office is packaged and deployed. Additionally, there are now 2 ways you can purchase/license Office 2016:
+ * Office 365 Subscription
+ * Traditional Volume-licensed model
+
+## Office 365 customers
+
+(Someone who has an Office 365 subscription please write this)
+
+## Volume-licensed customers
+
+As with Office 2011, Office 2016 is available as a traditional volume-licensed installer. This is downloadable as an ISO image from Microsoft's Volume-license portal. The volume-license installer is *NOT* suitable for deployment via Munki without extensive modifications (due to bad assumptions in the installer scripts).
+
+The easiest way to deploy Office 2016 via Munki is to use AutoPkg and the collection of Office 2016 recipes available in the arubdesu-recipes collection from Allister Banks. These recipes package and import the individual Office apps by pulling the "updates" directly from Microsoft -- the only component needed from the volume-license installer is your actual volume file (which installs as `/Library/Preferences/com.microsoft.office.licensingV2.plist`). The Office 2016 recipes are:
+
+ * MSExcel2016.munki
+ * MSWord2016.munki
+ * MSPowerpoint2016.munki
+ * MSOneNote.munki
+ * MSOutlook.munki
+
+In addition, you will need to deploy your volume license file to your clients either by building a pkg or using a copy_from_dmg package.
