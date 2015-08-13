@@ -3,12 +3,9 @@
 > **NOTE:** This page is new and may be edited in the near future to document additional methods to install Office 2016. Office 2016 is new and certain aspects of the Volume License installer are still being investigated by the community.
 
 With Office 2016, Microsoft has made significant changes to how Office is packaged and deployed. The individual apps are now sandboxed and can be deployed individually. Additionally, there are now 2 ways you can purchase/license Office 2016:
- * Office 365 Subscription
  * Traditional Volume-licensed model
+ * Office 365 Subscription
 
-## Office 365 customers
-
-(Someone who has an Office 365 subscription please write this)
 
 ## Volume-licensed customers
 
@@ -23,3 +20,9 @@ The easiest way to deploy Office 2016 via Munki is to use [AutoPkg](https://gith
  * MSOutlook.munki
 
 In addition, you will need to deploy your volume license file to your clients either by building a pkg or using a copy_from_dmg package.
+
+## Office 365 customers
+
+If the Office updates (detailed above) are deployed to a system without installing the `/Library/Preferences/com.microsoft.office.licensingV2.plist` file, the first Office 2016 app opened will prompt the user to log in to Office 365.
+
+(Someone who has an Office 365 subscription please provide more details)
