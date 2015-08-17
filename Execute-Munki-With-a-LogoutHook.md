@@ -18,7 +18,7 @@ The following script can be called directly by a LogoutHook, or integrated into 
     
     export ManagedSoftwareUpdateMode=MunkiStatus
     
-    /Applications/Utilities/Managed\ Software\ Update.app/Contents/MacOS/Managed\ Software\ Update&
+    /Applications/Managed\ Software\ Center.app/Contents/MacOS/Managed\ Software\ Center&
     
     /usr/local/munki/managedsoftwareupdate --logoutinstall
     
