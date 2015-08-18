@@ -36,7 +36,7 @@ To find the exact packagid version string run pkgutil on a Mac with the current 
 pkgutil --pkg-info com.apple.pkg.BaseSystemBinaries
 ```
 
-Here is an example of what I've been using successfully:
+Here are examples of what I've been using successfully:
 
 **Lion:**
 
