@@ -30,7 +30,13 @@ The receipt left behind by a `createOSXinstallPkg`-generated package may not be 
 
 So instead we should look for receipts that will be there no matter how OS X is installed.
 
-Here is what I've been using successfully:
+To find the exact packagid version string run pkgutil on a Mac with the current version of OS X you want to install.
+
+```bash
+pkgutil --pkg-info com.apple.pkg.BaseSystemBinaries
+```
+
+Here is an example of what I've been using successfully:
 
 **Lion:**
 
