@@ -44,7 +44,7 @@ See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-
 
 ##### Q:  What if there is no user logged in?
 
-**A**: Munki will install available updates if there is no user logged in and the machine has been idle for 10 seconds or longer. A status window is displayed, and the loginwindow is hidden so that no-one can login while updates are occurring.
+**A**: The check schedule is the same (roughly once an hour). If there are updates available, Munki will install them if there is no user logged in and the machine has been idle for 10 seconds or longer. A status window is displayed over the loginwindow, and the loginwindow is disabled so that no-one can login while updates are occurring.
 
 ##### Q:  Can Munki install Apple Software Updates?
 
