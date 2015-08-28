@@ -35,13 +35,15 @@ This is a list of all the supported keys for pkginfo files.  See [[Pkginfo Files
 | package_path          | string           | Relative path to the package from the root of a mounted disk image. Useful if there are multiple packages on a disk image or the package you'd like to install is not located at the root of the mounted disk image.|
 | installcheck_script   | string           | If present, this script is executed to determine if an item needs to be installed. A return code of 0 means install is needed; any other return code causes install to be skipped.|
 | uninstallcheck_script | string           | If present, this script is executed to determine if an item needs to be uninstalled. A return code of 0 means uninstall is needed; any other return code causes uninstall to be skipped.|
+| OnDemand              | boolean          | Whether this item should be treated as an "OnDemand" install. |
 | postinstall_script    | string           | A script to be executed after a successful install.|
 | postuninstall_script  | string           | A script to be executed after a successful uninstall.|
-| preinstall_alert      | dictionary       | An alert dialog to be shown to the user before an attempted install. see [Pkginfo-Files](https://github.com/munki/munki/wiki/Pkginfo-Files#preinstall_alertpreuninstall_alert)|
-| preuninstall_alert    | dictionary       | An alert dialog to be shown to the user before an attempted uninstall. see [Pkginfo-Files](https://github.com/munki/munki/wiki/Pkginfo-Files#preinstall_alertpreuninstall_alert)|
+| preinstall_alert      | dictionary       | An alert dialog to be shown to the user before an attempted install. [More info](https://github.com/munki/munki/wiki/Pkginfo-Files#preinstall_alertpreuninstall_alert)|
+| preuninstall_alert    | dictionary       | An alert dialog to be shown to the user before an attempted uninstall. [More info](https://github.com/munki/munki/wiki/Pkginfo-Files#preinstall_alertpreuninstall_alert)|
 | preinstall_script     | string           | A script to be executed before an attempted install.|
 | preuninstall_script   | string           | A script to be executed before an attempted uninstall.|
-| requires              | array of strings | A list of other Munki-managed packages that are required to be installed before this item can be installed. See [Pkginfo-Files](https://github.com/munki/munki/wiki/Pkginfo-Files#requires) |
+| receipts              | array of dictionaries | A list of package receipts left by this item. See [Receipts](#receipts). |
+| requires              | array of strings | A list of other Munki-managed packages that are required to be installed before this item can be installed. [More info](https://github.com/munki/munki/wiki/Pkginfo-Files#requires) |
 | RestartAction         | string           | ("RequireShutdown", "RequireRestart", "RecommendRestart", "RequireLogout", "None")|
 | supported_architectures | array of strings |                             | 
 | suppress_bundle_relocation | boolean     | If true, Munki will attempt to suppress the Apple Installer feature that causes it to update applications and other bundle types that have been moved from their default location.|
@@ -51,7 +53,7 @@ This is a list of all the supported keys for pkginfo files.  See [[Pkginfo Files
 | uninstall_script      | string           | Script that performs an uninstall.|
 | uninstaller_item_location | string       | Used with Adobe removal methods that require an uninstaller package.|
 | uninstallable         | boolean          | If true, this item can be successfully uninstalled by Munki.|
-| update_for            | array of strings | List of other Munki-managed packages that this should be considered an update for. See [PkginfoFiles](Pkginfo-Files#update_for)|
+| update_for            | array of strings | List of other Munki-managed packages that this should be considered an update for. [More info](Pkginfo-Files#update_for)|
 | version               | string           | Version number string. Examples: "1.0", "3.6.10"|
 
 #### receipts
