@@ -16,8 +16,8 @@ The easiest way to deploy Office 2016 via Munki is to use [AutoPkg](https://gith
  * MSExcel2016.munki
  * MSWord2016.munki
  * MSPowerpoint2016.munki
- * MSOneNote.munki
- * MSOutlook.munki
+ * MSOneNote2016.munki
+ * MSOutlook2016.munki
 
 In addition, you will need to deploy your volume license file to your clients either by building a pkg or using a copy_from_dmg package.
 
