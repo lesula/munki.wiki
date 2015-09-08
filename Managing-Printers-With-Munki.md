@@ -51,7 +51,7 @@ import sys
 
 printerOptions = { }
 
-cmd = ['/usr/bin/lpoptions', '-p', 'PRINTERNAME', '-l']
+cmd = ['/usr/sbin/lpoptions', '-p', 'PRINTERNAME', '-l']
 proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
 (lpoptOut, lpoptErr) = proc.communicate()
 
