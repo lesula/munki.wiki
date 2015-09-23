@@ -17,7 +17,8 @@ Run `/usr/local/munki/managedsoftwareupdate -vvv` to get more verbose output.
 
 By default, logs are written to /Library/Managed Installs/Logs/
 
-ManagedSoftwareUpdate.log is the main log; errors and warnings from the most recent run are in errors.log and warnings.log, respectively.
+ManagedSoftwareUpdate.log is the main log; errors and warnings from the most recent run are in errors.log and warnings.log, respectively. The Managed Software Center application runs as the user, and uses a different path, described here:
+https://github.com/munki/munki/wiki/MSU-Logging
 
 #### Server troubleshooting
 
