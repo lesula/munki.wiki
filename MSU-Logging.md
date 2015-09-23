@@ -19,6 +19,12 @@ By default logs are disabled. To enable MSU logging, set the key MSULogEnabled t
 sudo defaults write /Library/Preferences/ManagedInstalls MSULogEnabled -bool TRUE
 ```
 
+Additional debug logging about internal actions in Managed Software Center can be obtained by setting another key:
+
+```
+sudo defaults write /Library/Preferences/ManagedInstalls MSUDebugLogEnabled -bool TRUE
+```
+
 ### Log Location and Format
 
 Logs are written to the directory:
