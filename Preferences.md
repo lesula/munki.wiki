@@ -64,6 +64,8 @@ Here's a sample /Library/Preferences/ManagedInstalls.plist:
 | SuppressStopButtonOnInstall | boolean | false | If true, Managed Software Update will hide the stop button while installing or removing software, preventing users from interrupting the install.|
 | InstallRequiresLogout | boolean | false | If true, Managed Software Update will require a logout for all installs or removals.|
 | ShowRemovalDetail | boolean | false | If true, Managed Software Update will display detail for scheduled removals.|
+| MSULogEnabled | boolean | false | Log user actions in the GUI. See [MSU-Logging] |
+| MSUDebugLogEnabled | boolean | false | Debug logging for Managed Software Update/Managed Software Center. See [MSU-Logging] |
 
 
 #### Additional Notes
