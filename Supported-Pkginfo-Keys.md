@@ -12,8 +12,10 @@ This is a list of all the supported keys for pkginfo files.  See [[Pkginfo Files
 | autoremove            | boolean          | See [Munki and AutoRemove](https://github.com/munki/munki/wiki/Munki-and-AutoRemove). Defaults to false. | 
 | blocking_applications | array of strings | See [Blocking Applications](https://github.com/munki/munki/wiki/Blocking-Applications) |
 | catalogs              | array of strings | See MunkiCatalogDocumentation |
+| category              | string           | Munki2-specific customization, not required |
 | copy_local            | boolean          | Adobe CS5 install items only. Copy update to /tmp before installing. Optional. |
 | description           | string           | Description of the item being installed |
+| developer             | string           | Munki2-specific customization, not required |
 | display_name          | string           | "Pretty" display name that is used in MSC.app |
 | force_install_after_date | date | yyyy-mm-ddThh:mm:ssZ (evaluated in local time)   |
 | forced_install        | boolean          | This is Deprecated.  Use unattended_install |
