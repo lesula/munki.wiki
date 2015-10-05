@@ -93,3 +93,19 @@ Here are examples of what I've been using successfully:
     </dict>
 </array>
 ```
+
+**El Capitan**
+
+`com.apple.pkg.BaseSystemBinaries` is not part of the El Capitan install, so you'll need to use a different package receipt. Here's one that seems to work:
+
+```
+<key>receipts</key>
+<array>
+    <dict>
+        <key>packageid</key>
+        <string>com.apple.pkg.Essentials</string>
+        <key>version</key>
+        <string>10.11.0.1.1.1417607204</string>
+    </dict>
+</array>
+```
