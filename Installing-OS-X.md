@@ -105,7 +105,7 @@ Here are examples of what I've been using successfully:
         <key>packageid</key>
         <string>com.apple.pkg.Essentials</string>
         <key>version</key>
-        <string>10.11.0.1.1.1417607204</string>
+        <string>10.11.0.1.1.1442471843</string>
     </dict>
 </array>
 ```
