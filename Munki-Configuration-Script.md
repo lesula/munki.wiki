@@ -27,11 +27,11 @@ Below you will find a script to configure Munki. While this script can be used i
 ### If true, install updates from an Apple Software Update server, in addition to "regular" munki updates.
 #### /usr/bin/defaults write /Library/Preferences/ManagedInstalls InstallAppleSoftwareUpdates -bool false
  
-# SoftwareUpdateServerURL
+# SoftwareUpdateServerURL - WARNING! NOT RECOMMENDED
 ## string
 ## default - NONE
 ### Catalog URL for Apple Software Updates.
-### If undefined or empty, Munki will use the same catalog that the OS uses when you run Apple's Software Update application or call /usr/sbin/softwareupdate.
+### If undefined or empty, Munki will use the same catalog that the OS uses when you run Apple's Software Update application or call /usr/sbin/softwareupdate. THIS IS NOT RECOMMENDED as of 10.11+, see https://github.com/munki/munki/issues/511
 #### /usr/bin/defaults write /Library/Preferences/ManagedInstalls SoftwareUpdateServerURL -string "http(s)://FDDQN"
  
 # SoftwareRepoURL
