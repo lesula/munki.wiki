@@ -148,7 +148,7 @@ Unfortunately, the last thing left is that it creates an alias to the Uninstalle
 	<key>postuninstall_script</key>
 	<string>#!/bin/sh
 /bin/rm -rf /Applications/Adobe\ Acrobat\ DC/
-/bin/rm -f /Applications/Microsoft\ Office\ 2011/Office/Startup/linkCreation.dotm
+/bin/rm -f /Applications/Microsoft\ Office\ 2011/Office/Startup/Word/linkCreation.dotm
 	</string>
 ```
 
