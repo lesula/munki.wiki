@@ -28,8 +28,10 @@ You may also direct Munki to use a different Apple Software Update server (for e
 or again with the defaults command:
 
 ```bash
-defaults write /Library/Preferences/ManagedInstalls SoftwareUpdateServerURL "http://applesus.myorg.org:8088/index-leopard-snowleopard.merged-1.sucatalog"`
+defaults write /Library/Preferences/ManagedInstalls SoftwareUpdateServerURL "http://applesus.myorg.org:8088/index-leopard-snowleopard.merged-1.sucatalog"
 ```
+
+(Setting this value is not currently recommended under OS X 10.11 El Capitan)
 
 #### Apple update behavior notes
 
