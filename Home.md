@@ -11,6 +11,7 @@ See [[Demonstration Setup]] for a walk-through of setting up a functional Munki 
 #### Munki Versions
 * Munki 1.x and earlier support Mac OS X 10.5–10.9.x.
 * Munki 2.x supports Mac OS X 10.6 – 10.10.x
+* Munki 2.3.1 or higher is recommended for use with OS X 10.11 El Capitan.
 
 #### Requirements:
 
