@@ -99,3 +99,5 @@ If your pre- or postinstall_script is in a file, you can generate the embedded v
 makepkginfo --postinstall_script /path/to/a/script
 makepkginfo --preinstall_script /path/to/a/script
 ```
+
+Failure of the preinstall_script will abort the installation attempt. Failure of the postinstall_script will log errors, but the install will be considered complete.
