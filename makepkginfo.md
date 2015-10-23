@@ -10,7 +10,7 @@ Well-crafted pkginfo files are the key to munki's functionality. Creating these 
 Tool: makepkginfo
 
 Creates a managed install pkginfo plist given an Installer item:
-a .pkg, a .mpkg, or a .dmg containing a .pkg or .mpkg at the root of the mounted disk image.
+a .pkg, a .mpkg, a .mobileconfig profile, or a .dmg containing a .pkg or .mpkg at the root of the mounted disk image.
 
 makepkginfo now also supports a few other dmg types:
   1. Drag-and-drop application dmgs
