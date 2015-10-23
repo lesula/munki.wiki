@@ -44,6 +44,7 @@
 - [[ChoiceChangesXML]]
 - [[CopyFromDMG]]
 - [[Pkginfo For Apple Software Updates]]
+- [[Managing Configuration Profiles]]
 - [[How Munki Decides What Needs To Be Installed]]
 
 ### Advanced configuration
