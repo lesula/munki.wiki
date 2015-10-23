@@ -12,7 +12,6 @@ Listed below, in order of precedence, are the methods used by munki to determine
 The order is as follows:
 - OnDemand
 - installcheck_script
-- Apple Software Update Items
 - Configuration Profiles
 - installs items
 - receipts
