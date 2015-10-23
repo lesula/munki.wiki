@@ -68,9 +68,6 @@ Inversely, if an item that included an "installcheck_script" were to be a "manag
 
 Optionally, an explicit "uninstallcheck_script" can be provided to determine whether or not an item should be removed.  In this case, the script would provide an exit code of 0 to indicate that the item is currently installed and that removal should occur.  All non-zero exit codes indicate that the item in question is **not** installed.
 
-#### Apple Software Update Items
-Apple software update pkginfo items with a `softwareupdatename` that matches an available update from the configured Software Update Server will be installed.
-
 #### Configuration Profiles
 Pkginfo items with the `installer_type` of `profile` will use the following conditions to determine whether to install the profile. They are checked, in order, and if any of these conditions is true, Munki will install the profile. Please see [Managing Configuration Profiles](https://github.com/munki/munki/wiki/Managing-Configuration-Profiles) for more information.
 
