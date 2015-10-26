@@ -66,6 +66,7 @@ Here's a sample /Library/Preferences/ManagedInstalls.plist:
 | ShowRemovalDetail | boolean | false | If true, Managed Software Update will display detail for scheduled removals.|
 | MSULogEnabled | boolean | false | Log user actions in the GUI. See [MSU-Logging] |
 | MSUDebugLogEnabled | boolean | false | Debug logging for Managed Software Update/Managed Software Center. See [MSU-Logging] |
+| LocalOnlyManifest | string | (empty) | Defines the name of your LocalOnlyManifest. Setting this activates the feature. Unsetting it means Munki will remove the file on the next run. See [LocalOnlyManifest] |
 
 
 #### Additional Notes
@@ -119,6 +120,43 @@ This key provides the ability to specify custom HTTP headers to be sent with all
 ```
 
 One could use this to obtain a cookie in a preflight script and update ManagedInstalls.plist with the appropriate header.  However, it is recommended that you use Secure Config for sensitive data (i.e. cookie) since ManagedInstalls.plist is world-readable.
+
+##### LocalOnlyManifest
+
+Defines the name of a locally controlled manifest. 
+
+Creating a `LocalOnlyManifest` enables administrators to specify additional `managed_installs` or `managed_uninstalls` in a local file that supersedes or augments those defined on the server. 
+
+For example, if your Munki client is inheriting the `site_default` manifest and you wanted to add a managed_install without editing that server-side manifest, you could define a `LocalOnlyManifest` and populate it with the selected package ...
+
+Define a LocalOnlyManifest:
+
+    sudo defaults write /Library/Preferences/ManagedInstalls LocalOnlyManifest extra_packages
+
+Edit the manifest:
+
+```XML
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>managed_installs</key>
+    <array>
+        <string>Firefox</string>
+    </array>
+    <key>managed_uninstalls</key>
+    <array>
+        <string>GoogleChrome</string>
+    </array>
+</dict>
+</plist>
+```
+
+Save it as: `/Library/Managed\ Installs/manifests/extra_packages`
+
+This example ensures Firefox was remains installed and GoogleChrome remains uninstalled, overriding any other references to these packages in `site_default`.
+
+**NOTE**: Adding additional `catalogs` to your LocalOnlyManifest will have _no effect_. Packages managed using a LocalOnlyManifest must already be present in the available catalogs.
 
 #### Secure Configuration
 
