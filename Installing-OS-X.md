@@ -98,7 +98,7 @@ Here are examples of what I've been using successfully:
 
 `com.apple.pkg.BaseSystemBinaries` is not part of the El Capitan install, so you'll need to use a different package receipt. Here's one that seems to work:
 
-```
+```xml
 <key>receipts</key>
 <array>
     <dict>
