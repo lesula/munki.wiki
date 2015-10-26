@@ -154,7 +154,7 @@ Edit the manifest:
 
 Save it as: `/Library/Managed\ Installs/manifests/extra_packages`
 
-This example ensures Firefox was remains installed and GoogleChrome remains uninstalled, overriding any other references to these packages in `site_default`.
+This example ensures Firefox remains installed and GoogleChrome remains uninstalled, overriding any other references to these packages in `site_default`.
 
 **NOTE**: Adding additional `catalogs` to your LocalOnlyManifest will have _no effect_. Packages managed using a LocalOnlyManifest must already be present in the available catalogs.
 
