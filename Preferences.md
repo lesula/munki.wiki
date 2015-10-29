@@ -67,6 +67,7 @@ Here's a sample /Library/Preferences/ManagedInstalls.plist:
 | MSULogEnabled | boolean | false | Log user actions in the GUI. See [MSU-Logging] |
 | MSUDebugLogEnabled | boolean | false | Debug logging for Managed Software Update/Managed Software Center. See [MSU-Logging] |
 | LocalOnlyManifest | string | (empty) | Defines the name of your LocalOnlyManifest. Setting this activates the feature. Unsetting it means Munki will remove the file on the next run. See [LocalOnlyManifest] |
+| FollowHTTPRedirects | string | none | Defines whether Munki will follow all, some or no redirects from the web server. See [FollowHTTPRedirects](#FollowHTTPRedirects) |
 
 
 #### Additional Notes
@@ -157,6 +158,14 @@ Save it as: `/Library/Managed\ Installs/manifests/extra_packages`
 This example ensures Firefox remains installed and GoogleChrome remains uninstalled, overriding any other references to these packages in `site_default`.
 
 **NOTE**: Adding additional `catalogs` to your LocalOnlyManifest will have _no effect_. Packages managed using a LocalOnlyManifest must already be present in the available catalogs.
+
+##### FollowHTTPRedirects
+
+By default, Munki will not follow redirects that are returned by the web server. The `FollowHTTPRedirects` preference defines whether Munki should follow all redirects or only redirect to HTTPS URLs. The possible values for `FollowHTTPRedirects` are:
+
+* ``none`` - This is the default and is the same as the present behaviour. No redirects are followed.
+* ``https`` - Only redirects to URLs using HTTPS are followed. Redirects to HTTP URLs are not followed.
+* ``all`` - Redirects to both HTTP and HTTPS URLs are followed.
 
 #### Secure Configuration
 
