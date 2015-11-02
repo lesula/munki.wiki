@@ -60,6 +60,7 @@
 - [[Munki With Git]]
 - [[Bootstrapping With Munki]]
 - [[License Seat Tracking]]
+- [[LaunchD Jobs and Changing When Munki Runs]]
 
 ### Related tasks
 - [[Repackaging]]
