@@ -13,6 +13,6 @@ A [script](https://gist.github.com/arubdesu/346a9be9b4fad4c32ff6) can be loaded 
  --nopkg > /tmp/change_tz-1.0.plist
 ```
   
-Then collect the [resulting file](https://gist.githubusercontent.com/arubdesu/24db242bac5708ea6daf/raw/f728089f7d8c64179d3fc51f8356c765823f793c/change_tz-1.0.plist) from `/tmp`, and place it wherever you like in a subfolder of pkgsinfo in the Munki repo. Run `/usr/local/munkimakecatalogs` to ensure it's in the catalog for clients you want to be able to access it.
+Then collect the [resulting file](https://gist.githubusercontent.com/arubdesu/24db242bac5708ea6daf/raw/f728089f7d8c64179d3fc51f8356c765823f793c/change_tz-1.0.plist) from `/tmp`, and place it wherever you like in a subfolder of pkgsinfo in the Munki repo. Run `/usr/local/munki/makecatalogs` to ensure it's in the catalog for clients you want to be able to access it.
 
 Once your customer would reach their destination, (assuming the Munki service is accessible remotely,) they would see the 'Change Timezone' item in the first Software tab, along with any other optional installs. While the button still currently says 'Install' and it goes through a download process, it should apply without issue, and become available to 'Install' (meaning run) again.
