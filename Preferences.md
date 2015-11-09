@@ -66,7 +66,7 @@ Here's a sample /Library/Preferences/ManagedInstalls.plist:
 | ShowRemovalDetail | boolean | false | If true, Managed Software Update will display detail for scheduled removals.|
 | MSULogEnabled | boolean | false | Log user actions in the GUI. See [MSU-Logging] |
 | MSUDebugLogEnabled | boolean | false | Debug logging for Managed Software Update/Managed Software Center. See [MSU-Logging] |
-| LocalOnlyManifest | string | (empty) | Defines the name of your LocalOnlyManifest. Setting this activates the feature. Unsetting it means Munki will remove the file on the next run. See [LocalOnlyManifest] |
+| LocalOnlyManifest | string | (empty) | Defines the name of your LocalOnlyManifest. Setting this activates the feature. Unsetting it means Munki will remove the file on the next run. See [LocalOnlyManifest](#localonlymanifest) |
 | FollowHTTPRedirects | string | none | Defines whether Munki will follow all, some or no redirects from the web server. See [FollowHTTPRedirects](#followhttpredirects) |
 
 
