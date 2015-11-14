@@ -134,7 +134,7 @@ If you have multiple `AdditionalHttpHeaders` use -array-add, otherwise the whole
 
 #### Protecting the Password From Local Users
 
-As all users on a machine can read /Library/Preferences/ManagedInstalls.plist, they'll be able to read the password and access the repository. If you're using munki [SVN rev 776](http://code.google.com/p/munki/source/detail?r=776) or newer you can put the `AdditionalHttpHeaders` in `/private/var/root/Library/Preferences/ManagedInstalls.plist` instead, which is only readable by administrators.
+As all users on a machine can read /Library/Preferences/ManagedInstalls.plist, they'll be able to read the password and access the repository. You can put the `AdditionalHttpHeaders` in `/private/var/root/Library/Preferences/ManagedInstalls.plist` instead, which is only readable by administrators.
 
 
 #### Verify the Configuration
