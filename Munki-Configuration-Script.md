@@ -225,4 +225,18 @@ Below you will find a script to configure Munki. While this script can be used i
 ## default - "none"
 ### If defined, a URL to open/display when the user selects "Managed Software Center Help" from Managed Software Center's Help menu.
 #### /usr/bin/defaults write /Library/Preferences/ManagedInstalls HelpURL -string "http(s)://FQDN"
+
+# LocalOnlyManifest
+## string
+## default - "none"
+### Specific manifest placed in /Library/Managed\ Installs/manifests/
+#### /usr/bin/defaults write /Library/Preferences/ManagedInstalls LocalOnlyManifest -string "extra_packages"
+
+# FollowHTTPRedirects
+## string
+## default - "none"
+### Allows Munki to follow HTTP/S redirects
+### none - This is the default and is the same as the present behaviour. No redirects are followed. https - Only redirects to URLs using HTTPS are followed. Redirects to HTTP URLs are not followed. all - Redirects to both HTTP and HTTPS URLs are followed
+#### /usr/bin/defaults write /Library/Preferences/ManagedInstalls FollowHTTPRedirects -string "none"
+
 ```
