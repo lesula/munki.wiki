@@ -13,6 +13,8 @@ The "thin" image needs to have only enough to allow the target machine to boot a
 
 To cause munki to check for updates and install at startup, make sure the file **`/Users/Shared/.com.googlecode.munki.checkandinstallatstartup`** exists. You can create a package that installs that file and make it part of your thin image, or you can have a script `touch` that file.
 
+A package that installs the required file is available here: https://github.com/munki/contrib/blob/master/munki_kickstart.pkg?raw=true
+
 When `/Users/Shared/.com.googlecode.munki.checkandinstallatstartup` exists, munki will check for and install updates. If a reboot is required after installing updates, after the reboot, munki will check and install again, continuing until there are no updates to be installed. This allows you to bootstrap the configuration of a machine, including installing Apple Software Updates, with no user intervention.
 
 **Pros -** Some advantages of this approach:
