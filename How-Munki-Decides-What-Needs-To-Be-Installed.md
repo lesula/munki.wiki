@@ -46,7 +46,7 @@ fi
 *Same script, embedded in a pkginfo file...*
 
 ```xml
-<key>installcheck_script</key>
+    <key>installcheck_script</key>
     <string>#!/bin/sh
 
 # Grab current version of installed python module
@@ -58,7 +58,7 @@ if [ ${version:-0} &lt; 1.2.1 ]; then
 else
     exit 1
 fi
-</string>
+    </string>
 ```
 
 Inversely, if an item that included an "installcheck_script" were to be a "managed_uninstall", this same script would be used to determine if the item is installed so that a removal can be processed.  This is similar to how removals are processed, based on "installs" items.
