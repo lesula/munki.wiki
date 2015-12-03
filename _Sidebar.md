@@ -69,7 +69,7 @@
   - [Introduction](What Are Stupid Munki Tricks)
   - [[Managing Printers With Munki]]
   - [[Managing Admin Rights With Munki]]
-  - [[Execute Munki With LogoutHook]]
+  - [[Execute Munki With a LogoutHook]]
 
 ### More
 - [[Troubleshooting]]
