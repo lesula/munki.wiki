@@ -21,6 +21,7 @@ Here you'll find additional links and tools of interest to Munki admins.
   <tr><td>[[Sal|https://github.com/salopensource/sal]]</td><td>Python-based multi-organization reporting console for Munki clients</td></tr>
   <tr><td>[[MunkiWebAdmin|https://github.com/munki/munkiwebadmin]]</td><td>Python-based reporting and management interface for Munki</td></tr>
   <tr><td>[[Mandrill|https://github.com/wollardj/Mandrill]]</td><td>NodeJS-based multi-user web front-end for managing a Munki repository.</td></tr>
+  <tr><td>[[Moscargo|https://github.com/arubdesu/Moscargo]]</td><td>Helps techs and other savvy folk find the most current version of the software you curate, and makes them available for ad-hoc download.</td></tr>
 </table>
 
 ### Alternate Servers/Backends
