@@ -28,7 +28,7 @@ Here you'll find additional links and tools of interest to Munki admins.
 
 <table>
   <tr><td>[[Simian|https://github.com/google/simian]]</td><td>Google App Engine-based server for Munki</td></tr>
-  <tr><td>[[MunkiServer|https://github.com/jnraine/munkiserver]]</td><td>Ruby-on-Rails Server for Munki</td></tr>
+  <tr><td>[[MunkiServer|https://github.com/munkiserver/munkiserver]]</td><td>Ruby-on-Rails Server for Munki</td></tr>
 </table>
 
 ### Discussion Groups/Maillists/IRC
