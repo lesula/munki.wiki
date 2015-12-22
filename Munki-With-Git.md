@@ -58,7 +58,7 @@ cd /var/git-repos/munki-test.git
 git --bare init --shared=group
 ```
 
-A bare git repository means that there is no working copy checked out. Also notice that when we used the ```--shared=true``` option when initializing the repo, our admin group was given a read/write access to the repository. This is what the newly created repository should look like:
+A bare git repository means that there is no working copy checked out. Also notice that when we used the ```--shared=group``` option when initializing the repo, our admin group was given a read/write access to the repository. This is what the newly created repository should look like:
 
 ```
 $ ls -la
