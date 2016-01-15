@@ -1,6 +1,11 @@
 # Munki and Office 2016
 
-> **NOTE:** Microsoft had significant issues early in their release process for 2016, but have been responsive and addressed many of the common ones. This page may change to reflect updates in the future.
+> ***
+Here is very in-depth information that may supersede some of the information below:  
+https://clburlison.com/demystify-office2016/ (Published 04 Jan 2016)
+***
+Microsoft had significant issues early in their release process for 2016, but have been responsive and addressed many of the common ones. This page may change to reflect updates in the future.
+***
 
 With Office 2016, Microsoft has made significant changes to how Office is packaged and deployed. The individual apps are now sandboxed and can be deployed individually. Additionally, there are now 2 ways you can purchase/license Office 2016:
  * Traditional Volume-licensed model
