@@ -237,7 +237,6 @@ Similarly, create an **uninstall_script**:
 	</string>
 	<key>uninstallable</key>
 	<true/>	
-	<key>version</key>
 ```
 
 **GamingSDK:**  
