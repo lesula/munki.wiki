@@ -6,7 +6,7 @@ Like Office 2008, Office 2011 must be updated by installing additional update pa
 
 ### Current Recommendation
 
-Use [AutoPkg](http://autopkg.github.io/autopkg/).
+Use [AutoPkg](https://autopkg.github.io/autopkg/).
 
 The MSOffice2011Updates.munki recipe finds the latest Office 2011 update, downloads it, extracts the embedded package, and imports it into your Munki repo.
 

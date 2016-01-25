@@ -66,7 +66,7 @@ The condition `date > CAST("2013-01-02T00:00:00Z", "NSDate")` is True if the loc
 
 Comparisons are implemented via Cocoa's NSPredicate objects.
 Predicate syntax documented here:
-http://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html
+https://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/Predicates/Articles/pSyntax.html
 
 #### Literal types in comparisions
 

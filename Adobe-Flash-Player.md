@@ -1,6 +1,6 @@
 ### Current Recommendation
 
-Use [AutoPkg](http://autopkg.github.io/autopkg/).
+Use [AutoPkg](https://autopkg.github.io/autopkg/).
 
 The AdobeFlashPlayer.munki recipe finds the latest Flash Player installer, downloads it, extracts the embedded package, and imports it into your Munki repo.
 

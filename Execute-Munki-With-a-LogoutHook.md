@@ -29,8 +29,8 @@ The following script can be called directly by a LogoutHook, or integrated into 
 
 # See also
 
-http://support.apple.com/kb/HT2420
+https://support.apple.com/kb/HT2420
 
-http://developer.apple.com/library/mac/#documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CustomLogin.html
+https://developer.apple.com/library/mac/#documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CustomLogin.html
 
-http://afp548.com/static/mactips/loginhooks.html
+https://afp548.com/static/mactips/loginhooks.html

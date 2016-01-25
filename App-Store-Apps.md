@@ -19,14 +19,14 @@ This technique will work for applications that do not do App Store receipt valid
 
 Related links:
 
-http://support.apple.com/kb/HT5061<br>
-http://support.apple.com/kb/ht4781<br>
-http://support.apple.com/kb/HT4831
+https://support.apple.com/kb/HT5061<br>
+https://support.apple.com/kb/ht4781<br>
+https://support.apple.com/kb/HT4831
 
 VPP and Managed Distribution:
 
-http://www.apple.com/business/vpp/<br>
-http://www.apple.com/education/it/vpp/
+https://www.apple.com/business/vpp/<br>
+https://www.apple.com/education/it/vpp/
 
 
 **Q: How do I know if an application does App Store receipt validation?**<br>

@@ -6,6 +6,6 @@ Managed Software Center has some cosmetic display issues in the toolbar under Yo
 
 #####curl, client certificates and Mavericks+
 
-Starting with OS X Mavericks, the Apple-supplied curl uses Apple's SecureTransport instead of OpenSSL for its support of server and client certificates. See: http://www.afp548.com/2013/11/18/coping-with-curl-on-mavericks/
+Starting with OS X Mavericks, the Apple-supplied curl uses Apple's SecureTransport instead of OpenSSL for its support of server and client certificates. See: https://www.afp548.com/2013/11/18/coping-with-curl-on-mavericks/
 
 These issues affect Munki versions prior to 2.1. In Munki 2.1, the reliance on curl was removed.

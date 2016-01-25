@@ -20,7 +20,7 @@ Updates verified to work:
 * Adobe Premiere Pro CS5 5.0.2 Update
 * Adobe Dreamweaver CS5 11.0.3 Updater
 * Adobe Camera Raw 6.2 Update
-* Adobe Community Help 3.3 -- Must be repackaged. See http://managingosx.wordpress.com/2010/09/03/updating-adobe-help-for-cs5/
+* Adobe Community Help 3.3 -- Must be repackaged. See https://managingosx.wordpress.com/2010/09/03/updating-adobe-help-for-cs5/
 * Adobe CSXS Infrastructure CS5 2.0.1 Update (CS Live)
 * Adobe Pixel Bender Plug-in for Adobe Photoshop CS5: Must be packaged with AAMEE.
 * Adobe IllustratorCS5 15.0.1 Update
