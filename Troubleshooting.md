@@ -30,4 +30,4 @@ http://yourmunkiserver/repo/catalogs/production
 
 http://yourmunkiserver/repo/catalogs/testing
 
-**Still stuck?** Ask for help here: http://groups.google.com/group/munki-dev
+**Still stuck?** Ask for help here: http://groups.google.com/group/munki-discuss
