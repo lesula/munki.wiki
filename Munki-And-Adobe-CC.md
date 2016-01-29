@@ -33,6 +33,10 @@ Execute the script on your CC Packages directory:
 
 ## Fixing Broken Packages
 
+**note: several of these issues were fixed with the release of Creative Cloud 2015.**
+
+*Test Test Test*
+
 Using `munkiimport` above with the correct `--uninstallpkg` switch will produce a working Munki install (and removal) for most of the products.  However, some of the Creative Cloud packages don't contain useful information inside that can generate a sane version number, and some of them don't generate the typical Adobe installs key, due to the way Creative Cloud Packager packages them.  
 
 Specifically, [Adobe Acrobat Pro DC](https://creative.adobe.com/products/acrobat), [Edge Code](https://creative.adobe.com/products/code), [Edge Reflow](https://creative.adobe.com/products/reflow), [GamingSDK](https://creative.adobe.com/products/gaming-sdk), [Lightroom 5](http://www.adobe.com/products/photoshop-lightroom.html), and [Scout](https://creative.adobe.com/products/scout) do not generate useful data about their install, which will cause Munki to [loop these installs endlessly](https://github.com/munki/munki/wiki/FAQ#q-munki-successfully-installed-some-software-but-now-each-time-munki-runs-it-wants-to-install-the-software-again-why-is-this).  They also don't provide useful version numbers - munkiimport will automatically pick "1.0.0.0 - Please edit me!" because it can't find a better option.
