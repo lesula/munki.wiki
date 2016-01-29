@@ -366,10 +366,16 @@ The `munki_update_for` option specifies that any updates from the channels liste
 
 With the product plists created and edited with your desired Munki configurations, it's time to begin the import process.  Here's an example command using a few of the CC products:
 ```
-./aamporter.py --munkiimport -p AfterEffectsCC.ccp.plist -p AuditionCC.ccp.plist -p BridgeCC.ccp.plist -p DreamweaverCC.ccp.plist --make-catalogs
+./aamporter.py --munkiimport AfterEffectsCC.ccp.plist AuditionCC.ccp.plist BridgeCC.ccp.plist DreamweaverCC.ccp.plist --make-catalogs
 ```
 
-As the documentation explains, the `--munkiimport` switch imports the packages into Munki with the information specified in aamporter.plist and the individual product plists.  The `-p` switch specifies a plist to check.  `--make-catalogs` rebuilds the catalogs after importing all the updates.
+If you want to get fancy something like the following will work as well:
+
+```
+./aamporter.py --munkiimport /some/path/to/all/my/Adobe/packages/*/*.plist
+```
+
+As the documentation explains, the `--munkiimport` switch imports the packages into Munki with the information specified in aamporter.plist and the individual product plists. 
 
 Check the repo to make sure the relationships for **update_for** are as expected.
 
