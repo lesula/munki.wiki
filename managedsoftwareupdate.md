@@ -21,7 +21,7 @@ This is the main client tool. It functions in a similar manner to Apple's `softw
 | | --installwithnologout | Used by Managed Software Update.app when user triggers an install without logging out. |
 | | --manualcheck  | Used by launchd LaunchAgent when checking manually. |
 | -m | --munkistatusoutput | Provides GUI progress feedback when installing. |
-| | --id=ID | Alternate identifier for manifest retreival |
+| | --id=ID | Alternate identifier for manifest retrieval |
 | -q | --quiet | Quiet mode. Logs messages, but nothing to stdout. --verbose is ignored if --quiet is used. |
 | -v | --verbose | More verbose output. May be specified multiple times. |
 | | --checkonly | Check for updates, but don't install them. This is the default behavior. |
