@@ -9,6 +9,7 @@ Australia:
 Canada:
 * [Harrop Group](http://www.harropgroup.com)
 * [iAdvance IT](http://iAdvanceIT.ca) (Ontario)
+* [Clicpomme](http://www.Clicpomme.com) (Québec)
 
 France:
 * [Cliczone](http://www.cliczone.fr)
