@@ -4,6 +4,8 @@
 
 See [here](Overview) for a basic overview of what Munki does and does not do.
 
+Github wiki's are not directly searchable please try [this](https://www.google.com/?q=inurl:https://github.com/munki/munki/wiki).
+
 ### Details
 
 See [[Demonstration Setup]] for a walk-through of setting up a functional Munki client and server on a single machine; no separate web server needed. This is a quick and easy way to get started with Munki, and is a recommended starting point for people new to Munki.
