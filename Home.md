@@ -4,7 +4,7 @@
 
 See [here](Overview) for a basic overview of what Munki does and does not do.
 
-Github wiki's are not directly searchable, please try [this](https://www.google.com/?q=inurl:https://github.com/munki/munki/wiki).
+Github wikis are not directly searchable, please try [this](https://www.google.com/?q=inurl:https://github.com/munki/munki/wiki).
 
 ### Details
 
