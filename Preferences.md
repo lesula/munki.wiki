@@ -35,6 +35,7 @@ Here's a sample /Library/Preferences/ManagedInstalls.plist:
 | --- | -------- | ------- | ----------- |
 | AppleSoftwareUpdatesOnly | boolean | false | If true, only install updates from an Apple Software Update server. No munki repository is needed or used.|
 | InstallAppleSoftwareUpdates | boolean | false | If true, install updates from an Apple Software Update server, in addition to "regular" munki updates.|
+| UnattendedAppleUpdates | boolean | false | If true, updates that declare no "must-close" applications, or have one or more "must-close" applications, none of which is running, and do not require a logout or restart will be installed as part of a normal periodic background run without notifying the user. (OS X 10.10+, Munki 2.5+)|
 | SoftwareUpdateServerURL | string |  | Catalog URL for Apple Software Updates. If undefined or empty, Munki will use the same catalog that the OS uses when you run Apple's Software Update application or call /usr/sbin/softwareupdate. |
 | SoftwareRepoURL | string | http://munki/repo | Base URL for munki repository|
 | PackageURL | string | `<SoftwareRepoURL>`/pkgs | Base URL for munki pkgs. Useful if your packages are served from a different server than your catalogs or manifests.|
