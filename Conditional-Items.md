@@ -34,6 +34,28 @@ Manifests can contain a "conditional_items" key/value pair:
 
 The above conditional_items section will cause the CiscoVPNclient to be installed on laptops running Snow Leopard. If such a laptop is later upgraded to Lion, the CiscoVPNclient will be removed and a Lion profile that configures VPN will be installed.
 
+Example #2:
+
+```xml
+ <key>conditional_items</key>
+  <array>
+    <dict>
+      <key>condition</key>
+      <string>date > CAST("2016-03-02T00:00:00Z", "NSDate")</string>
+      <key>managed_installs</key>
+      <array>
+        <string>AdobePhotoshopCC2015</string>
+      </array>
+      <key>managed_uninstalls</key>
+      <array>
+        <string>AdobePhotoshopCS6</string>
+      </array<
+    </dict>
+  </array>
+```
+
+This would cause Photoshop CS6 to be removed, and Photoshop CC 2015 to be installed starting at midnight local time on 02 March 2016.
+
 conditional_items contains an array of dictionaries. Each dictionary contains a "condition" key, whose values is an NSPredicate-style string. Additional keys and values are the same as for the "main" part of a manifest: included_manifests, managed_installs, managed_uninstalls, managed_updates, and optional_installs.
 
 
@@ -60,9 +82,8 @@ Currently available built-in attributes for conditional comparison:
 
 ##### Notes
 
-The date attribute was added in 0.8.4.1691.0. The date string must be written in UTC format, but is interpreted as a local date/time.
-
-The condition `date > CAST("2013-01-02T00:00:00Z", "NSDate")` is True if the local time is after midnight local time on 02 Jan 2013.
+Dates in conditions: The date string must be written in UTC format, but is interpreted as a local date/time.
+  The condition `date > CAST("2013-01-02T00:00:00Z", "NSDate")` is True if the local time is after midnight local time on 02 Jan 2013.
 
 Comparisons are implemented via Cocoa's NSPredicate objects.
 Predicate syntax documented here:
