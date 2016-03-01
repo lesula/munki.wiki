@@ -5,7 +5,7 @@ Deploying GarageBand itself is pretty straight however the Apple Loops element c
 GarageBand 10 is now a App Store application, please follow the guidelines for the importing GarageBand from the [[ App Store Apps | App-Store-Apps ]] page.
 
 #### Import Apple Loops
-In most settings, you will want to deploy a least the CoreContent Apple Loops so users are not presented to install themselves on first launch. If you decide to skip installing these CoreContent loops, GarageBand will download them on first launch. Followed by prompting an administrator for their authorization to start the installation of these packages.
+In most settings, you will want to deploy a least the CoreContent Apple Loops so users are not prompted to install themselves on first launch. If you decide to skip installing these CoreContent loops, GarageBand will download them on first launch. Followed by prompting an administrator for their authorization to start the installation of these packages.
 
 1. Download the latest loops. [@erikng](https://github.com/erikng/) currently hosts a script that will download the latest loops for you located: [download-gb-content.py](https://github.com/erikng/adminscripts/blob/master/download-gb-content.py). This script depends on GarageBand being installed on your machine.
 
