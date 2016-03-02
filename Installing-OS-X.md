@@ -24,6 +24,16 @@ See https://github.com/munki/createOSXinstallPkg/blob/master/README.md for more 
 
 ### pkginfo notes
 
+To prevent Apple softwareupdates from being offered in the same Munki install session as one with a package you built with createOSXInstallPkg (for example, to prevent a 10.10.5 update or Apple Security update from being applied at the same time Munki is applying an upgrade to El Capitan), make sure to add
+
+```xml
+<key>apple_item</key>
+<true/>
+```
+
+to the pkginfo for your OS X upgrade package.
+ 
+####receipts
 The receipt left behind by a `createOSXinstallPkg`-generated package may not be useful if you also want to detect that the OS has been upgraded/installed by other means.
 
 (In other words: if you were to add an "InstallMountainLion" package to the managed_installs for a certain machine, but that machine already had Mountain Lion, installed some other way, Munki would fail to find the receipt and attempt to install Mountain Lion anyway.)
