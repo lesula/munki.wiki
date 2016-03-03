@@ -11,6 +11,9 @@ Canada:
 * [iAdvance IT](http://iAdvanceIT.ca) (Ontario)
 * [Clicpomme](http://www.Clicpomme.com) (Québec)
 
+Finland:
+* [mcare pro Oy](https://www.mcare.pro)
+
 France:
 * [Cliczone](http://www.cliczone.fr)
 * [Amaris](http://www.amaris.com)
