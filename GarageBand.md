@@ -1,11 +1,11 @@
 ### Deploying GarageBand with Munki
-Deploying GarageBand itself is pretty straight however the Apple Loops element can cause issues if not done correctly.  
+Deploying GarageBand itself is pretty straightforward however the Apple Loops element can cause issues if not done correctly.  
 
 #### Import GarageBand
 GarageBand 10 is now a App Store application, please follow the guidelines for the importing GarageBand from the [[ App Store Apps | App-Store-Apps ]] page.
 
 #### Import Apple Loops
-In most settings, you will want to deploy a least the CoreContent Apple Loops so users are not prompted to install themselves on first launch. If you decide to skip installing these CoreContent loops, GarageBand will download them on first launch. Followed by prompting an administrator for their authorization to start the installation of these packages.
+In most settings, you will want to deploy at least the CoreContent Apple Loops so users are not prompted to install themselves on first launch. If you decide to skip installing these CoreContent loops, GarageBand will download them on first launch. Followed by prompting an administrator for their authorization to start the installation of these packages.
 
 1. Download the latest loops. [@erikng](https://github.com/erikng/) currently hosts a script that will download the latest loops for you located: [download-gb-content.py](https://github.com/erikng/adminscripts/blob/master/download-gb-content.py). This script depends on GarageBand being installed on your machine.
 
@@ -31,7 +31,7 @@ In most settings, you will want to deploy a least the CoreContent Apple Loops so
     MGBContentCompatibility.pkg
     ```
 
-1. The above CoreContent packages contain the same receipts as such munki will by default only attempt to install the latest version (V3) however GarageBand 10.1.0 requires both. You will need to modify your pkginfo for the `MAContent10_GarageBandCoreContent_v3.pkg` package to require `MAContent10_GarageBandCoreContent2.pkg`. Sample snippets below:
+1. The above CoreContent packages contain the same package identifier as such munki will, by default, only attempt to install the latest version (V3) however GarageBand 10.1.0 requires both. You will need to modify your pkginfo for the `MAContent10_GarageBandCoreContent_v3.pkg` package to require `MAContent10_GarageBandCoreContent2.pkg`. Sample snippets below:
 
 
     MAContent10_GarageBandCoreContent-2.0.0.0.1.1256150330.plist
