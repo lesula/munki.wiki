@@ -111,7 +111,7 @@ Managed Software Update.app enforces a logout before it installs or removes soft
 
 ##### AdditionalHttpHeaders
 
-This key provides the ability to specify custom HTTP headers to be sent with all curl() HTTP requests. AdditionalHttpHeaders must be an array of strings with valid HTTP header format. For example:
+This key provides the ability to specify custom HTTP headers to be sent with all HTTP/HTTPS requests. AdditionalHttpHeaders must be an array of strings with valid HTTP header format. For example:
 
 ```xml
 <key>AdditionalHttpHeaders</key>
