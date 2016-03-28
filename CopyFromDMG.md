@@ -1,19 +1,21 @@
 ### Introduction
 
-Starting with munki tools 0.6.0.633.0, munki supports a new "copy_from_dmg" installer type. This is a more generic mechanism for copying items from a disk image to the startup disk than the appdmg installer type.
+The copy_from_dmg installer type is typically used for "drag-n-drop" disk images; where the vendor has supplied their software on a disk image and expects the user to drag the software from the mounted disk image to some place on the the startup disk (typically, but not always, `/Applications/`).
 
 copy_from_dmg supports copying arbitrary items from a disk image to arbitrary locations on the startup disk. You can also specify owner, group, and mode for the copied items.
 
 
 ### Details
 
-To use the copy_from_dmg method, use makepkginfo to create a pkginfo item like so:
+The `munkiimport` tool will automatically generate a pkginfo file using copy_from_dmg if the item to be imported is a disk image that contains an application at the root of the mounted filesystem.
+
+You can manually create a pkginfo file using the copy_from_dmg method. Use `makepkginfo` to create a pkginfo item like so:
 
 ```bash
 makepkginfo /Volumes/repo/pkgs/apps/GoogleEarthMacNoUpdate-Intel-5.2.dmg --owner=root --group=admin --mode=go-w --item="Google Earth Web Plug-in.plugin" --destinationpath="/Library/Internet Plug-ins"
 ```
 
-This creates a pkginfo item instructing munki to copy "Google Earth Web Plug-in.plugin" from the root of the mounted disk image to "/Library/Internet Plug-ins"; to set its owner to "root," group to "admin," and to remove the write bit for "other". The resulting plist looks like this:
+This creates a pkginfo item instructing Munki to copy "Google Earth Web Plug-in.plugin" from the root of the mounted disk image to "/Library/Internet Plug-ins"; to set its owner to "root," group to "admin," and to remove the write bit for "other". The resulting plist looks like this:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
