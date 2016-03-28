@@ -125,7 +125,7 @@ The Google Earth disk image actually contains two items you might want to instal
             <key>source_item</key>
             <string>Google Earth.app</string>
         </dict>
-                <dict>
+        <dict>
             <key>destination_path</key>
             <string>/Library/Internet Plug-ins</string>
             <key>group</key>
