@@ -531,7 +531,7 @@ Below is an example of the unattended pkginfo keys, where the install would not 
     	<true/>
 ```
 
-**Note**: this is an optional key, to setting to false is the same as omitting the key altogether.
+**Note**: this is an optional key, setting it to false is the same as omitting the key altogether.
 
 ### Force Install After Date
 
