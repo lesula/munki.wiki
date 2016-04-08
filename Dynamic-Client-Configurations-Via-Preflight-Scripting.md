@@ -23,6 +23,14 @@ from munkilib import FoundationPlist
 #
 #Script merges config from Munki repo into local config if newer.
 
+## disturbing hack warning! (untested for < 10.11)
+## this works around an issue with App Transport Security on 10.11
+## Remove the comment hashes from the following 4 lines for 10.11+
+#from Foundation import NSBundle
+#bundle = NSBundle.mainBundle()
+#info = bundle.localizedInfoDictionary() or bundle.infoDictionary()
+#info['NSAppTransportSecurity'] = {'NSAllowsArbitraryLoads': True}
+
 RepoURL = "http://YOUR_REPO_ROOT_URL_HERE"
 ConfigName = "ManagedInstalls.plist"
 ServerConfigName = "ManagedMunkiServer.plist"
