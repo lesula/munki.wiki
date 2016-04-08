@@ -79,6 +79,14 @@ import re
 from munkilib import updatecheck
 from munkilib import FoundationPlist
 
+## disturbing hack warning! (untested for < 10.11)
+## this works around an issue with App Transport Security on 10.11
+## Remove the comment hashes from the following 4 lines for 10.11+
+#from Foundation import NSBundle
+#bundle = NSBundle.mainBundle()
+#info = bundle.localizedInfoDictionary() or bundle.infoDictionary()
+#info['NSAppTransportSecurity'] = {'NSAllowsArbitraryLoads': True}
+
 #
 #WPKG-like Dynamic Manifest based on Hostname Preflight Script by John Rozewicki
 #2010-12-08
