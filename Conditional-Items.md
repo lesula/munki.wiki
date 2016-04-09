@@ -137,7 +137,7 @@ managedinstalldir="$(defaults read /Library/Preferences/ManagedInstalls ManagedI
 # (plist is left off since defaults requires this)
 plist_loc="$managedinstalldir/ConditionalItems"
     
-IFS=$'\n' # Set our field spearator to newline since each unique item is on its own line
+IFS=$'\n' # Set our field separator to newline since each unique item is on its own line
 for hardware_port in `networksetup -listallhardwareports | awk -F ": " '/Hardware Port/{print $2}'`; do
     # build array of values from output of above command
     hardware_ports+=( $hardware_port )
