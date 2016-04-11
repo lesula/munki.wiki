@@ -6,8 +6,6 @@ Managed Software Center supports a custom protocol: munki://
 
 You can use this to link to specific pages and items within Managed Software Center, perhaps from an internal documentation page. Replace spaces in links with `%20`. 
 
-Except for `detail` links, links aren't case sensitive. They will however bring up a page with the same case as in the link. Thus, linking to munki://developer-graham%20gilbert rather than munki://developer-Graham%20Gilbert will work but be visually inconsistent with what Managed Software Center will show if just browsing to items developed by Graham Gilbert (with capital Gs).
-
 Some possibly useful links:
 
 `munki://category-all`
@@ -41,6 +39,8 @@ Chrome"). Detail links are case sensitive.
 ![](https://github.com/munki/munki/wiki/images/screen_shots_in_descriptions.png)
 
 
+#### Caveats
 
+Except for `detail` links, links aren't case sensitive. They will however bring up a page with the same case as in the link. Thus, linking to munki://developer-graham%20gilbert rather than munki://developer-Graham%20Gilbert will work but be visually inconsistent with what Managed Software Center will show if just browsing to items developed by Graham Gilbert (with capital Gs).
 
 (This wiki doesn't allow these munki:// protocol links to be clickable; copy them and paste them into your browser's URL field)
