@@ -47,3 +47,7 @@ Rebuild catalogs? [y/n]
 ```
 
 Most of the time you'll answer 'y' to rebuild the catalogs after you've made changes. You might answer 'n' if you are going to be importing more items and want to wait until all new items are imported before rebuilding the catalogs.
+
+### Extras
+
+By default the pkginfo file is opened with the defined pkginfo editor. If you wish to avoid this you can set the pkginfo editor to an empty string (or the preference is undefined) the pkginfo is not opened in an editor.
