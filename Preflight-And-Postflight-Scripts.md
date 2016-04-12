@@ -31,7 +31,11 @@ Note that since the pre and postflight scripts are in the same directory as `man
 
 The postflight script is an ideal place to parse the logs from the current `managedsoftwareupdate` run and forward errors or warnings to a central location, via email or a web cgi, or perhaps code that adds records to a database.
 
-Reporting consoles like [Sal](https://github.com/salopensource/sal) and [MunkiReport-PHP](http://munkireport.github.io/munkireport-php/) make use of managedsoftwareupdate preflight and postflight scripts to upload client data to their respective databases.
+### Reporting consoles
+
+Reporting consoles like [Sal](https://github.com/salopensource/sal) and [MunkiReport-PHP](http://munkireport.github.io/munkireport-php/) make use of `managedsoftwareupdate` preflight and postflight scripts to upload client data to their respective databases.
+
+### Examples
 
 Here are two examples uses of preflight scripting with their own documentation on the wiki:
 - [[Dynamic Client Configurations Via Preflight Scripting]]
