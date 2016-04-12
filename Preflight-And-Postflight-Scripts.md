@@ -2,18 +2,18 @@ _Information about munki preflight and postflight scripts_
 
 ### Introduction
 
-managedsoftwareupdate supports optional preflight and postflight scripts. A preflight script is executed before managedsoftwareupdate does the bulk of its work. A non-zero exit code causes managedsoftwareupdate to abort its run. A postflight script is executed just before managedsoftwareupdate exits. It's a good place to analyze the logs and report errors to a central location.
+`managedsoftwareupdate` supports optional preflight and postflight scripts. A preflight script is executed before `managedsoftwareupdate` does the bulk of its work. A non-zero exit code causes `managedsoftwareupdate` to abort its run. A postflight script is executed just before `managedsoftwareupdate` exits. It's a good place to analyze the logs and report errors to a central location.
 
 
 ### Details
 
-Both the preflight and postflight scripts must reside in the same directory as managedsoftwareupdate.
+Both the preflight and postflight scripts must reside in the same directory as `managedsoftwareupdate`.
 
-A preflight script must be named "preflight" and have no extension. It must be marked as executable. A non-zero exit code causes managedsoftwareupdate to exit.
+A preflight script must be named "preflight" and have no extension. It must be marked as executable. A non-zero exit code causes `managedsoftwareupdate` to exit.
 
 A postflight script must be named "postflight" and have no extension. It must be marked as executable.
 
-Both scripts are passed a single parameter - the "runtype". This allows the script to distinguish between the various "modes" in which managedsoftwareupdate runs.  These runtypes have not yet been formally defined, and may change in the future. Here are the current runtypes:
+Both scripts are passed a single parameter - the "runtype". This allows the script to distinguish between the various "modes" in which `managedsoftwareupdate` runs.  These runtypes have not yet been formally defined, and may change in the future. Here are the current runtypes:
 
 - auto - this corresponds to the periodic run of managedsoftwareupdate, currently controlled by /Library/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist
 
@@ -27,9 +27,11 @@ Both scripts are passed a single parameter - the "runtype". This allows the scri
 
 - custom - None of the above.
 
-Note that since the pre and postflight scripts are in the same directory as managedsoftwareupdate, if they are written in python, they can easily import any of the modules in munkilib, including munkistatus, which would allow the scripts to provide user feedback in a manner similar to the other munki tools.
+Note that since the pre and postflight scripts are in the same directory as `managedsoftwareupdate`, if they are written in python, they can easily import any of the modules in munkilib, including munkistatus, which would allow the scripts to provide user feedback in a manner similar to the other Munki tools.
 
-The postflight script is an ideal place to parse the logs from the current managedsoftwareupdate run and forward errors or warnings to a central location, via email or a web cgi, or perhaps code that adds records to a database.
+The postflight script is an ideal place to parse the logs from the current `managedsoftwareupdate` run and forward errors or warnings to a central location, via email or a web cgi, or perhaps code that adds records to a database.
+
+Reporting consoles like [Sal](https://github.com/salopensource/sal) and [MunkiReport-PHP](http://munkireport.github.io/munkireport-php/) make use of managedsoftwareupdate preflight and postflight scripts to upload client data to their respective databases.
 
 Here are two examples uses of preflight scripting with their own documentation on the wiki:
 - [[Dynamic Client Configurations Via Preflight Scripting]]
