@@ -20,7 +20,7 @@ While you *can* customize anything in `Managed Software Center.app/Contents/Reso
 - `sidebar_template.html` -- the right-side sidebar displayed in the main Software view
 - `footer_template.html` -- the page footer
 
-While it is possible to customize any of the other template files, it's possible (or even likely) that a future release of Managed Software Center.app will include changes to the default/included versions of these template files. This could lead to unexpected/undesired behavior if you did not also update your versions of the customized files.
+While it is possible to customize any of the other template files, it's possible (or even likely) that a future release of Managed Software Center.app will include changes to the default/included versions of these template files. This could lead to unexpected/undesired behavior if you did not also update your versions of the customized files. Therefore, when you make your archive of customized files, include ONLY those files you actually customize. Do not include any other template files.
 
 #### Showcase banner images requirements
 
