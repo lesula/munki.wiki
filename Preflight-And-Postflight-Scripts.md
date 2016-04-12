@@ -17,13 +17,13 @@ Both scripts are passed a single parameter - the "runtype". This allows the scri
 
 - auto - this corresponds to the periodic run of managedsoftwareupdate, currently controlled by /Library/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist
 
-- logoutinstall - this runtype occurs when a user has chosen to install updates using Managed Software Update.app and is logging out and installing (either by choice, or because the items to be installed require a logout or restart). This always happens at the login window.
+- logoutinstall - this runtype occurs when a user has chosen to install updates using Managed Software Center.app and is logging out and installing (because the items to be installed require a logout or restart). This always happens at the login window.
 
 - checkandinstallatstartup - designed for the initial bootstrapping of a machine, this runtype causes munki to do a check (and install if needed) at startup. Triggered by the existence of /Users/Shared/.com.googlecode.munki.checkandinstallatstartup  This always happens at the login window.
 
 - installwithnologout - user has chosen to install updates without logging out.
 
-- manualcheck - user has launched Managed Software Update.app manually, and it is checking for updates.
+- manualcheck - user has launched Managed Software Center.app manually, and it is checking for updates.
 
 - custom - None of the above.
 
