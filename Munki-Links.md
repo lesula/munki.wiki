@@ -43,4 +43,4 @@ Like any URL, some characters may need to be URL-encoded. For example, replace s
 
 Except for `detail` links, links aren't case sensitive. They will however bring up a page with the same case as in the link. Thus, linking to munki://developer-graham%20gilbert rather than munki://developer-Graham%20Gilbert will work but be visually inconsistent with what Managed Software Center will show if just browsing to items developed by Graham Gilbert (with capital Gs).
 
-(This wiki doesn't allow these munki:// protocol links to be clickable; copy them and paste them into your browser's URL field)
+(This wiki doesn't allow these munki:// protocol links to be clickable. Copy them and paste them into your browser's URL field or use the `open` command from your shell, ie. `open munki://detail-Firefox`)
