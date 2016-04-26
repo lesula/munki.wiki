@@ -72,19 +72,20 @@ If Munki repeatedly presents an item for install after a successful installation
 
 ##### Q: Can I deploy Mac App Store apps using Munki?
 
-**A**: In most cases, yes. See [App Store Apps](https://github.com/munki/munki/wiki/App-Store-Apps)
+**A**: In many cases, yes. See [App Store Apps](https://github.com/munki/munki/wiki/App-Store-Apps)
 
-##### Q: Why does does the munkitools.mpkg/launchd.pkg require a restart? This prevents an unattended upgrade of the Munki tools!
+##### Q: Why does the munkitools.mpkg/launchd.pkg require a restart? This prevents an unattended upgrade of the Munki tools!
 
 **A**: It is non-trivial to load launchd jobs, especially user-level LaunchAgents, in the correct Mach context from a package postinstall script in all possible execution contexts in which a package can be installed. But more importantly, the launchd jobs control Munki itself, and so Munki could not unload and reload these jobs without killing itself during the unload. So for maximum reliability, we require a restart so we ensure the jobs are loaded in the correct context and that Munki can actually complete the task!
 As for unattended updates of the Munki tools, in most cases it *is* possible to upgrade them without requiring a logout or restart. See [[Updating Munki Tools|Updating-Munki-Tools]] for additional information.
 
-##### Q:  I just set up Munki 2 and there's nothing available under "Software" or "Categories" and the icons are greyed out. How do I make things available there?
+##### Q:  I just set up Munki and there's nothing available under "Software" or "Categories" and the icons are greyed out. How do I make things available there?
 
 **A**: Add items to optional_installs in the relevant manifests. Items under "Software" or "Categories" can be installed or removed under the user's control: they aren't enforced as installed, updated, or removed. If there are no items in optional_installs, there's nothing for the user to choose to install (or remove.)
 
 ##### Q: I have a question that isn't answered here. Where do I go for help?
 
-**A**: Troubleshooting tips: https://github.com/munki/munki/wiki/Troubleshooting <br/> 
-Discussion group: http://groups.google.com/group/munki-discuss <br/> 
-Professional support: https://github.com/munki/munki/wiki/Professional-Support
+**A**: Try these resources:
+* Troubleshooting tips: https://github.com/munki/munki/wiki/Troubleshooting <br/> 
+* Discussion group: http://groups.google.com/group/munki-discuss <br/> 
+* Professional support: https://github.com/munki/munki/wiki/Professional-Support
