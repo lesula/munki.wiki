@@ -82,3 +82,9 @@ As for unattended updates of the Munki tools, in most cases it *is* possible to 
 ##### Q:  I just set up Munki 2 and there's nothing available under "Software" or "Categories" and the icons are greyed out. How do I make things available there?
 
 **A**: Add items to optional_installs in the relevant manifests. Items under "Software" or "Categories" can be installed or removed under the user's control: they aren't enforced as installed, updated, or removed. If there are no items in optional_installs, there's nothing for the user to choose to install (or remove.)
+
+##### Q: I have a question that isn't answered here. Where do I go for help?
+
+**A**: Troubleshooting tips: https://github.com/munki/munki/wiki/Troubleshooting <br/> 
+Discussion group: http://groups.google.com/group/munki-discuss <br/> 
+Professional support: https://github.com/munki/munki/wiki/Professional-Support
