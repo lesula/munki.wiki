@@ -61,6 +61,7 @@
 - [[Bootstrapping With Munki]]
 - [[License Seat Tracking]]
 - [[LaunchD Jobs and Changing When Munki Runs]]
+- [Web Request Middleware](Middleware)
 
 ### Related tasks
 - [[Repackaging]]
