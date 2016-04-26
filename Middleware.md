@@ -46,7 +46,8 @@ _Example function_
     print '***Requesting: %s' % options.get('url')
     return options
 ```
-This is a basic example: Munki sends the request options, we print the requested url and then return the options unchanged.
+This is a basic example: Munki sends the request options, we print the requested url and then return the options unchanged. 
+`process_request_options` has a single input parameter: the options dictionary (described in detail below). It must return the options dictionary (possibly modified).
 
 
 #### Middleware examples
