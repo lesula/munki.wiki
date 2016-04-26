@@ -28,7 +28,7 @@ Examples of good and bad middleware filenames:
 - middleware_cloudfoo.py👍
 
 ##### Location
-The middleware file must live in the root of the munkitools folder(/usr/local/munki). 
+The middleware file must live in the root of the munkitools folder (/usr/local/munki). 
 
 ##### Permissions
 Root must be the owner of the file and be able to read it. Since its imported by python, the executable part isn't necessary. It's important to note that if you plan on storing sensitive information inside you should restrict access.
