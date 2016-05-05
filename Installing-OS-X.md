@@ -106,16 +106,19 @@ Here are examples of what I've been using successfully:
 
 **El Capitan**
 
-`com.apple.pkg.BaseSystemBinaries` is not part of the El Capitan install, so you'll need to use a different package receipt. Here's one that seems to work:
-
+`com.apple.pkg.BaseSystemBinaries` is not part of the El Capitan install. Instead of modifying the receipts array, I recommend adding an installs array instead. (You could also do this with older versions of OS X.)
 ```xml
-<key>receipts</key>
-<array>
-    <dict>
-        <key>packageid</key>
-        <string>com.apple.pkg.Essentials</string>
-        <key>version</key>
-        <string>10.11.0.1.1.1442471843</string>
-    </dict>
-</array>
+	<key>installs</key>
+	<array>
+		<dict>
+			<key>ProductVersion</key>
+			<string>10.11</string>
+			<key>path</key>
+			<string>/System/Library/CoreServices/SystemVersion.plist</string>
+			<key>type</key>
+			<string>plist</string>
+			<key>version_comparison_key</key>
+			<string>ProductVersion</string>
+		</dict>
+	</array>
 ```
