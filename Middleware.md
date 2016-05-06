@@ -129,3 +129,10 @@ These are all the options that can be changed with the middleware. Most of the t
 | download_only_if_changed| Boolean | If destinationpath already exists, you can set 'onlyifnewer' to true to indicate you only want to download the file only if it's newer on the server.  _**You should probably leave this alone._ | `False` |
 | cache_data | NSObject | _**Don't touch this._ ||
 | logging_function | Function | The logging function in use.  _**You should probably leave this alone._ ||
+
+###Middleware modules
+
+Here are some middleware modules to try:
+
+Munki repo on S3 storage: https://github.com/waderobson/s3-auth  
+Munki repo on Google Cloud Storage: https://github.com/waderobson/gcs-auth
