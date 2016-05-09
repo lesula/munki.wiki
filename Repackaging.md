@@ -6,7 +6,7 @@ Munki can install software distributed in Apple package format, from "drag-n-dro
 
 But some software may have to be repackaged in order to be installed by munki. Some examples of types of software that may need to be packaged or repackaged:
 
-- Software distributed in InstallVISE or !InstallAnywhere format.
+- Software distributed in InstallVISE or InstallAnywhere format.
 - Software distributed in Apple package format, but the package doesn't work silently or at the loginwindow.
 - Software you develop yourself that isn't packaged at all
 
