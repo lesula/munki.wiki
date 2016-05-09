@@ -2,14 +2,15 @@ _Some pointers on repackaging software_
 
 ### Introduction
 
-Munki can install software distributed in Apple package format, from "drag-n-drop" disk images, and software "packaged" with Adobe CS3/4/5/6 Enterprise Deployment tools.
+Munki can install software distributed in Apple package format, from "drag-n-drop" disk images, and software "packaged" with Adobe CS3/4/5/6/CC Enterprise Deployment tools.
 
-But some software may have to be repackaged in order to be installed by munki. Some examples of types of software that may need to be packaged or repackaged:
+But some software may have to be repackaged in order to be installed by Munki. Some examples of types of software that may need to be packaged or repackaged:
 
 - Software distributed in InstallVISE or InstallAnywhere format.
 - Software distributed in Apple package format, but the package doesn't work silently or at the loginwindow.
 - Software you develop yourself that isn't packaged at all
 
+Generally speaking, you should avoid repackaging software unless there is no choice. If you repackage, you accept responsibility for any issues your non-vendor-supported installer might create.
 
 ### Details
 
