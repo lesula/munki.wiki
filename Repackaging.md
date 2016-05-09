@@ -21,15 +21,16 @@ https://github.com/autopkg/autopkg
 
 AutoPkg is an automation tool that runs recipes to automate the tasks of finding, downloading and preparing software for mass deployment. Some of the available recipes do repackaging of some problematic software; if you need to repackage, consider first looking for an AutoPkg recipe that does it for you.
 
-**PackageMaker**
+Some notes on using AutoPkg as a general-purpose packaging tool:  
+https://managingosx.wordpress.com/2015/07/30/using-autopkg-for-general-purpose-packaging/
 
-http://support.apple.com/kb/DL1071
+**munkipkg**
 
-This is Apple's utility for creating packages. It is available as part of the Xcode Tools, and also included with the Server Admin Tools. It can create every package format supported by Apple: old-style bundle packages, new-style flat packages, metapackages, distribution packages, and hybrid packages that work on multiple OS versions.
+https://github.com/munki/munki-pkg
 
-Pros: PackageMaker was a supported Apple tool and is free. Many of the other tools rely on PackageMaker for at least some of their functionality.
+munkipkg is a simple tool for building packages in a consistent, repeatable manner from source files and scripts in a project directory.
 
-Cons: It's hard to use, and had a history of buggy releases. It's been abandoned by Apple; you are expected to use the command-line pkgbuild and productbuild tools now.
+Files, scripts, and metadata are stored in a way that is easy to track and manage using a version control system like git.
 
 **pkgbuild and productbuild**
 
@@ -39,31 +40,11 @@ Pros: universally available. Supported by Apple. Easy to integrate into automate
 
 Cons: command-line only, so requires some mental work to get started.
 
-**Iceberg**
-
-http://s.sudre.free.fr/Software/Iceberg.html
-
-Iceberg is freeware by Stéphan Sudre, licensed with a BSD-style license. Capable and well-documented, Iceberg is very popular among Mac OS X administrators. It can create packages and metapackages, but not the newer distribution packages and flat packages.
-
-Pros: Easy to use and free. It supports creation of packages from filesystem snapshots, as well as manual assembly of package contents.
-
-Cons: Iceberg's installer installs a StartupItem that launches an always-on background task. This makes some admins uncomfortable.
-
 **Packages**
 
 http://s.sudre.free.fr/Software/Packages.html
 
-Newer tool from the creator of Iceberg -- this one creates ONLY flat packages. Recommended as a GUI tool to build modern packages.
-
-**InstallEase**
-
-http://www.absolute.com/en/products/installease
-
-Absolute Manage (formerly LANrev), the maker of a cross-platform system management tool, has made their InstallEase package creation utility freely available.
-
-Pros: Ease of use, the ability to export Iceberg project files, and the creation of "uninstall" packages - packages that will uninstall software installed by another package. Creation of packages from filesystem snapshots.
-
-Cons: It does not work standalone. To actually create packages, you must have Apple's PackageMaker and/or Iceberg installed as well. You must register to download the software, which puts you on Absolute Manage's marketing lists.
+Modern packaging tool from the creator of Iceberg. Recommended as a GUI tool to build flat packages.
 
 **Casper Composer**
 
@@ -73,16 +54,4 @@ Composer is a $100 utility from JAMF Software. Part of the Casper Suite of OS X 
 
 Pros: Easy to use. Good documentation.
 
-Cons: It's not free. Casper Composer requires Apple's PackageMaker to build standard Apple packages. Composer's special package features work only with other tools in the Casper Suite.
-
-#### Techniques
-
-MacTech articles:
-
-Sample workflow using InstallEase:
-
-http://www.mactech.com/articles/mactech/Vol.25/25.01/2501MacEnterprise-PackagingforDistribution/index.html
-
-Sample workflow using PackageMaker:
-
-http://www.mactech.com/articles/mactech/Vol.25/25.03/2503MacEnterprise-PackagingforSystemAdministrators/index.html
+Cons: It's not free. Composer's special package features work only with other tools in the Casper Suite.
