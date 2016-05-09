@@ -15,6 +15,8 @@ But some software may have to be repackaged in order to be installed by munki. S
 
 #### Tools
 
+Here are some useful tools for creating Apple Installer packages. This is not an exhaustive list; there are other tools available. These are either ones I've used personally, or can recommend for other reasons.
+
 **AutoPkg**
 
 https://github.com/autopkg/autopkg
