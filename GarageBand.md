@@ -7,10 +7,10 @@ GarageBand 10 is now a App Store application, please follow the guidelines for t
 #### Import Apple Loops
 In most settings, you will want to deploy at least the CoreContent Apple Loops so users are not prompted to install themselves on first launch. If you decide to skip installing these CoreContent loops, GarageBand will download them on first launch. Followed by prompting an administrator for their authorization to start the installation of these packages.
 
-1. Download the latest loops. [@erikng](https://github.com/erikng/) currently hosts a script that will download the latest loops for you located: [download-gb-content.py](https://github.com/erikng/adminscripts/blob/master/download-gb-content.py). This script depends on GarageBand being installed on your machine.
+1. Download the latest loops. [@cwindus](https://github.com/cwindus/) currently hosts a script that will download the latest loops for you located: [garageband](https://github.com/cwindus/garageband). Please see the repo Readme for more information.
 
     ```bash
-    $ ./download-gb-content.py download -o ~/Downloads/GBContent
+    $ ./get_audio_content.py -p garageband -y 2015 2016 -o ~/Downloads/GBContent
     ```
 
 1. Now you will want to use munkiimport on the packages that you wish to deploy.
