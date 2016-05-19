@@ -103,7 +103,7 @@ https://developer.apple.com/library/mac/#documentation/Cocoa/Conceptual/Predicat
 
 Administrators may create their own custom conditions (key/value pairs) by way of authoring condition scripts.  Condition scripts should be placed in `/usr/local/munki/conditions` and can be written in any language of your choosing (shell, python, perl, ruby, etc.) and are evaluated each time `managedsoftwareupdate` is executed (command-line or GUI).
 
-**Requirements**
+##### Requirements
 
 To be able to provide a stable framework for admin provided conditions, the following guidelines should be followed:
 
@@ -112,7 +112,7 @@ To be able to provide a stable framework for admin provided conditions, the foll
 - Each "write" to `ConditionalItems.plist` must contain a key/value pair.  A value may also be an 'array' of values, similar to the built-in conditions 'ipv4_address' or 'catalogs'.
 - Items in `/usr/local/munki/conditions` that begin with a period or are directories will be ignored.
 
-**Notes and Considerations** (will be updated as seen necessary)
+##### Notes and Considerations (will be updated as seen necessary)
 
 Authoring condition scripts is a great way to extend your munki administrative capabilities in your environment.  There are however a few items to consider:
 
