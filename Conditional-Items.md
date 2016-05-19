@@ -4,7 +4,9 @@ This mechanism allows Munki to conditionally install or remove items based on ce
 
 ### Details
 
-Manifests can contain a "conditional_items" key/value pair:
+Manifests may contain a "conditional_items" array. 
+
+conditional_items contains an array of dictionaries. Each dictionary contains a "condition" key, whose value is an NSPredicate-style string. Additional keys and values are the same as for the "main" part of a manifest: included_manifests, managed_installs, managed_uninstalls, managed_updates, and optional_installs (and also conditional_items !).
 
 ```xml
 <key>conditional_items</key>
@@ -55,8 +57,6 @@ Example #2:
 ```
 
 This would cause Photoshop CS6 to be removed, and Photoshop CC 2015 to be installed starting at midnight local time on 02 March 2016.
-
-conditional_items contains an array of dictionaries. Each dictionary contains a "condition" key, whose values is an NSPredicate-style string. Additional keys and values are the same as for the "main" part of a manifest: included_manifests, managed_installs, managed_uninstalls, managed_updates, and optional_installs.
 
 
 #### Built-in Conditions
