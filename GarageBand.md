@@ -60,3 +60,5 @@ In most settings, you will want to deploy at least the CoreContent Apple Loops s
 
 1. All other optional Apple Loops packages can be set placed in your manifests `optional_installs` array or set as an `update_for` if you wish for them to be deployed as well.
 
+
+Resource: [Download all of the GarageBand content loops](http://www.amsys.co.uk/2015/02/download-garageband-logic-pro-x-content-loops-deployment/)
