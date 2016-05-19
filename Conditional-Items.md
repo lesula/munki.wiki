@@ -120,7 +120,7 @@ Authoring condition scripts is a great way to extend your munki administrative c
 - There's more than one way to write out to `ConditionalItems.plist`, please see the examples for a jumping-off point
 - A condition script may output more than one key/value pair.  Perhaps you'd like to collate all of your custom conditions into one script or keep each condition organized in its own separate script - the choice is yours.
 - Build in an "exit strategy" so that your condition script doesn't hang indefinitely or stall for a lengthy period of time.  Since scripts are executed on each `managedsoftwareupdate` run, the potential exists to bog down overall execution.  Those familiar with preflight/postflight script usage should understand this.
-- If you're troubleshooting and looking for `ConditionalItems.plist` after a `managedsoftwareupdate` run, you won't find it.  Look for the 'ConditionalItems' dictionary ('Conditions' as of 0.8.3 Build 1355) in `/Library/Managed Installs/ManagedInstallReport.plist` for a full list of any conditions your scripts generated.
+- If you're troubleshooting and looking for `ConditionalItems.plist` after a `managedsoftwareupdate` run, you won't find it.  Look for the 'Conditions' dictionary in `/Library/Managed Installs/ManagedInstallReport.plist` for a full list of any conditions your scripts generated.
 
 #### Examples (condition scripts)
 
