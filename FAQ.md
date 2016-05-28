@@ -95,6 +95,8 @@ See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-
 - You can raise the logging level: `sudo defaults write /Library/Preferences/ManagedInstalls LoggingLevel 4`. Then view/monitor the ManagedSoftwareUpdate log (usually found at /Library/Managed Installs/Logs/ManagedSoftwareUpdate.log)
 - You can run the tools at the command line with additional verbose flags: `sudo managedsoftwareudpated -vvv`
 
+See also [[Troubleshooting|Troubleshooting]].
+
 ##### Q: I keep getting 'Can't install Foo-1.0 because the integrity check failed.'
 
 **A**: Most likely the disk image containing Foo-1.0 is a read/write disk image. Possible solutions:
