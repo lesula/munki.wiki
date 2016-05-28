@@ -1,5 +1,6 @@
 ### Frequently Asked Questions
 
+#### General questions
 ##### Q: How do you pronounce Munki?
 
 **A**: Same as "monkey."
@@ -8,6 +9,22 @@
 
 **A**: Nope.  Just a fun name that evokes "helper monkeys."
 
+#### Munki Installation
+
+##### Q: Where do I get the latest release of the Munki tools?
+
+**A**: Official releases (and release candidates) are here: [Munki Releases](https://github.com/munki/munki/releases)
+
+##### Q: Why does the munkitools.mpkg/launchd.pkg require a restart? This prevents an unattended upgrade of the Munki tools!
+
+**A**: It is non-trivial to load launchd jobs, especially user-level LaunchAgents, in the correct Mach context from a package postinstall script in all possible execution contexts in which a package can be installed. But more importantly, the launchd jobs control Munki itself, and so Munki could not unload and reload these jobs without killing itself during the unload. So for maximum reliability, we require a restart so we ensure the jobs are loaded in the correct context and that Munki can actually complete the task!
+As for unattended updates of the Munki tools, in most cases it *is* possible to upgrade them without requiring a logout or restart. See [[Updating Munki Tools|Updating-Munki-Tools]] for additional information.
+
+##### Q: Can I skip the installation of the Munki admin tools on my managed client?
+
+**A**: Yes, but it's probably not worth the effort. In order to make changes to the Munki repo, your clients/users need write access to it. Having the repo editing tools installed is no more "dangerous" than having a text editor, `vi`, or `PlistBuddy` installed. On the other hand, having the admin tools installed means you don't have to track which machines belong to people who are Munki admins in your org. If you really, really want to not install the admin tools, take a look here: [[ChoiceChangesXML|ChoiceChangesXML]] and here [[Updating Munki Tools|Updating-Munki-Tools]] for info on how you could skip the install of the admin tools. (No, it's not spelled out explicitly -- because it's recommended to just install the entire set of tools.)
+
+#### Munki Capabilities
 ##### Q: What package formats does Munki support?
 
 **A**: Munki supports the following formats:
@@ -22,14 +39,31 @@
 
 `**` Must be wrapped in a disk image file (.dmg).
 
-##### Q: How does Munki determine if the correct version of an application is installed?
+##### Q:  Can Munki install Apple Software Updates?
 
-**A**: If the path to the application appears in the "installs" array, Munki will first check that path.  If the application is found at the given path, its CFBundleShortVersionStrings string is checked.  If it matches what's listed in the the manifest, Munki knows the correct version is installed.  If the application isn't found at the given path, system_profiler is used to gather a list of all installed applications.  If the application is listed with the correct version number, Munki knows the correct version is installed.  If it's not listed, or it has an earlier version number, Munki knows the application must be installed.  To speed up searching for applications, Munki caches the list of applications returned by system_profiler.
+**A**: Yes. See [[Apple Software Updates With Munki|Apple-Software-Updates-With-Munki]] for more information.
 
-If there is no "installs" list, Munki relies on package receipts listed in the "receipts" array to determine installation status.
+##### Q: Can I deploy Mac App Store apps using Munki?
 
-See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-To-Be-Installed]] for even more information on this topic.
+**A**: In many cases, yes. See [App Store Apps](https://github.com/munki/munki/wiki/App-Store-Apps)
 
+##### Q: Can I deploy Configuration Profiles using Munki?
+
+**A**: Yes. Munki can install Device profiles (but not User profiles). See [[Managing Configuration Profiles|Managing-Configuration-Profiles]]
+
+##### Q: Can I manage printers using Munki?
+
+**A**: Yes. While not a core feature of Munki, it is possible. See [[Managing Printers With Munki|Managing-Printers-With-Munki]]
+
+##### Q: Can I install/manage (insert some other random thing) with Munki?
+
+**A**: If you can put it into an Apple package or write a script to do it as the root user, probably! If it's something that must be done at the user level, you may need to look at other tools.
+
+##### Q: Can Munki upgrade itself? Can I use Munki to install an updated version of Munki?
+
+**A**: Yes. See [[Updating Munki Tools|Updating-Munki-Tools]]
+
+#### Munki Behaviors
 ##### Q: How often do Munki clients check for updates?
 
 **A**: On average, once an hour. The exact time between checks is randomized somewhat to prevent every client from hitting the Munki server all at once. A launchd job defined at [/Library/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist](https://github.com/munki/munki/blob/master/launchd/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist) runs at every 10 past the hour (e.g. 9:10). It, in turn, calls [/usr/local/munki/supervisor](https://github.com/munki/munki/blob/master/code/client/supervisor), which sleeps a random time between 0 and 60 minutes (3600 seconds, to be exact) before performing an 'auto' run. This means that the time between any two Munki runs can vary from a few minutes to almost an hour. (See [[Launchd Jobs and Changing When Munki Runs]] for more info.)
@@ -46,9 +80,20 @@ See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-
 
 **A**: The check schedule is the same (roughly once an hour). If there are updates available, Munki will install them if there is no user logged in and the machine has been idle for 10 seconds or longer. A status window is displayed over the loginwindow, and the loginwindow is disabled so that no-one can login while updates are occurring.
 
-##### Q:  Can Munki install Apple Software Updates?
+##### Q: How does Munki determine if the correct version of an application is installed?
 
-**A**: Yes. See [[Apple Software Updates With Munki|Apple-Software-Updates-With-Munki]] for more information.
+**A**: If the path to the application appears in the "installs" array, Munki will first check that path.  If the application is found at the given path, its CFBundleShortVersionStrings string is checked.  If it matches what's listed in the the manifest, Munki knows the correct version is installed.  If the application isn't found at the given path, system_profiler is used to gather a list of all installed applications.  If the application is listed with the correct version number, Munki knows the correct version is installed.  If it's not listed, or it has an earlier version number, Munki knows the application must be installed.  To speed up searching for applications, Munki caches the list of applications returned by system_profiler.
+
+If there is no "installs" list, Munki relies on package receipts listed in the "receipts" array to determine installation status.
+
+See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-To-Be-Installed]] for even more information on this topic.
+
+#### Troubleshooting
+##### Q: How do I get more information about what is happening when Munki runs?
+
+**A**: There are a couple of ways to get more information:
+- You can raise the logging level: `sudo defaults write /Library/Preferences/ManagedInstalls LoggingLevel 4`. Then view/monitor the ManagedSoftwareUpdate log (usually found at /Library/Managed Installs/Logs/ManagedSoftwareUpdate.log)
+- You can run the tools at the command line with additional verbose flags: `sudo managedsoftwareudpated -vvv`
 
 ##### Q: I keep getting 'Can't install Foo-1.0 because the integrity check failed.'
 
@@ -67,17 +112,9 @@ See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-
 
 ##### Q: Munki *successfully* installed some software, but now each time Munki runs, it wants to install the software again. Why is this?
 
-**A**: Munki uses one of two arrays in the pkginfo to determine if an item is installed. If the "installs" array exists, each item in the array is checked; if it does not exist or the currently installed version is older than the one described in the pkginfo, Munki will attempt to install the item. If there is no "installs" array, Munki will use the "receipts" array, again installing if any receipt is missing or is an older version that that described in the pkginfo.<br>
-If Munki repeatedly presents an item for install after a successful installation, then one or more items in the "installs" array is not being installed, or one or more items in the "receipts" array is not being recorded in the receipts database. You'll need to determine what is not being installed and remove it from the installs or receipts array. (Or in the case of a receipt, mark it as "optional".) Alternately, if there is no installs array, you can often resolve this issue by *adding* an installs array.  See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-To-Be-Installed]] for even more information on this topic.
-
-##### Q: Can I deploy Mac App Store apps using Munki?
-
-**A**: In many cases, yes. See [App Store Apps](https://github.com/munki/munki/wiki/App-Store-Apps)
-
-##### Q: Why does the munkitools.mpkg/launchd.pkg require a restart? This prevents an unattended upgrade of the Munki tools!
-
-**A**: It is non-trivial to load launchd jobs, especially user-level LaunchAgents, in the correct Mach context from a package postinstall script in all possible execution contexts in which a package can be installed. But more importantly, the launchd jobs control Munki itself, and so Munki could not unload and reload these jobs without killing itself during the unload. So for maximum reliability, we require a restart so we ensure the jobs are loaded in the correct context and that Munki can actually complete the task!
-As for unattended updates of the Munki tools, in most cases it *is* possible to upgrade them without requiring a logout or restart. See [[Updating Munki Tools|Updating-Munki-Tools]] for additional information.
+**A**: Munki uses one of two arrays in the pkginfo to determine if an item is installed. If the "installs" array exists, each item in the array is checked; if it does not exist or the currently installed version is older than the one described in the pkginfo, Munki will attempt to install the item. If there is no "installs" array, Munki will use the "receipts" array, again installing if any receipt is missing or is an older version that that described in the pkginfo.  
+If Munki repeatedly presents an item for install after a successful installation, then one or more items in the "installs" array is not being installed, or one or more items in the "receipts" array is not being recorded in the receipts database. You'll need to determine what is not being installed and remove it from the installs or receipts array. (Or in the case of a receipt, mark it as "optional".) Alternately, if there is no installs array, you can often resolve this issue by *adding* an installs array.  
+See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-To-Be-Installed]] for even more information on this topic.
 
 ##### Q:  I just set up Munki and there's nothing available under "Software" or "Categories" and the icons are greyed out. How do I make things available there?
 
@@ -86,6 +123,7 @@ As for unattended updates of the Munki tools, in most cases it *is* possible to 
 ##### Q: I have a question that isn't answered here. Where do I go for help?
 
 **A**: Try these resources:
-* Troubleshooting tips: https://github.com/munki/munki/wiki/Troubleshooting <br/> 
-* Discussion group: http://groups.google.com/group/munki-discuss <br/> 
+* The Munki wiki: https://github.com/munki/munki/wiki
+* Troubleshooting tips: https://github.com/munki/munki/wiki/Troubleshooting
+* Discussion group: http://groups.google.com/group/munki-discuss
 * Professional support: https://github.com/munki/munki/wiki/Professional-Support
