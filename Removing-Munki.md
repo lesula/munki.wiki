@@ -17,6 +17,7 @@ Removing the client tools:
     sudo rm -f /Library/LaunchDaemons/com.googlecode.munki.*
     sudo rm -f /Library/LaunchAgents/com.googlecode.munki.*
     sudo rm -rf "/Library/Managed Installs"
+    sudo rm -f /Library/Preferences/ManagedInstalls.plist
     sudo rm -rf /usr/local/munki
     sudo rm /etc/paths.d/munki
     
