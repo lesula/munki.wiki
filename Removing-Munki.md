@@ -1,4 +1,4 @@
-_How to remove the munki tools and associated files_
+_How to remove the Munki tools and associated files_
 
 ### Introduction
 
