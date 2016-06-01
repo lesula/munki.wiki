@@ -6,7 +6,7 @@ Perhaps you have decided you don’t want to do anything more with munki. Maybe 
 
 ### Details
 
-Removing the client tools:
+You can remove all the Munki tools and Munki's configuration and cached data like so:
 
     sudo launchctl unload /Library/LaunchDaemons/com.googlecode.munki.*
  
