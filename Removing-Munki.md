@@ -11,7 +11,6 @@ You can remove all the Munki tools and Munki's configuration and cached data lik
     sudo launchctl unload /Library/LaunchDaemons/com.googlecode.munki.*
  
     sudo rm -rf "/Applications/Utilities/Managed Software Update.app"
-    #Munki 2 only:
     sudo rm -rf "/Applications/Managed Software Center.app"
     
     sudo rm -f /Library/LaunchDaemons/com.googlecode.munki.*
