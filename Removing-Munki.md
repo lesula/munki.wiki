@@ -2,7 +2,7 @@ _How to remove the munki tools and associated files_
 
 ### Introduction
 
-Perhaps you have decided you don’t want to do anything more with munki. Maybe you intend to explore more, but don’t want to leave the munki tools in place right now. In any case, if you want to remove the munki tools, here's how:
+Perhaps you have decided you don’t want to do anything more with Munki. Maybe you intend to explore more, but don’t want to leave the Munki tools in place right now. In any case, if you want to remove the Munki tools, here's how:
 
 ### Details
 
