@@ -29,6 +29,8 @@ When customizing the showcase_template.html, you will typically want to provide 
 Banner images may be any format that WebKit can display natively; png might be a good choice.
 Images should be 1158x200 (or at least look good when resized to that resolution). Since the main window can be resized, you should test the images to make sure they don't hide any important information when the window is sized smaller than 1158 pixels wide. (The window can be as small as 1000px wide, so the displayed part of the image will be even smaller than that: it's approximately 960px wide on Mavericks, but exact measurements might vary on different OS versions.)
 
+If you provide custom banner images, even if they share the same names as the stock/default images, you must also provide a customized showcase_template.html to refer to the custom images, which will be at a different _path_ from the stock images.
+
 #### showcase_template.html example
 
 Here's an example of a customized showcase_template.html. Note that this is a copy of the file at `Managed Software Center.app/Contents/Resources/templates/showcase_template.html`. **The JavaScript at the beginning of the file is left unchanged** (though you could change it if you wanted different behaviors).  In this example, we are only customizing the actual images shown and what they link to.
