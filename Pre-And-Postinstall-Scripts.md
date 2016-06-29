@@ -91,7 +91,13 @@ exit 0
 ```
 
 Since these scripts are embedded in XML, you must escape certain characters that are special to the XML parser.
-Specifically, "<", ">", and "&" should be replaced with "&lt;", "&gt;" and "&amp;", respectively. You may want to use `makepkginfo` to do the escaping for you.
+Specifically, the following characters and their corresponding XML entities:
+
+* & is replaced with `&amp`;
+* < is replaced with `&lt`
+* > is replaced with `&gt`
+
+You may want to use `makepkginfo` to do the escaping for you.
 
 If your pre- or postinstall_script is in a file, you can generate the embedded version of the script, complete with proper escaping, with `makepkginfo` like so:
 
