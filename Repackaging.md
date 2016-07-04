@@ -53,7 +53,7 @@ Modern packaging tool from the creator of Iceberg. Recommended as a GUI tool to 
 
 http://www.jamfsoftware.com/products/composer.php
 
-Composer is a $100 utility from JAMF Software. Part of the Casper Suite of OS X client management tools, Composer is also available separately. Casper Composer creates packages based on filesystem snapshots. When used with the Casper suite, it can create installation packages with extra abilities such as installing default preferences into users' home directories.
+Composer is a $100 utility from JAMF Software. Part of the Casper Suite of OS X client management tools, Composer is also available separately. Casper Composer can create packages based on filesystem snapshots. When used with the Casper suite, it can create installation packages with extra abilities such as installing default preferences into users' home directories.
 
 Pros: Easy to use. Good documentation.
 
