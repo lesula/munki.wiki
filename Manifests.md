@@ -177,3 +177,6 @@ Note that munki generally will not downgrade an existing install from a newer ve
 managed_updates should list the item only without a version number.
 
 For managed_installs, managed_uninstalls, optional_installs, and managed_updates, the name used in the manifest will be matched against the "name" field in each item in each catalog listed in the catalogs attribute of the manifest.
+
+#### See Also
+[https://groob.io/posts/manifest-guide/](https://groob.io/posts/manifest-guide/)
