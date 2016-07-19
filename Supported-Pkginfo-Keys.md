@@ -109,7 +109,7 @@ Used with **copy_from_dmg** installer_type to tell Munki what and where to copy.
 
 **Array of Dictionaries**
 
-Used with Apple metapackages to control what subpackages are installed. See [ChoiceChangesXML](PkginfoFiles#update_for) for more information.
+Used with Apple metapackages to control what subpackages are installed. See [[ChoiceChangesXML]] for more information.
 
 |	installer_choices_xml key | Type |	Description	|
 |-------------------------------------|----------|----------------------| 
