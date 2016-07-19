@@ -17,6 +17,7 @@ Finland:
 France:
 * [Cliczone](http://www.cliczone.fr)
 * [Amaris](http://www.amaris.com)
+* [Abelionni](https://www.abelionni.com)
 
 Germany:
 * [Creative IT Service GmbH](http://www.creative-it-service.de)
@@ -51,3 +52,4 @@ Switzerland:
 
 Worldwide:
 * [Amaris](http://www.amaris.com)
+* [Abelionni](https://www.abelionni.com)
