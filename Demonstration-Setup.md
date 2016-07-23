@@ -55,9 +55,9 @@ sudo apachectl start
 sudo apachectl stop
 ```
 
-Now that Apache is running, you can test your work so far. If you are using Mavericks or earlier, you can use your favorite web browser and navigate to `http://localhost/munki_repo`. If you’ve done things correctly to this point, you should see a directory listing, showing the catalogs, manifests, pkgsinfo, and pkgs directories. If you don't see a directory listing, and you are using a web server other than OS X client's Web Sharing, see the following note.
+Now that Apache is running, you can test your work so far. If you are using Mavericks or earlier, you can use your favorite web browser and navigate to `http://localhost/munki_repo`. If you’ve done things correctly to this point, you should see a directory listing, showing the catalogs, manifests, pkgsinfo, and pkgs directories. If you don't see a directory listing, and instead get a 403 error: "Forbidden You don't have permission to access /munki_repo/ on this server." see the following note.
 
-  NOTE: For this demonstration, we're taking advantage of the fact that on OS X Mavericks and earlier, Apache 2 serves directory listings by default to make it easier to see what is going on. (More commonly, and specifically in OS X Server and in Yosemite, Apache is configured to NOT list directory contents.) In production use, you will almost certainly want to disable directory listings, as they'd allow people to easily discover the contents of your pkgs directory and perhaps then "help themselves" to software they are not entitled to. Munki does not require directory listings to operate.
+  NOTE: For this demonstration, we're taking advantage of the fact that on OS X Mavericks and earlier, Apache 2 serves directory listings by default to make it easier to see what is going on. (More commonly, and specifically in OS X Server and in 10.10+, Apache is configured to NOT list directory contents.) In production use, you will almost certainly want to disable directory listings, as they'd allow people to easily discover the contents of your pkgs directory and perhaps then "help themselves" to software they are not entitled to. Munki does not require directory listings to operate. You can safely ignore the 403 error and continue on.
 
 #### Populating the repo
 
