@@ -5,6 +5,7 @@ _Details on Munki's preferences_
 Munki stores its configuration info in the "ManagedInstalls" preferences domain. By default, this info is stored in /Library/Preferences/ManagedInstalls.plist, but you can also use MCX, configuration profiles, or /private/var/root/Library/Preferences/ManagedInstalls.plist, or a combination of these locations with the normal defaults precedence:
 
 - MCX/Configuration profiles
+- /private/var/root/Library/Preferences/ByHost/ManagedInstalls.XXXXXX.plist
 - /private/var/root/Library/Preferences/ManagedInstalls.plist
 - /Library/Preferences/ManagedInstalls.plist
 
