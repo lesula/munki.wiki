@@ -186,10 +186,14 @@ Once again, if (optional) *minimum_update_version* is supplied, only installed v
     <string>/Applications/Server/Server Admin.app/Contents/Info.plist</string>
     <key>CFBundleShortVersionString</key>
     <string>10.5.3</string>
+    <key>minimum_update_version</key>
+    <string>10.5</string>
 </dict>
 ```
 
 A generic *plist* comparison which might be useful for Info.plists or version.plists in odd locations.
+
+Once again, if (optional) *minimum_update_version* is supplied, only installed versions of the plist of version # >= *minimum_update_version* will be matched.
 
 ##### installs array item: file
 
