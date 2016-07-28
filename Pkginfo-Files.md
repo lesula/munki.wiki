@@ -149,7 +149,7 @@ The (optional) *installs* key is interesting.  This must be created by the admin
     <key>CFBundleShortVersionString</key>
     <string>10.5.5</string>
     <key>minimum_update_version</key>
-    <string>1.0</string>
+    <string>10.0</string>
 </dict>
 ```
 
@@ -168,7 +168,7 @@ If (optional) *minimum_update_version* is supplied, only installed versions of t
     <key>CFBundleShortVersionString</key>
     <string>10.5.1</string>
     <key>minimum_update_version</key>
-    <string>1.0</string>
+    <string>10.0</string>
 </dict>
 ```
 
@@ -187,7 +187,7 @@ Once again, if (optional) *minimum_update_version* is supplied, only installed v
     <key>CFBundleShortVersionString</key>
     <string>10.5.3</string>
     <key>minimum_update_version</key>
-    <string>10.5</string>
+    <string>10.0</string>
 </dict>
 ```
 
