@@ -166,7 +166,21 @@ To verify the contents of an archive you've created, use
 ```bash
 unzip -l site_default.zip
 ```
-You'll see a listing of the archive contents.
+You'll see a listing of the archive contents. It should look similar to this:
+
+```
+Archive:  /Library/Managed Installs/client_resources/custom.zip
+  Length     Date   Time    Name
+ --------    ----   ----    ----
+        0  04-28-16 12:53   resources/
+   104982  03-10-16 13:27   resources/branding.png
+   232535  09-22-14 14:29   resources/branding1.png
+    61665  09-26-14 08:57   resources/branding2.png
+        0  07-24-14 12:48   templates/
+      281  09-22-14 15:51   templates/footer_template.html
+     1580  04-28-16 13:02   templates/showcase_template.html
+     1628  03-09-16 14:00   templates/sidebar_template.html
+```
 
 A sample archive is here: https://github.com/munki/contrib/raw/master/site_default.zip
 
