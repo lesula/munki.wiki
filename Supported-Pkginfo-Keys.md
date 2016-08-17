@@ -86,8 +86,8 @@ Not all keys appear in every entry. Use `makepkginfo -f /path/to/item` to genera
 |CFBundleShortVersionString|string|Value for CFBundleShortVersionString in a plist or application/bundle type.|
 |md5checksum|string|An MD5 checksum used for version comparison by the file type.|
 |minosversion|string|Minimum OS version required for an application type item. Derived automatically from the application bundle's Info.plist.|
-|path||string|Path to the item installed.|
-|type||string|One of 'application', 'bundle', 'plist' or 'file'.|
+|path|string|Path to the item installed.|
+|type|string|One of 'application', 'bundle', 'plist' or 'file'.|
 |version_comparison_key|string|When install item is any type but 'file', this is the name of the key to be used for version comparison logic. If unspecified, 'CFBundleShortVersionString' is used. The key and its value must always be included in this install item so that this item can be compared with the version on disk.|
 
 #### items_to_copy
