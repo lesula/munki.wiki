@@ -23,7 +23,7 @@ In a directory you can write to, run:
 git clone https://github.com/munki/munki
 ```
 
-This will create a new "munki' directory containing the latest git repo. Change into the directory:
+This will create a new "munki" directory containing the latest git repo. Change into the directory:
 
 ```sh
 cd munki
