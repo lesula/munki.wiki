@@ -13,7 +13,7 @@ You can also build a Munki installer package yourself.
 #### Requirements
 
 - Xcode 7, which requires either Yosemite or El Capitan depending on the version.
-- git
+- git (which you get for "free" when you install Xcode...)
 
 #### Procedure
 
