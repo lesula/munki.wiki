@@ -93,7 +93,7 @@ See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-
 
 **A**: There are a couple of ways to get more information:
 - You can raise the logging level: `sudo defaults write /Library/Preferences/ManagedInstalls LoggingLevel 4`. Then view/monitor the ManagedSoftwareUpdate log (usually found at /Library/Managed Installs/Logs/ManagedSoftwareUpdate.log)
-- You can run the tools at the command line with additional verbose flags: `sudo managedsoftwareudpated -vvv`
+- You can run the tools at the command line with additional verbose flags: `sudo managedsoftwareupdate -vvv`
 
 See also [[Troubleshooting|Troubleshooting]].
 
