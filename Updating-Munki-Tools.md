@@ -14,7 +14,7 @@ The Munki tools are distributed as a distribution package, which contains four c
 
 All of these require installing only a subset of the packages included in the distribution package. There are a few approaches to accomplishing that:
 
-1. Using installer's ChoiceChangesXML files and Munki's support for embedding them into pkginfo. You could, for example, use the following installer_choices_xml to install only the core tools and Managed Software Update.app; skipping the install of the admin tools and the launchd plists:
+1. Using installer's ChoiceChangesXML files and Munki's support for embedding them into pkginfo. You could, for example, use the following installer_choices_xml to install only the core tools and Managed Software Center.app; skipping the install of the admin tools and the launchd plists:
 
     ```xml
     <key>installer_choices_xml</key>
@@ -96,7 +96,7 @@ munkitools_admin-2.8.0.2810.pkg   munkitools_app-4.2.2759.pkg       munkitools_c
 
 The easiest approach is to use AutoPkg: https://github.com/autopkg/autopkg
 
-Once you've installed the Munkitools recipes you can simply do
+Once you've installed the Munkitools recipes (hint: `autopkg repo-add recipes`) you can simply do
 
 ```
 autopkg run munkitools2.munki
