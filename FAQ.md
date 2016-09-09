@@ -30,19 +30,16 @@ As for unattended updates of the Munki tools, in most cases it *is* possible to 
 ***
 ### Munki Capabilities
 ***
-#### Q: What package formats does Munki support?
+#### Q: What installer formats does Munki support?
 
 **A**: Munki supports the following formats:
-- Apple-flat packages (.pkg)
-- Apple-flat meta-packages (.mpkg)
-- Apple-non-flat packages (.pkg)`**`
-- Apple-non-flat meta-packages (.mpkg)`**`
-- Drag-and-drop Applications`**`
+- Apple Installer packages (.pkg/.mpkg)
+- Drag-and-drop Application disk images (Disk images that contain an application at the root of the mounted disk)
 - Adobe CS3/CS4/CS5/CS6/CC Deployment "packages" created with Adobe's Enterprise Deployment tools - [CS3 info](http://www.adobe.com/support/deployment/cs3_deployment.pdf),  [CS4/CS5/CS6 info](http://www.adobe.com/devnet/creativesuite/enterprisedeployment.html), [CC info](https://github.com/munki/munki/wiki/Munki%20And%20Adobe%20CC)
 - Many Adobe CS3/CS4/CS5/CS6/CC product updaters
 - Adobe Acrobat Pro 9.x updater disk images as [downloaded from Adobe](http://www.adobe.com/support/downloads/product.jsp?product=1&platform=Macintosh)
 
-`**` Must be wrapped in a disk image file (.dmg).
+Munki does _not_ directly support other third-party installer formats like InstallerVISE, InstallAnywhere, BitRock Installer, etc, or "installers" that are actually applications that just copy stuff onto the disk.
 
 #### Q:  Can Munki install Apple Software Updates?
 
