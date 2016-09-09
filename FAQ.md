@@ -63,6 +63,10 @@ As for unattended updates of the Munki tools, in most cases it *is* possible to 
 
 **A**: Yes. See [[Updating Munki Tools|Updating-Munki-Tools]]
 
+##### Q: Does Munki support Notification Center notifications?
+
+**A**: No. Much work was done to add Notification Center support, until we discovered a fundamental issue: Notification Center notifications are completely under user control, and users can turn them off. Worse, the software posting the notifications doesn't even know/can't find out that the user has turned them off. One assumes that you, the admin, think it is important to notify users of pending updates and would like to ensure your users are notified. If so, Notification Center notifications are not a good mechanism to accomplish that. So rather than have two notification methods (Notification Center, which we can't rely upon, and Munki's current method of launching/activating Managed Software Center) we decided to just have the one, reasonably reliable notification method. (If, on the other hand, you do not care/do not want to notify users of pending updates, they can be disabled in Munki's preferences. See the SuppressUserNotification preference.)
+
 #### Munki Behaviors
 ##### Q: How often do Munki clients check for updates?
 
