@@ -96,11 +96,16 @@ There are a few third-party attempts to solve this problem:
 - http://grahampugh.github.io/2015/07/03/do-not-disturb.html 
 - https://www.youtube.com/watch?v=kRmWO52i-4Q (starting at around 40:30)
 
-But there are two fundamental problems with all of these approaches: 1) the user must discover how to temporarily disable notifications, and 2) they'd need to remember to disable notifications before every presentation. This would make the failure rate pretty high. But since there are few other alternatives, you might consider implementing one of these solutions.
+But there are two fundamental problems with all of these approaches:
+
+1. The user must discover how to temporarily disable notifications, and 
+2. He or she would need to remember to disable notifications before every presentation.
+
+This would make the failure rate pretty high. But since there are few other alternatives, you might consider implementing one of these solutions.
 
 Other things you as an admin can do to minimize this issue if it affects you or your users:
 
-- Mark as many updates as possible as eligible for "unattended_install".
+- Mark as many updates as possible as eligible for ["unattended_install"](Pkginfo-Files#unattended-installs-and-uninstalls).
 - Release new updates that require user action only once a week (Tuesdays seem like a common choice).
 - Encourage your users to apply all pending updates before presentation time.
 - Consider changing Munki's DaysBetweenNotifications preferences.
