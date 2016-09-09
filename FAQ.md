@@ -63,10 +63,6 @@ As for unattended updates of the Munki tools, in most cases it *is* possible to 
 
 **A**: Yes. See [[Updating Munki Tools|Updating-Munki-Tools]]
 
-##### Q: Does Munki support Notification Center notifications?
-
-**A**: No. Much work was done to add Notification Center support, until we discovered a fundamental issue: Notification Center notifications are completely under user control, and users can turn them off. Worse, the software posting the notifications doesn't even know/can't find out that the user has turned them off. One assumes that you, the admin, think it is important to notify users of pending updates and would like to ensure your users are notified. If so, Notification Center notifications are not a good mechanism to accomplish that. So rather than have two notification methods (Notification Center, which we can't rely upon, and Munki's current method of launching/activating Managed Software Center) we decided to just have the one, reasonably reliable notification method. (If, on the other hand, you do not care/do not want to notify users of pending updates, they can be disabled in Munki's preferences. See the SuppressUserNotification preference.)
-
 #### Munki Behaviors
 ##### Q: How often do Munki clients check for updates?
 
@@ -75,6 +71,10 @@ As for unattended updates of the Munki tools, in most cases it *is* possible to 
 ##### Q:  How is a user notified of available updates?
 
 **A**: An application named "Managed Software Center", which looks very much like Apple's App Store application, will open and display available updates. Like with Apple's App Store, the user can then choose to install the updates now, or wait until later. Unlike with Apple's App Store, the user cannot pick and choose among the updates. Those are managed by the Munki administrator. If any update requires a logout or restart, Managed Software Center triggers a logout before proceeding. Otherwise, the user can choose to update immediately.
+
+##### Q: Does Munki support Notification Center notifications?
+
+**A**: No. Much work was done to add Notification Center support, until we discovered a fundamental issue: Notification Center notifications are completely under user control, and users can turn them off. Worse, the software posting the notifications doesn't even know/can't find out that the user has turned them off. One assumes that you, the admin, think it is important to notify users of pending updates and would like to ensure your users are notified. If so, Notification Center notifications are not a good mechanism to accomplish that. So rather than have two notification methods (Notification Center, which we can't rely upon, and Munki's current method of launching/activating Managed Software Center) we decided to just have the one, reasonably reliable notification method. (If, on the other hand, you do not care/do not want to notify users of pending updates, they can be disabled in Munki's preferences. See the SuppressUserNotification preference.)
 
 ##### Q:  What happens if the user chooses to update without logging out, but some of the updates are for applications that are currently open?
 
