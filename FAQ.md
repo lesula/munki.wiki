@@ -1,6 +1,8 @@
 ### Frequently Asked Questions
-
+***
 #### General questions
+***
+
 ##### Q: How do you pronounce Munki?
 
 **A**: Same as "monkey."
@@ -9,8 +11,9 @@
 
 **A**: Nope.  Just a fun name that evokes "helper monkeys."
 
+***
 #### Munki Installation
-
+***
 ##### Q: Where do I get the latest release of the Munki tools?
 
 **A**: Official releases (and release candidates) are here: [Munki Releases](https://github.com/munki/munki/releases)
@@ -24,7 +27,9 @@ As for unattended updates of the Munki tools, in most cases it *is* possible to 
 
 **A**: Yes, but it's probably not worth the effort. In order to make changes to the Munki repo, your clients/users need write access to it. Having the repo editing tools installed is no more "dangerous" than having a text editor, `vi`, or `PlistBuddy` installed. On the other hand, having the admin tools installed means you don't have to track which machines belong to people who are Munki admins in your org. If you really, really want to not install the admin tools, take a look here: [[ChoiceChangesXML|ChoiceChangesXML]] and here [[Updating Munki Tools|Updating-Munki-Tools]] for info on how you could skip the install of the admin tools. (No, it's not spelled out explicitly -- because it's recommended to just install the entire set of tools.)
 
+***
 #### Munki Capabilities
+***
 ##### Q: What package formats does Munki support?
 
 **A**: Munki supports the following formats:
@@ -63,7 +68,9 @@ As for unattended updates of the Munki tools, in most cases it *is* possible to 
 
 **A**: Yes. See [[Updating Munki Tools|Updating-Munki-Tools]]
 
+***
 #### Munki Behaviors
+***
 ##### Q: How often do Munki clients check for updates?
 
 **A**: On average, once an hour. The exact time between checks is randomized somewhat to prevent every client from hitting the Munki server all at once. A launchd job defined at [/Library/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist](https://github.com/munki/munki/blob/master/launchd/LaunchDaemons/com.googlecode.munki.managedsoftwareupdate-check.plist) runs at every 10 past the hour (e.g. 9:10). It, in turn, calls [/usr/local/munki/supervisor](https://github.com/munki/munki/blob/master/code/client/supervisor), which sleeps a random time between 0 and 60 minutes (3600 seconds, to be exact) before performing an 'auto' run. This means that the time between any two Munki runs can vary from a few minutes to almost an hour. (See [[Launchd Jobs and Changing When Munki Runs]] for more info.)
@@ -114,7 +121,9 @@ If there is no "installs" list, Munki relies on package receipts listed in the "
 
 See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-To-Be-Installed]] for even more information on this topic.
 
+***
 #### Troubleshooting
+***
 ##### Q: How do I get more information about what is happening when Munki runs?
 
 **A**: There are a couple of ways to get more information:
@@ -147,6 +156,10 @@ See [[How Munki Decides What Needs To Be Installed|How-Munki-Decides-What-Needs-
 ##### Q:  I just set up Munki and there's nothing available under "Software" or "Categories" and the icons are greyed out. How do I make things available there?
 
 **A**: Add items to optional_installs in the relevant manifests. Items under "Software" or "Categories" can be installed or removed under the user's control: they aren't enforced as installed, updated, or removed. If there are no items in optional_installs, there's nothing for the user to choose to install (or remove.)
+
+***
+#### More
+***
 
 ##### Q: I have a question that isn't answered here. Where do I go for help?
 
