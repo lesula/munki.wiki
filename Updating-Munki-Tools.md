@@ -1,4 +1,4 @@
-_Options for updating munki tools on client machines_
+_Options for updating Munki tools on client machines_
 
 ### tl;dr:
 
