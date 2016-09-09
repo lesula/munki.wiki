@@ -91,6 +91,13 @@ There are a few third-party attempts to solve this problem:
 
 But there are two fundamental problems with all of these approaches: 1) the user must discover how to temporarily disable notifications, and 2) they'd need to remember to disable notifications before every presentation. This would make the failure rate pretty high. But since there are few other alternatives, you might consider implementing one of these solutions.
 
+Other things you as an admin can do to minimize this issue if it affects you or your users:
+
+- Mark as many updates as possible as eligible for "unattended_install".
+- Release new updates that require user action only once a week (Tuesdays seem like a common choice).
+- Encourage your users to apply all pending updates before presentation time.
+- Consider changing Munki's DaysBetweenNotifications preferences.
+
 ##### Q:  What happens if the user chooses to update without logging out, but some of the updates are for applications that are currently open?
 
 **A:** Munki can check for certain applications and notify the user to quit them before proceeding. See [[Blocking Applications|Blocking-Applications]] for more info on this feature.
