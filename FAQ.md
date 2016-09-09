@@ -78,16 +78,16 @@ As for unattended updates of the Munki tools, in most cases it *is* possible to 
 
 ##### Q: Will Munki pop up notifications if a user is doing a presentation in front of an audience?
 
-**A**: Sadly, yes, it might. 
+**A**: Sadly, yes, it might.  
 There is no reliable way to detect that a user is "doing a presentation", so Munki can't automagically not notify when a presentation is happening. There are many, many possible presentation applications. Here are a few: Keynote, PowerPoint, Preview, Prezi, Acrobat, Acrobat Reader, Safari, Chrome, Firefox -- even the Finder by using the full-screen slideshow feature. There are multiple ways for an app to display content full-screen, and not all of them are "detectable" by other apps.
 
 Apple provides a promising mechanism: Notification Center's "Do Not Disturb" setting. It is designed to temporarily suppress all Notification Center notifications. Unfortunately, Munki really cannot rely upon Notification Center (see here for why: [[FAQ#q-does-munki-support-notification-center-notifications]]) and Apple provides no reliable method for determining if Do Not Disturb is currently in effect, so Munki cannot check that before deciding to notify.
 
 There are a few third-party attempts to solve this problem: 
 
-https://grahamgilbert.com/blog/2015/07/07/munki-dnd/ 
-http://grahampugh.github.io/2015/07/03/do-not-disturb.html 
-https://www.youtube.com/watch?v=kRmWO52i-4Q (starting at around 40:30)
+- https://grahamgilbert.com/blog/2015/07/07/munki-dnd/ 
+- http://grahampugh.github.io/2015/07/03/do-not-disturb.html 
+- https://www.youtube.com/watch?v=kRmWO52i-4Q (starting at around 40:30)
 
 But there are two fundamental problems with all of these approaches: 1) the user must discover how to temporarily disable notifications, and 2) they'd need to remember to disable notifications before every presentation. This would make the failure rate pretty high. But since there are few other alternatives, you might consider implementing one of these solutions.
 
