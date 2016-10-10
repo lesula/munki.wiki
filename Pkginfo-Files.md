@@ -545,7 +545,7 @@ Using an additional key in the pkginfo file, admins can designate installs/updat
 
 The pkginfo key, **force_install_after_date**, is a date value expressed in the following format: yyyy-mm-ddThh:mm:ssZ. For example, August 3rd 2011 at 1PM is the following: {{{ <date>2011-08-03T13:00:00Z</date> }}}  The date specified here is evaluated in local time, so all timezone specific information is stripped and ignored.  In the example above, clients will forcefully logout and perform the install at 1PM based on whatever the local time of the client machine is.
 
-If you need an install/update requiring a logout/reboot to be forced as soon as possible, specific a date in the past. Do note that this may be highly disruptive to your users, though.
+If you need an install/update requiring a logout/reboot to be forced as soon as possible, specify a date in the past. Do note that this may be highly disruptive to your users, though.
 
 **Notifications**
 
