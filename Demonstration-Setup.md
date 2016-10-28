@@ -267,7 +267,7 @@ If you click on **Update**, Firefox will be installed.
 
 ### Conclusion
 
-You've set up a demonstration of Munki's server and client components.
+You've set up a demonstration of Munki's server and client components. Please be sure to also read [https://github.com/munki/munki/wiki/FAQ#q-munki-successfully-installed-some-software-but-now-each-time-munki-runs-it-wants-to-install-the-software-again-why-is-this](Munki's Frequently Asked Questions)
 
 For a more in-depth introduction to Munki, see these MacTech articles:
 
