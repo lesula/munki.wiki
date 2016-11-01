@@ -106,4 +106,9 @@ makepkginfo --postinstall_script /path/to/a/script
 makepkginfo --preinstall_script /path/to/a/script
 ```
 
-Failure of the preinstall_script will abort the installation attempt. Failure of the postinstall_script will log errors, but the install will be considered complete.
+Failure of the preinstall_script will abort the installation attempt. 
+Failure of the postinstall_script will log errors, but the install will be considered complete.
+
+### Logging
+
+```echo``` statements will be logged to /Library/Managed Installs/Logs/ManagedSoftwareUpdate.log
