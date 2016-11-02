@@ -106,13 +106,32 @@ Here are examples of what I've been using successfully:
 
 **El Capitan**
 
-`com.apple.pkg.BaseSystemBinaries` is not part of the El Capitan install. Instead of modifying the receipts array, I recommend adding an installs array instead. (You could also do this with older versions of OS X.)
+Beginning with El Capitan, `com.apple.pkg.BaseSystemBinaries` is not part of the install. Instead of modifying the receipts array, I recommend adding an installs array instead. (You could also do this with older versions of OS X.)
 ```xml
 	<key>installs</key>
 	<array>
 		<dict>
 			<key>ProductVersion</key>
 			<string>10.11</string>
+			<key>path</key>
+			<string>/System/Library/CoreServices/SystemVersion.plist</string>
+			<key>type</key>
+			<string>plist</string>
+			<key>version_comparison_key</key>
+			<string>ProductVersion</string>
+		</dict>
+	</array>
+```
+
+**Sierra**
+
+Sierra would have a similar installs array to El Capitan.
+```xml
+	<key>installs</key>
+	<array>
+		<dict>
+			<key>ProductVersion</key>
+			<string>10.12</string>
 			<key>path</key>
 			<string>/System/Library/CoreServices/SystemVersion.plist</string>
 			<key>type</key>
